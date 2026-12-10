@@ -21,6 +21,10 @@ assert records["schema"]=="janataos.catalogue.v1"
 assert len(records["records"])==len(RECORD_IDS)==33
 assert {r["id"] for r in records["records"]}==RECORD_IDS
 assert all(r["current_verified"] is False and r["url"].startswith("https://") and r["evidence"] in ("historical_access","search_located") for r in records["records"])
+assert sum(len(r["links"]) for r in records["records"])==46
+for r in records["records"]:
+    assert r["url"]==r["links"][0]["url"] and r["evidence"]==r["links"][0]["evidence"]
+    assert all(set(link)=={"url","evidence","identified","current_verified"} and link["url"].startswith("https://") and link["identified"]=="2026-12-10" and link["current_verified"] is False for link in r["links"])
 with TemporaryDirectory() as temp:
     valid=json.loads(outcome.read_text())
     cases=[dict(valid,synthetic=False),dict(valid,consent=False),dict(valid,ease=True),dict(valid,ease=6),dict(valid,extra="synthetic-extra"),dict(valid,savings_band=[]),{"schema":"janataos.correction.v1","consent":True,"record":"unknown:record","issue":"broken_link"}]
