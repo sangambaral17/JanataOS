@@ -1,0 +1,41 @@
+"""Validate versioned municipal content before embedding; not a factual/legal review."""
+import json
+import re
+from pathlib import Path
+from urllib.parse import urlparse
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+def pair(v):
+    return isinstance(v,list) and len(v)==2 and all(isinstance(x,str) and 0<len(x)<=500 and "<" not in x and ">" not in x for x in v)
+
+def official(url):
+    if not isinstance(url,str): return False
+    p=urlparse(url)
+    return p.scheme=="https" and p.netloc in {"kirtipurmun.gov.np","www.kirtipurmun.gov.np","donidcr.gov.np"} and not p.fragment and not any(c in url for c in '<>"\\')
+
+def load_pack(path):
+    raw=Path(path).read_bytes()
+    require(len(raw)<=200000,"locality payload too large")
+    p=json.loads(raw)
+    require(p["schema"]=="janataos.locality.v1" and p["locality_id"]=="np-kirtipur" and p["current_verified"] is False,"invalid locality metadata")
+    require(re.fullmatch(r"\d{4}-\d{2}-\d{2}\.\d+",p["revision"]) is not None,"revision")
+    require(re.fullmatch(r"\d{4}-\d{2}-\d{2}",p["identified"]) is not None,"identified")
+    groups=p["groups"]; require(len(groups)==len({g[0] for g in groups}) and all(len(g)==3 and pair(g[1:]) for g in groups),"groups")
+    cats={g[0] for g in groups}; seen=set()
+    base={"id","ne","en","keywords","category","url","evidence","scope","dest","icon","descNe","descEn"}
+    for g in p["guides"]+p["pending"]:
+        require(re.fullmatch(r"kt-[a-z0-9-]+",g["id"]) and g["id"] not in seen,"invalid or duplicate service id")
+        seen.add(g["id"]);require(g["dest"]=="kirtipur:"+g["id"] and g["category"] in cats and official(g["url"]),"route/category/source")
+        require(all(isinstance(g[k],str) and 0<len(g[k])<=500 and "<" not in g[k] and ">" not in g[k] for k in ("ne","en","keywords","icon","descNe","descEn")),"text")
+        if g in p["pending"]:
+            require(set(g)==base and g["evidence"]=="department_listing" and g["scope"]=="kirtipur","pending records must not contain unqualified claims")
+        else:
+            require(set(g)==base|{"docs","who","office","fee","time","note"} and g["evidence"] in {"national_faq","municipal_page"} and g["scope"] in {"national","kirtipur"},"guide shape")
+            require(len(g["docs"])>=2 and all(pair(d) for d in g["docs"]) and all(pair(g[k]) for k in ("who","office","fee","time","note")),"bilingual content")
+    require([w[0] for w in p["wards"]]==list(range(1,11)),"ward coverage")
+    for w in p["wards"]:
+        require(len(w)==5 and w[1]==f"ward{w[0]}.kirtipur@gmail.com" and official(w[2]) and (w[3:]==[None,None] or pair(w[3:])),"ward record")
+    return p

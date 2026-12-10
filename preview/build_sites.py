@@ -5,6 +5,8 @@ import base64
 import hashlib
 import argparse
 import re
+import json
+from locality_pack import load_pack
 from io import BytesIO
 
 ROOT = Path(__file__).resolve().parent
@@ -57,6 +59,14 @@ def main():
     parser.add_argument("--optimized", action="store_true", help="Losslessly encode Noto as WOFF2; requires pinned build-only dependencies")
     args = parser.parse_args()
     html = (ROOT / "index.html").read_text(encoding="utf-8")
+    pack = load_pack(ROOT / "localities" / "np-kirtipur.json")
+    pattern = r"/\* LOCALITY_PACK_START \*/.*?/\* LOCALITY_PACK_END \*/"
+    # ASCII JSON prevents literal markup and JavaScript line separators.
+    payload = json.dumps(pack, ensure_ascii=True, separators=(",", ":")).replace("<", r"\u003c")
+    html, count = re.subn(pattern, lambda _: "/* LOCALITY_PACK_START */" + payload + "/* LOCALITY_PACK_END */", html, flags=re.DOTALL)
+    if count != 1:
+        raise ValueError("Unexpected locality pack marker")
+    print(f"Locality pack {pack['locality_id']} {pack['revision']}: {len(pack['guides'])} guides, {len(pack['pending'])} pending")
     notices = []
     for name, mime, sha, license_name, license_sha in FONTS:
         raw = checked(ROOT / "fonts" / name, sha)
