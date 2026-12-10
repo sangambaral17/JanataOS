@@ -1,0 +1,246 @@
+name: Citizen preview browser acceptance
+on:
+  push:
+    branches: ['preview/citizen-feedback']
+    paths: ['preview/**', '.github/workflows/citizen-preview.yml']
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    outputs:
+      html_sha256: ${{ steps.digest.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run local synthetic browser acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/janata-build-env
+          /tmp/janata-build-env/bin/python -m pip install --disable-pip-version-check -r preview/requirements-build.txt
+          /tmp/janata-build-env/bin/python preview/build_sites.py --optimized
+          if ! command -v pdftoppm >/dev/null || ! command -v pdfinfo >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y poppler-utils; fi
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/janata-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/preview/tests/browser.html >/dev/null && break; sleep 0.2; done
+          node --input-type=module <<'JS'
+          import {spawn,execFileSync} from 'node:child_process';
+          import {mkdtempSync,rmSync,mkdirSync,readdirSync,readFileSync,existsSync} from 'node:fs';
+          import {tmpdir} from 'node:os';
+          import {join,resolve} from 'node:path';
+          import {pathToFileURL} from 'node:url';
+          const profile=mkdtempSync(join(tmpdir(),'janata-chrome-'));
+          const downloads=join(profile,'downloads');mkdirSync(downloads);
+          const chrome=spawn('google-chrome',['--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--remote-debugging-port=9222','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+          const delay=ms=>new Promise(r=>setTimeout(r,ms));
+          let socket;
+          try {
+            let target;
+            for(let i=0;i<80&&!target;i++){
+              try{target=(await (await fetch('http://127.0.0.1:9222/json/list')).json()).find(t=>t.type==='page')}catch{}
+              if(!target)await delay(250);
+            }
+            if(!target)throw Error('No browser target');
+            socket=new WebSocket(target.webSocketDebuggerUrl);
+            await new Promise((resolve,reject)=>{socket.addEventListener('open',resolve,{once:true});socket.addEventListener('error',reject,{once:true})});
+            let id=0;
+            const pending=new Map(),requests=[];
+            socket.addEventListener('message',e=>{const msg=JSON.parse(e.data);if(msg.method==='Network.requestWillBeSent')requests.push({url:msg.params.request.url,method:msg.params.request.method});const p=pending.get(msg.id);if(p){pending.delete(msg.id);msg.error?p.reject(Error(msg.error.message)):p.resolve(msg.result)}});
+            const call=(method,params)=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});socket.send(JSON.stringify({id:n,method,params}))});
+            await call('Network.enable',{});
+            await call('Page.setDownloadBehavior',{behavior:'allow',downloadPath:downloads});
+            await call('Page.navigate',{url:'http://127.0.0.1:8765/preview/tests/browser.html?downloads=1&standalone=1'});
+            let report;
+            for(let i=0;i<120;i++){
+              const value=await call('Runtime.evaluate',{expression:"JSON.stringify({status:document.getElementById('summary')?.dataset.status,summary:document.getElementById('summary')?.textContent,results:document.getElementById('results')?.innerText})",returnByValue:true});
+              report=JSON.parse(value.result.value);
+              if(['passed','failed'].includes(report.status))break;
+              await delay(250);
+            }
+            console.log(report.results);
+            console.log(report.summary);
+            if(report.status!=='passed')throw Error('Browser acceptance: '+report.status);
+            const jpeg=join(downloads,'janataos-image.jpg'),feedback=join(downloads,'janataos-feedback.txt'),pdf=join(downloads,'janataos-image.pdf'),checklist=join(downloads,'janataos-birth-checklist.txt');
+            const edited=['merged','extracted','rotated'].map(mode=>join(downloads,'janataos-'+mode+'.pdf'));
+            const reports=['outcome','correction','sources'].map(name=>join(downloads,'janataos-'+name+'.json'));
+            for(let i=0;i<40&&(!existsSync(jpeg)||!existsSync(feedback)||!existsSync(pdf)||!existsSync(checklist)||edited.some(f=>!existsSync(f))||reports.some(f=>!existsSync(f)));i++)await delay(250);
+            const image=readFileSync(jpeg),txt=readFileSync(feedback,'utf8');
+            if(image.length<100||image[0]!==255||image[1]!==216||image.at(-2)!==255||image.at(-1)!==217)throw Error('Downloaded file is not a complete JPEG');
+            if(!txt.includes('Ease: 5/5')||!txt.includes('Synthetic download QA')||/https?:|@|citizenship number/i.test(txt))throw Error('Unexpected feedback export');
+            console.log('PASS: Actual JPEG download bytes ('+image.length+' bytes)');
+            console.log('PASS: Actual UTF-8 feedback download content');
+            const checklistText=readFileSync(checklist,'utf8');if(!checklistText.includes('[x] Which office')||!checklistText.includes('Questions only'))throw Error('Invalid preparation checklist');
+            console.log('PASS: Actual preparation checklist download');
+            execFileSync('python3',['preview/tests/validate_image_pdf.py',pdf],{stdio:'inherit'});
+            execFileSync('python3',['preview/tests/validate_edited_pdfs.py',downloads],{stdio:'inherit'});
+            execFileSync('python3',['preview/tests/validate_reports.py',downloads],{stdio:'inherit'});
+            const external=requests.filter(r=>!r.url.startsWith('http://127.0.0.1:8765/')&&!r.url.startsWith('blob:')&&!r.url.startsWith('data:')&&r.url!=='about:blank');
+            const writes=requests.filter(r=>!['GET','HEAD'].includes(r.method));
+            if(external.length||writes.length)throw Error('Unexpected network activity: '+JSON.stringify({external,writes}));
+            console.log('PASS: No external page requests or write requests during synthetic browser session');
+            // Actual keyboard navigation on a fresh standalone page.
+            await call('Page.navigate',{url:'http://127.0.0.1:8765/preview/dist/index.html'});
+            for(let i=0;i<40;i++){const v=await call('Runtime.evaluate',{expression:"location.pathname.endsWith('/dist/index.html') && !!document.querySelector('#view h1')",returnByValue:true});if(v.result.value)break;await delay(100)}
+            const key=async(k,code,v)=>{await call('Input.dispatchKeyEvent',{type:'keyDown',key:k,code,windowsVirtualKeyCode:v,nativeVirtualKeyCode:v});await call('Input.dispatchKeyEvent',{type:'keyUp',key:k,code,windowsVirtualKeyCode:v,nativeVirtualKeyCode:v})};
+            await key('Tab','Tab',9);
+            let focused=await call('Runtime.evaluate',{expression:"document.activeElement.classList.contains('skip')",returnByValue:true});
+            if(!focused.result.value)throw Error('Chrome skip link not first tab stop');
+            await key('Enter','Enter',13);
+            focused=await call('Runtime.evaluate',{expression:"document.activeElement.id === 'main'",returnByValue:true});
+            if(!focused.result.value)throw Error('Chrome skip link failed');
+            const ax=await call('Accessibility.getFullAXTree',{});
+            if(!ax.nodes.some(n=>n.role?.value==='main')||!ax.nodes.some(n=>n.role?.value==='navigation'&&n.name?.value)||!ax.nodes.some(n=>n.role?.value==='heading'&&n.name?.value))throw Error('Missing exposed AX landmarks');
+            console.log('PASS: Chrome keyboard skip link and exposed accessibility landmarks');
+            await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+            await call('Page.navigate',{url:pathToFileURL(resolve('preview/dist/index.html')).href});
+            for(let i=0;i<40;i++){const v=await call('Runtime.evaluate',{expression:"location.protocol==='file:' && !!document.querySelector('#view h1')",returnByValue:true});if(v.result.value)break;await delay(100)}
+            const offline=await call('Runtime.evaluate',{expression:readFileSync('preview/tests/local_file.js','utf8'),awaitPromise:true,returnByValue:true});
+            if(offline.exceptionDetails||!offline.result.value?.startsWith('PASS:'))throw Error('Local file acceptance failed: '+JSON.stringify(offline));
+            console.log(offline.result.value);
+          } finally {
+            socket?.close();chrome.kill();
+            await delay(500);try{rmSync(profile,{recursive:true,force:true})}catch{}
+          }
+          JS
+      - name: Record tested HTML digest
+        id: digest
+        shell: bash
+        run: echo "sha256=$(sha256sum preview/dist/index.html | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+  firefox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    outputs:
+      html_sha256: ${{ steps.digest.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run standalone acceptance in Firefox
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/janata-build-env
+          /tmp/janata-build-env/bin/python -m pip install --disable-pip-version-check -r preview/requirements-build.txt
+          /tmp/janata-build-env/bin/python preview/build_sites.py --optimized
+          firefox --version
+          geckodriver --version
+          if ! command -v pdftoppm >/dev/null || ! command -v pdfinfo >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y poppler-utils; fi
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/janata-server.log 2>&1 &
+          server=$!
+          geckodriver --host 127.0.0.1 --port 4444 >/tmp/janata-gecko.log 2>&1 &
+          driver=$!
+          trap 'kill "$server" "$driver" 2>/dev/null || true' EXIT
+          python3 - <<'PY'
+          import json, tempfile, time, urllib.request, subprocess, sys
+          from pathlib import Path
+          def call(method, path, body=None):
+              req=urllib.request.Request('http://127.0.0.1:4444'+path,data=None if body is None else json.dumps(body).encode(),method=method,headers={'Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=45) as res:
+                  return json.load(res)['value']
+          for i in range(50):
+              try:
+                  call('GET','/status')
+                  break
+              except OSError:
+                  time.sleep(.2)
+          with tempfile.TemporaryDirectory() as directory:
+              session=call('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'firefox','moz:firefoxOptions':{'args':['-headless'],'prefs':{'browser.download.folderList':2,'browser.download.dir':directory,'browser.download.useDownloadDir':True,'browser.helperApps.neverAsk.saveToDisk':'image/jpeg,text/plain,application/pdf,application/json','pdfjs.disabled':True,'browser.download.alwaysOpenPanel':False}}}}})['sessionId']
+              base='/session/'+session
+              try:
+                  call('POST',base+'/url',{'url':'http://127.0.0.1:8765/preview/tests/browser.html?downloads=1&standalone=1'})
+                  for _ in range(120):
+                      report=call('POST',base+'/execute/sync',{'script':"return {status:document.getElementById('summary')?.dataset.status,summary:document.getElementById('summary')?.textContent,results:document.getElementById('results')?.innerText}",'args':[]})
+                      if report['status'] in ('passed','failed'): break
+                      time.sleep(.25)
+                  print(report['results'],report['summary'],sep='\n')
+                  if report['status']!='passed': raise SystemExit('Firefox acceptance failed')
+                  jpeg=Path(directory)/'janataos-image.jpg'
+                  txt=Path(directory)/'janataos-feedback.txt'
+                  pdf=Path(directory)/'janataos-image.pdf'
+                  checklist=Path(directory)/'janataos-birth-checklist.txt'
+                  edited=[Path(directory)/f'janataos-{mode}.pdf' for mode in ('merged','extracted','rotated')]
+                  reports=[Path(directory)/f'janataos-{name}.json' for name in ('outcome','correction','sources')]
+                  for _ in range(40):
+                      if jpeg.exists() and txt.exists() and pdf.exists() and checklist.exists() and all(f.exists() for f in edited+reports): break
+                      time.sleep(.25)
+                  raw=jpeg.read_bytes()
+                  assert len(raw)>100 and raw[:2]==bytes([255,216]) and raw[-2:]==bytes([255,217]), 'Invalid JPEG'
+                  assert 'Ease: 5/5' in txt.read_text() and 'Synthetic download QA' in txt.read_text(), 'Invalid feedback'
+                  print('PASS: Firefox downloaded JPEG and feedback bytes')
+                  assert '[x] Which office' in checklist.read_text() and 'Questions only' in checklist.read_text()
+                  print('PASS: Firefox actual preparation checklist download')
+                  subprocess.run([sys.executable,'preview/tests/validate_image_pdf.py',str(pdf)],check=True)
+                  subprocess.run([sys.executable,'preview/tests/validate_edited_pdfs.py',directory],check=True)
+                  subprocess.run([sys.executable,'preview/tests/validate_reports.py',directory],check=True)
+                  call('POST',base+'/url',{'url':Path('preview/dist/index.html').resolve().as_uri()})
+                  expression=Path('preview/tests/local_file.js').read_text()
+                  local=call('POST',base+'/execute/async',{'script':"const done=arguments[arguments.length-1]; ("+expression.strip()+").then(done,e=>done('FAIL: '+e.message));",'args':[]})
+                  assert local.startswith('PASS:'),local
+                  print(local)
+              finally:
+                  call('DELETE',base)
+          PY
+      - name: Record tested HTML digest
+        id: digest
+        shell: bash
+        run: echo "sha256=$(sha256sum preview/dist/index.html | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    outputs:
+      html_sha256: ${{ steps.digest.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run standalone acceptance in Linux WebKit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/janata-build-env
+          /tmp/janata-build-env/bin/python -m pip install --disable-pip-version-check -r preview/requirements-build.txt playwright==1.56.0
+          /tmp/janata-build-env/bin/python preview/build_sites.py --optimized
+          /tmp/janata-build-env/bin/python -m playwright install --with-deps webkit
+          if ! command -v pdftoppm >/dev/null || ! command -v pdfinfo >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y poppler-utils; fi
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/janata-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/preview/tests/browser.html >/dev/null && break; sleep 0.2; done
+          /tmp/janata-build-env/bin/python preview/tests/webkit_acceptance.py
+      - name: Record tested HTML digest
+        id: digest
+        shell: bash
+        run: echo "sha256=$(sha256sum preview/dist/index.html | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+  package:
+    needs: [chromium, firefox, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rebuild verified single-file candidate
+        run: |
+          python3 -m venv /tmp/janata-build-env
+          /tmp/janata-build-env/bin/python -m pip install --disable-pip-version-check -r preview/requirements-build.txt
+          /tmp/janata-build-env/bin/python preview/build_sites.py --optimized
+          python3 preview/tests/validate_release_manifest.py
+          python3 preview/release_manifest.py \
+            "${{ needs.chromium.outputs.html_sha256 }}" \
+            "${{ needs.firefox.outputs.html_sha256 }}" \
+            "${{ needs.webkit.outputs.html_sha256 }}"
+          cd preview/dist
+          sha256sum index.html release.json > SHA256SUMS.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: JanataOS-Sites-preview
+          path: |
+            preview/dist/index.html
+            preview/dist/SHA256SUMS.txt
+            preview/dist/release.json
+          if-no-files-found: error
+          retention-days: 14
