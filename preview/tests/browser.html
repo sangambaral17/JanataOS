@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>JanataOS browser acceptance</title>
+<style>body{font:16px system-ui;margin:16px}iframe{display:block;border:1px solid #aaa;max-width:100%;height:600px}li{margin:4px}</style>
+<h1>JanataOS browser acceptance — synthetic data only</h1><p id="summary" data-status="running">Running…</p><ol id="results"></ol><iframe title="Preview under test" id="preview" src="../index.html" width="320"></iframe>
+<script>
+'use strict';
+const frame=document.getElementById('preview'),summary=document.getElementById('summary'),results=document.getElementById('results');
+let pass=0,fail=0;
+function assert(ok,message='Assertion failed'){if(!ok)throw Error(message)}
+async function check(name,fn){const li=document.createElement('li');try{await fn();pass++;li.textContent='PASS: '+name}catch(e){fail++;li.textContent='FAIL: '+name+' — '+e.message}results.append(li)}
+function finish(){summary.dataset.status=fail?'failed':'passed';summary.textContent=pass+' passed / '+fail+' failed'}
+async function run(){
+const w=frame.contentWindow,d=frame.contentDocument;
+const $=id=>d.getElementById(id),click=id=>$(id).click(),go=dest=>{const b=d.querySelector('[data-go="'+dest+'"]');assert(b,'Missing navigation: '+dest);b.click()},input=(id,value)=>{const el=$(id);assert(el,'Missing input '+id);el.value=value;el.dispatchEvent(new w.Event('input',{bubbles:true}))},result=()=>$('result').textContent,search=q=>{input('q',q);$('searchForm').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}))};
+const fit=()=>{assert(d.documentElement.scrollWidth<=w.innerWidth+1,'Horizontal page overflow: '+d.documentElement.scrollWidth+'/'+w.innerWidth)};
+await check('Nepali default and unofficial label',()=>{assert(d.documentElement.lang==='ne');assert($('previewBanner').textContent.includes('सरकारी सेवा होइन'));fit()});
+await check('Nepali search and focus',()=>{search('तस्बिर');assert($('view').textContent.includes('Image compressor'));assert(d.activeElement.id==='page-title')});
+await check('English and Romanized search',()=>{click('language');assert(d.documentElement.lang==='en');search('janma darta');assert($('view').textContent.includes('Janata Sewa'));search('photo resize');assert($('view').textContent.includes('Image compressor'));search('no-match-xyz');assert($('view').textContent.includes('No results'));fit()});
+await check('Budget calculation and language retention',()=>{go('tools');go('tool:budget');input('income','25000');input('expenses','18000');assert(result().includes('7,000.00'));click('language');assert($('income').value==='25000'&&$('expenses').value==='18000');click('language');assert(result().includes('7,000.00'));input('expenses','26000');assert(result().includes('Expenses exceed income'));fit()});
+await check('Percentage and invalid input',()=>{go('tools');go('tool:percent');input('amount','1000');input('rate','10');assert(result().includes('100.00'));input('rate','-1');assert($('result').classList.contains('error'));fit()});
+await check('Text and Unicode count',()=>{go('tools');go('tool:text');input('text','hello world\nनेपाल');assert(result().includes('Words: 3')&&result().includes('Unicode code points: 17')&&result().includes('Lines: 2'))});
+await check('Fee comparison and unavailable-data warning',()=>{go('pay');input('official','500');input('quoted','700');assert(result().includes('200.00'));assert($('view').textContent.includes('not official fee verification'));input('quoted','');assert($('result').classList.contains('error'));fit()});
+await check('Official referrals with safe external links',()=>{go('sewa');assert(d.querySelector('a[href*="registration-5"]'));fit();go('benefits');assert(d.querySelector('a[href*="social-security-allowance-rate"]'));assert([...d.querySelectorAll('#view a[target="_blank"]')].every(a=>a.rel.includes('noopener')&&a.rel.includes('noreferrer')));fit()});
+await check('Feedback preparation, invalidation and clearing',()=>{click('feedbackNav');input('rating','5');input('feedbacktext','Synthetic feedback');click('prepare');assert(!$('downloadFeedback').hidden&&result().includes('Not submitted'));input('feedbacktext','Edited');assert($('downloadFeedback').hidden);click('clearFeedback');assert(!$('feedbacktext').value&&!$('rating').value&&$('downloadFeedback').hidden);fit()});
+await check('Real browser canvas compression of synthetic image',async()=>{go('tools');go('tool:image');const c=d.createElement('canvas');c.width=1600;c.height=800;const ctx=c.getContext('2d');ctx.fillStyle='#006b60';ctx.fillRect(0,0,c.width,c.height);const b=await new Promise((resolve,reject)=>c.toBlob(x=>x?resolve(x):reject(Error('PNG encode failed')),'image/png'));const dt=new w.DataTransfer();dt.items.add(new w.File([b],'synthetic.png',{type:'image/png'}));$('file').files=dt.files;$('file').dispatchEvent(new w.Event('change',{bubbles:true}));await w.compress();assert(!$('saveimg').hidden,'JPEG output missing');assert(result().includes('1200 × 600'));await $('imgpreview').decode();assert($('imgpreview').naturalWidth===1200&&$('imgpreview').naturalHeight===600);assert($('saveimg').download==='janataos-image.jpg'&&$('saveimg').href.startsWith('blob:'));fit()});
+await check('Desktop layout and 320px homepage',()=>{frame.width='1024';go('home');fit();frame.width='320';go('home');fit();assert(!d.querySelector('input[type=password]'))});
+finish();
+}
+frame.addEventListener('load',()=>run().catch(e=>{fail++;results.append(e.message);finish()}),{once:true});
+</script></html>
