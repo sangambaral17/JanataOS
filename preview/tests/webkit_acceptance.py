@@ -10,7 +10,7 @@ with sync_playwright() as p, TemporaryDirectory() as temp:
     page = context.new_page()
     requests = []
     context.on("request", lambda r: requests.append((r.method, r.url)))
-    context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(BASE) else route.abort())
+    # Observe requests without routing blob URLs through Playwright; page CSP blocks external data connections.
     page.goto(BASE + "preview/tests/browser.html?standalone=1", wait_until="load")
     page.wait_for_function("['passed','failed'].includes(document.querySelector('#summary')?.dataset.status)", timeout=60000)
     print(page.locator("#results").inner_text())
