@@ -63,6 +63,12 @@ with sync_playwright() as p, TemporaryDirectory() as temp:
     download.value.save_as(feedback)
     assert "Ease: 5/5" in feedback.read_text() and "Synthetic WebKit QA" in feedback.read_text()
     print("PASS: WebKit actual anonymous feedback file")
+    for mode in ("merge", "extract", "rotate"):
+        page.evaluate("(mode) => window.prepareEditedPdf(mode)", mode)
+        with page.expect_download() as download:
+            citizen.locator("#pdfDownload").click()
+        download.value.save_as(Path(temp) / download.value.suggested_filename)
+    subprocess.run([sys.executable, "preview/tests/validate_edited_pdfs.py", temp], check=True)
     # Tab from a fresh page to the skip link, then activate it.
     page.goto(BASE + "preview/dist/index.html", wait_until="load")
     page.keyboard.press("Tab")
