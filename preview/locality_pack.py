@@ -13,14 +13,25 @@ def pair(v):
     return isinstance(v,list) and len(v)==2 and all(isinstance(x,str) and 0<len(x)<=500 and "<" not in x and ">" not in x for x in v)
 
 def official(url):
-    if not isinstance(url,str): return False
+    if not isinstance(url,str) or any(ord(c)<=32 or ord(c)==127 for c in url): return False
     p=urlparse(url)
     return p.scheme=="https" and p.netloc in {"kirtipurmun.gov.np","www.kirtipurmun.gov.np","donidcr.gov.np","ebps.kirtipurmun.gov.np","daokathmandu.moha.gov.np"} and not p.fragment and not any(c in url for c in '<>"\\')
+
+def unique_object(pairs):
+    obj={}
+    for key,value in pairs:
+        require(key not in obj,"duplicate JSON key")
+        obj[key]=value
+    return obj
+
+def reject_constant(value):
+    raise ValueError("invalid JSON constant")
 
 def load_pack(path):
     raw=Path(path).read_bytes()
     require(len(raw)<=200000,"locality payload too large")
-    p=json.loads(raw)
+    p=json.loads(raw,object_pairs_hook=unique_object,parse_constant=reject_constant)
+    require(set(p)=={"schema","locality_id","revision","identified","current_verified","guides","pending","groups","wards","resources","journeys"},"pack fields")
     require(p["schema"]=="janataos.locality.v1" and p["locality_id"]=="np-kirtipur" and p["current_verified"] is False,"invalid locality metadata")
     require(re.fullmatch(r"\d{4}-\d{2}-\d{2}\.\d+",p["revision"]) is not None,"revision")
     require(re.fullmatch(r"\d{4}-\d{2}-\d{2}",p["identified"]) is not None,"identified")
@@ -49,4 +60,14 @@ def load_pack(path):
         require(r["kind"] in {"law","notice"} and r["evidence"] in {"search_listing","cached_listing"} and r["current_verified"] is False,"resource qualification")
         require(pair([r["ne"],r["en"]]) and official(r["url"]),"resource title or URL")
         require(re.fullmatch(r"\d{4}-\d{2}-\d{2}",r["posted"]) and date.fromisoformat(r["posted"])<=date.fromisoformat(p["identified"]),"resource posted date")
+    require(isinstance(p["journeys"],list) and 1<=len(p["journeys"])<=20,"journey count")
+    journey_ids=set()
+    guide_ids={g["id"] for g in p["guides"]}
+    for j in p["journeys"]:
+        require(set(j)=={"id","ne","en","services"},"journey shape")
+        require(re.fullmatch(r"[a-z0-9-]+",j["id"]) and j["id"] not in journey_ids,"journey id")
+        journey_ids.add(j["id"])
+        require(pair([j["ne"],j["en"]]),"journey title")
+        ids=j["services"]
+        require(isinstance(ids,list) and 2<=len(ids)<=12 and len(set(ids))==len(ids) and set(ids)<=guide_ids,"journey guide references")
     return p

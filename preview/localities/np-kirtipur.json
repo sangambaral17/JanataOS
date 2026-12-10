@@ -1,7 +1,7 @@
 {
   "schema": "janataos.locality.v1",
   "locality_id": "np-kirtipur",
-  "revision": "2026-12-10.7",
+  "revision": "2026-12-10.8",
   "identified": "2026-12-10",
   "current_verified": false,
   "guides": [
@@ -2327,6 +2327,88 @@
       "url": "https://kirtipurmun.gov.np/announcements/nayayaka-samataka-matahata-rahaka-nashhata-bhaeka-masal-samabnathha-sacana?lang=en",
       "evidence": "cached_listing",
       "current_verified": false
+    }
+  ],
+  "journeys": [
+    {
+      "id": "family",
+      "ne": "परिवारमा नयाँ घटना",
+      "en": "Family life events",
+      "services": [
+        "kt-birth",
+        "kt-marriage",
+        "kt-death",
+        "kt-divorce",
+        "kt-migration"
+      ]
+    },
+    {
+      "id": "identity",
+      "ne": "परिचय र बसोबास",
+      "en": "Identity and residence",
+      "services": [
+        "kt-citizenship",
+        "kt-national-id",
+        "kt-permanent-residence",
+        "kt-temporary-residence",
+        "kt-relationship-living",
+        "kt-relationship-deceased"
+      ]
+    },
+    {
+      "id": "building",
+      "ne": "घर बनाउन वा सुधार गर्न",
+      "en": "Build or improve a home",
+      "services": [
+        "kt-new-plan",
+        "kt-permanent-permit",
+        "kt-completion",
+        "kt-floor-add",
+        "kt-plan-amend",
+        "kt-reconstruction",
+        "kt-plan-renewal",
+        "kt-plan-copy"
+      ]
+    },
+    {
+      "id": "property",
+      "ne": "घरजग्गा र कर",
+      "en": "Property and tax",
+      "services": [
+        "kt-property-tax",
+        "kt-house-road",
+        "kt-boundary",
+        "kt-deposit-refund"
+      ]
+    },
+    {
+      "id": "business",
+      "ne": "व्यवसाय र कृषि",
+      "en": "Business and farming",
+      "services": [
+        "kt-business-recommendation",
+        "kt-business-inactive",
+        "kt-business-closure",
+        "kt-industry-relocation",
+        "kt-agriculture-grant",
+        "kt-livestock-firm",
+        "kt-livestock-insurance",
+        "kt-organization",
+        "kt-organization-renewal"
+      ]
+    },
+    {
+      "id": "support",
+      "ne": "सामाजिक सहयोग",
+      "en": "Social support",
+      "services": [
+        "kt-senior-card",
+        "kt-senior-allowance",
+        "kt-disability-card",
+        "kt-full-disability-allowance",
+        "kt-widow-allowance",
+        "kt-medical-referral"
+      ]
     }
   ]
 }

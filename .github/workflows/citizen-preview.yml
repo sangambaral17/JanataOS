@@ -228,6 +228,7 @@ jobs:
           python3 -m venv /tmp/janata-build-env
           /tmp/janata-build-env/bin/python -m pip install --disable-pip-version-check -r preview/requirements-build.txt
           /tmp/janata-build-env/bin/python preview/build_sites.py --optimized
+          python3 preview/tests/validate_locality_pack.py
           python3 preview/tests/validate_usgs_candidate.py
           python3 preview/tests/validate_release_manifest.py
           python3 preview/release_manifest.py \
