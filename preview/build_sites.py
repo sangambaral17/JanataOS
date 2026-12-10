@@ -75,11 +75,32 @@ def main():
     html = html.replace("</head>", "<!-- Embedded font license notices\n" + "\n\n".join(notices) + "\n-->\n</head>", 1)
     if 'url("fonts/' in html or html.count('data:font/woff2;base64,') != (2 if args.optimized else 1) or (not args.optimized and 'data:font/ttf;base64,' not in html):
         raise ValueError("Standalone font packaging incomplete")
+    # The PDF parser is packaged as inert base64 and loaded only into a disposable worker.
+    vendor = checked(ROOT / "vendor" / "pdf-lib.min.js", "edb12c72cdaa11b608eb5967cf1531892b7f3b31")
+    vendor = vendor.split(b"\n//# sourceMappingURL=", 1)[0]
+    worker = vendor + b"\n;\n" + (ROOT / "pdf_worker.js").read_bytes()
+    marker = "JANATAOS_PDF_WORKER_PAYLOAD"
+    if html.count(marker) != 1:
+        raise ValueError("Missing PDF worker packaging marker")
+    html = html.replace(marker, base64.b64encode(worker).decode("ascii"))
+    licenses = [
+        ("pdf-lib.txt", "7a237e68e37abe7ac934c4e89f49e1a94f161f33"),
+        ("standard-fonts.txt", "08fbc430175f5f53cec3cd5c34c1efbe3f8b8c00"),
+        ("upng.txt", "491e2390770c375b854cd0dd65fcf5216a957a29"),
+        ("pako.txt", "a934ef8db478453e38b2f29af67610916fa9fc99"),
+        ("tslib.txt", "8746124b277914d0f0fd9cf4aef2ed3b587143d9"),
+    ]
+    third_party = "\n\n".join(name + "\n" + checked(ROOT / "vendor" / "licenses" / name, sha).decode("utf-8") for name, sha in licenses)
+    third_party = "pdf-lib 1.17.1 and bundled dependencies. Copyright (c) Microsoft Corporation (tslib).\n\n" + third_party
+    if "</script" in third_party.lower() or html.count("JANATAOS_PDF_LICENSE_NOTICES") != 1:
+        raise ValueError("Invalid PDF license packaging")
+    html = html.replace("JANATAOS_PDF_LICENSE_NOTICES", third_party)
+    print(f"Embedded PDF worker: {len(worker)} bytes; SHA256 {hashlib.sha256(worker).hexdigest()}")
     dest = ROOT / "dist" / "index.html"
     dest.parent.mkdir(exist_ok=True)
     raw = html.encode("utf-8")
-    if args.optimized and len(raw) > 1100000:
-        raise ValueError("Optimized standalone HTML exceeds 1.1 MB budget")
+    if args.optimized and len(raw) > 1800000:
+        raise ValueError("Optimized standalone HTML exceeds 1.8 MB budget")
     dest.write_bytes(raw)
     print(f"{dest.relative_to(ROOT)}: {len(raw)} bytes, SHA256 {hashlib.sha256(raw).hexdigest()}")
 
