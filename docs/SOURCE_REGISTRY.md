@@ -17,3 +17,17 @@ The NSO portal reports a 20.27% national poverty headcount for NLSS IV 2022/23. 
 
 ## Qualification checklist
 Publisher and URL; jurisdiction; record version; retrieval and effective dates; legal authority; license/terms and permitted use; reviewer; translation review; freshness/expiry; superseded versions; correction mechanism. Unknown rights block bulk ingestion. Unknown values must remain unavailable, not zero.
+
+## Referral-level evidence refresh — 2026-12-10
+Public website pages were manually inspected on 10 December 2026. Page access is not legal/effective-date qualification or permission to republish a bulk dataset. No numeric fees, benefit rates, individual eligibility decisions or required-document lists are published in the preview. No personal data is requested.
+
+| ID | Official publisher / page | Evidence state | Permitted preview use |
+|---|---|---|---|
+| NP-03 | Kirtipur Municipality citizen charter (existing URL above) | Direct page opened; service category index, not a complete current ward fee schedule | Referral only |
+| NP-03A | Kirtipur Municipality tax and fee notice index — https://www.kirtipurmun.gov.np/information-center?lang=ne&type=9 | Direct page opened; search index reported crawl ~7 months old; effective schedule unqualified | Link with explicit freshness caution |
+| NP-03B | Kirtipur Municipality application forms index — https://www.kirtipurmun.gov.np/information-center?lang=ne&type=11 | Direct page opened; form applicability and version unqualified | Referral only; no form upload |
+| NP-04 | Department social security FAQ (existing URL above); alternate https://www.donidcr.gov.np/pages/mostly-asked-questions--social-security-4/ | Search located content; direct fetch of original URL unavailable in current session; alternate search result located | Link marked direct access unconfirmed |
+| NP-04A | Department civil-registration FAQ — https://donidcr.gov.np/pages/about-frequently-asked-questions--registration-5/ | Direct page opened, general ward office referral; Q1 and Q4 | General contact direction only; deadlines, fees and document requirements unqualified |
+| NP-04B | Department social security allowance rate — https://donidcr.gov.np/pages/social-security-allowance-rate/ | Direct page opened; published category table, effective date and amendments unresolved | Category discovery and official link only; no amounts/eligibility reproduced |
+
+13 searchable records: six civil/local service referrals (birth, marriage, migration, death, divorce, local services); seven benefits referrals (senior citizens, disability, children/families, single women, widows, endangered Indigenous communities, social security). Category labels are descriptive, not eligibility criteria. Next evidence gate: verify exact effective legal instruments and municipal schedule versions, translation and independent human review, and corrections/expiry procedure. No automated bulk ingestion or source rights assertion. No government partnership claimed.
