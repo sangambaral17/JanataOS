@@ -100,7 +100,7 @@ def main():
     print(f"Embedded PDF worker: {len(worker)} bytes; SHA256 {hashlib.sha256(worker).hexdigest()}")
     # Permit exactly the built application script; the PDF worker is explicitly
     # allowed via worker-src blob:. Keep style-src unchanged for UI styling.
-    scripts = re.findall(r"<script>([\\s\\S]*?)</script>", html)
+    scripts = re.findall(r"<script>(.*?)</script>", html, flags=re.DOTALL)
     if len(scripts) != 1 or html.count("script-src 'unsafe-inline'") != 1:
         raise ValueError("Unexpected executable script layout")
     script_hash = base64.b64encode(hashlib.sha256(scripts[0].encode("utf-8")).digest()).decode("ascii")
