@@ -4,6 +4,7 @@ from pathlib import Path
 import base64
 import hashlib
 import argparse
+import re
 from io import BytesIO
 
 ROOT = Path(__file__).resolve().parent
@@ -97,6 +98,17 @@ def main():
         raise ValueError("Invalid PDF license packaging")
     html = html.replace("JANATAOS_PDF_LICENSE_NOTICES", third_party)
     print(f"Embedded PDF worker: {len(worker)} bytes; SHA256 {hashlib.sha256(worker).hexdigest()}")
+    # Permit exactly the built application script; the PDF worker is explicitly
+    # allowed via worker-src blob:. Keep style-src unchanged for UI styling.
+    scripts = re.findall(r"<script>([\\s\\S]*?)</script>", html)
+    if len(scripts) != 1 or html.count("script-src 'unsafe-inline'") != 1:
+        raise ValueError("Unexpected executable script layout")
+    script_hash = base64.b64encode(hashlib.sha256(scripts[0].encode("utf-8")).digest()).decode("ascii")
+    html = html.replace("script-src 'unsafe-inline'", "script-src 'sha256-" + script_hash + "'; script-src-attr 'none'", 1)
+    if html.count("font-src 'self' data:") != 1:
+        raise ValueError("Unexpected font policy")
+    html = html.replace("font-src 'self' data:", "font-src data:", 1)
+    print("Packaged application script CSP SHA256: " + script_hash)
     dest = ROOT / "dist" / "index.html"
     dest.parent.mkdir(exist_ok=True)
     raw = html.encode("utf-8")
