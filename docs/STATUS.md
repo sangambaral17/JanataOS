@@ -1,27 +1,20 @@
 # Project status — 2026-12-10
-J0: IN PROGRESS. J1: design brief only; not approved. No production application or deployment.
+J0 IN PROGRESS; J1 exploratory concepts prepared in parallel, not approved. No production application/deployment.
 
-## Verified starting state
-- Repository: sangambaral17/JanataOS; owner and authenticated account match.
-- Public visibility selected by founder; default branch main; API reports admin and push permission.
-- Starting main commit: 2240648782ab102fee75cbb44d54749ff12537da; root contained README.md only.
-- main reported unprotected. Recommend review rules and secret scanning before code contributions.
-- Bootstrap branch: development/j0-foundation.
+## Verified baseline
+Public repository sangambaral17/JanataOS, main, admin/push confirmed. PR #1 merged; checkpoint 1678e5cf989326170ce72e32cb50774a08a9a43f. All 11 files fetched, README internal link targets present, basic secret pattern scan no matches (not full audit). main unprotected; branch protection pending. Active design/evidence branch development/j0-evidence-j1-concepts.
 
-## Acceptance register
-| Gate | State |
-|---|---|
-| Repository and ownership | Verified |
-| Free access, independence, languages, pilot intent | Defined |
-| Original J0 engineering package | Retrieval blocked; reconcile before closure |
-| Research findings, source licensing and verified fees | Pending validation |
-| Product requirements and architecture | Bootstrap drafts |
-| Governance, privacy and security | Starter policies; review pending |
-| Domain and brand collision checks | Unverified |
-| License, operating cost model, pilot consent protocol | Pending |
-| J1 concepts, mockups, accessibility testing and founder approval | Pending |
+## Current increment
+Candidate source register with 5 Nepal source pages and 3 benchmark/standard references. Pilot/cost draft. Three SVG logo sketches, candidate tokens, 18 screen concepts selectable in desktop/mobile mode, six sample system states, journeys, continuation handoff. Shared layout is low-fidelity, not final module-specific design. No live data. Selected color pair arithmetic checks: ink/paper 13.71:1; muted/paper 5.9:1; white/primary 6.42:1; error/white 6.57:1; focus/white 5.86:1; primary/paper 6.05:1. Manual browser, device and assistive technology tests pending; no conformance claim.
 
-No paid services, domain purchases, partnerships or live data feeds established. No app tests run; this increment is documentation only.
+## Acceptance gates
+- Repository and owner: verified; bootstrap integrated.
+- Original J0 package: filename recovered; bytes missing; reconcile before closure.
+- Nepal research: candidate sources located; evidence and rights qualification, validated opportunity scores and field research pending.
+- Product/architecture/governance: draft; pilot/cost planning draft; actual provider qualification pending.
+- Domain and brand clearance: unresolved; registry lookup not verified; no purchase.
+- License and public contribution terms: founder decision pending.
+- J1: 3 unapproved logo sketches and 18 initial layouts; high-fidelity module-specific designs, complete localization, responsive and accessibility validation and explicit founder approval pending.
+- No purchases, production services, partnership or deployment.
 
-## Next executable step
-Recover original J0 files; compare and merge with bootstrap drafts without discarding research evidence. Verify source citations, licensing, domain availability and remaining acceptance items. After J0 review, create development/j1-product-design and produce original logo alternatives plus desktop/mobile designs, prioritizing four launch modules. Obtain founder approval before J2.
+Next: reconcile original package; close J0, review design concepts, refine 18 desktop/mobile experiences. See docs/J1_HANDOFF.md.
