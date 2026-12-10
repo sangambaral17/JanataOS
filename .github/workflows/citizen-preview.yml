@@ -20,12 +20,13 @@ jobs:
           python3 -m venv /tmp/janata-build-env
           /tmp/janata-build-env/bin/python -m pip install --disable-pip-version-check -r preview/requirements-build.txt
           /tmp/janata-build-env/bin/python preview/build_sites.py --optimized
+          if ! command -v pdftoppm >/dev/null || ! command -v pdfinfo >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y poppler-utils; fi
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/janata-server.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/preview/tests/browser.html >/dev/null && break; sleep 0.2; done
           node --input-type=module <<'JS'
-          import {spawn} from 'node:child_process';
+          import {spawn,execFileSync} from 'node:child_process';
           import {mkdtempSync,rmSync,mkdirSync,readdirSync,readFileSync,existsSync} from 'node:fs';
           import {tmpdir} from 'node:os';
           import {join} from 'node:path';
@@ -60,13 +61,16 @@ jobs:
             console.log(report.results);
             console.log(report.summary);
             if(report.status!=='passed')throw Error('Browser acceptance: '+report.status);
-            const jpeg=join(downloads,'janataos-image.jpg'),feedback=join(downloads,'janataos-feedback.txt');
-            for(let i=0;i<40&&(!existsSync(jpeg)||!existsSync(feedback));i++)await delay(250);
+            const jpeg=join(downloads,'janataos-image.jpg'),feedback=join(downloads,'janataos-feedback.txt'),pdf=join(downloads,'janataos-image.pdf'),checklist=join(downloads,'janataos-birth-checklist.txt');
+            for(let i=0;i<40&&(!existsSync(jpeg)||!existsSync(feedback)||!existsSync(pdf)||!existsSync(checklist));i++)await delay(250);
             const image=readFileSync(jpeg),txt=readFileSync(feedback,'utf8');
             if(image.length<100||image[0]!==255||image[1]!==216||image.at(-2)!==255||image.at(-1)!==217)throw Error('Downloaded file is not a complete JPEG');
             if(!txt.includes('Ease: 5/5')||!txt.includes('Synthetic download QA')||/https?:|@|citizenship number/i.test(txt))throw Error('Unexpected feedback export');
             console.log('PASS: Actual JPEG download bytes ('+image.length+' bytes)');
             console.log('PASS: Actual UTF-8 feedback download content');
+            const checklistText=readFileSync(checklist,'utf8');if(!checklistText.includes('[x] Which office')||!checklistText.includes('Questions only'))throw Error('Invalid preparation checklist');
+            console.log('PASS: Actual preparation checklist download');
+            execFileSync('python3',['preview/tests/validate_image_pdf.py',pdf],{stdio:'inherit'});
             const external=requests.filter(r=>!r.url.startsWith('http://127.0.0.1:8765/')&&!r.url.startsWith('blob:')&&!r.url.startsWith('data:')&&r.url!=='about:blank');
             const writes=requests.filter(r=>!['GET','HEAD'].includes(r.method));
             if(external.length||writes.length)throw Error('Unexpected network activity: '+JSON.stringify({external,writes}));
@@ -92,13 +96,14 @@ jobs:
           /tmp/janata-build-env/bin/python preview/build_sites.py --optimized
           firefox --version
           geckodriver --version
+          if ! command -v pdftoppm >/dev/null || ! command -v pdfinfo >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y poppler-utils; fi
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/janata-server.log 2>&1 &
           server=$!
           geckodriver --host 127.0.0.1 --port 4444 >/tmp/janata-gecko.log 2>&1 &
           driver=$!
           trap 'kill "$server" "$driver" 2>/dev/null || true' EXIT
           python3 - <<'PY'
-          import json, tempfile, time, urllib.request
+          import json, tempfile, time, urllib.request, subprocess, sys
           from pathlib import Path
           def call(method, path, body=None):
               req=urllib.request.Request('http://127.0.0.1:4444'+path,data=None if body is None else json.dumps(body).encode(),method=method,headers={'Content-Type':'application/json'})
@@ -111,7 +116,7 @@ jobs:
               except OSError:
                   time.sleep(.2)
           with tempfile.TemporaryDirectory() as directory:
-              session=call('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'firefox','moz:firefoxOptions':{'args':['-headless'],'prefs':{'browser.download.folderList':2,'browser.download.dir':directory,'browser.download.useDownloadDir':True,'browser.helperApps.neverAsk.saveToDisk':'image/jpeg,text/plain','browser.download.alwaysOpenPanel':False}}}}})['sessionId']
+              session=call('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'firefox','moz:firefoxOptions':{'args':['-headless'],'prefs':{'browser.download.folderList':2,'browser.download.dir':directory,'browser.download.useDownloadDir':True,'browser.helperApps.neverAsk.saveToDisk':'image/jpeg,text/plain,application/pdf','pdfjs.disabled':True,'browser.download.alwaysOpenPanel':False}}}}})['sessionId']
               base='/session/'+session
               try:
                   call('POST',base+'/url',{'url':'http://127.0.0.1:8765/preview/tests/browser.html?downloads=1&standalone=1'})
@@ -123,13 +128,18 @@ jobs:
                   if report['status']!='passed': raise SystemExit('Firefox acceptance failed')
                   jpeg=Path(directory)/'janataos-image.jpg'
                   txt=Path(directory)/'janataos-feedback.txt'
+                  pdf=Path(directory)/'janataos-image.pdf'
+                  checklist=Path(directory)/'janataos-birth-checklist.txt'
                   for _ in range(40):
-                      if jpeg.exists() and txt.exists(): break
+                      if jpeg.exists() and txt.exists() and pdf.exists() and checklist.exists(): break
                       time.sleep(.25)
                   raw=jpeg.read_bytes()
                   assert len(raw)>100 and raw[:2]==bytes([255,216]) and raw[-2:]==bytes([255,217]), 'Invalid JPEG'
                   assert 'Ease: 5/5' in txt.read_text() and 'Synthetic download QA' in txt.read_text(), 'Invalid feedback'
                   print('PASS: Firefox downloaded JPEG and feedback bytes')
+                  assert '[x] Which office' in checklist.read_text() and 'Questions only' in checklist.read_text()
+                  print('PASS: Firefox actual preparation checklist download')
+                  subprocess.run([sys.executable,'preview/tests/validate_image_pdf.py',str(pdf)],check=True)
               finally:
                   call('DELETE',base)
           PY
@@ -148,6 +158,7 @@ jobs:
           /tmp/janata-build-env/bin/python -m pip install --disable-pip-version-check -r preview/requirements-build.txt playwright==1.56.0
           /tmp/janata-build-env/bin/python preview/build_sites.py --optimized
           /tmp/janata-build-env/bin/python -m playwright install --with-deps webkit
+          if ! command -v pdftoppm >/dev/null || ! command -v pdfinfo >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y poppler-utils; fi
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/janata-server.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
