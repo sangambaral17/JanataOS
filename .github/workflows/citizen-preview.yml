@@ -1,0 +1,37 @@
+name: Citizen preview browser acceptance
+on:
+  push:
+    branches: ['preview/citizen-feedback']
+    paths: ['preview/**', '.github/workflows/citizen-preview.yml']
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Run local synthetic browser acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/janata-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/preview/tests/browser.html >/dev/null && break; sleep 0.2; done
+          google-chrome --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --disable-background-networking --no-first-run --virtual-time-budget=15000 --dump-dom http://127.0.0.1:8765/preview/tests/browser.html >/tmp/janata-browser.html
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Report(HTMLParser):
+              status = None
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if a.get('id') == 'summary': self.status = a.get('data-status')
+              def handle_data(self, data):
+                  if data.strip().startswith(('PASS:', 'FAIL:')): print(data.strip())
+          report = Report()
+          report.feed(Path('/tmp/janata-browser.html').read_text())
+          print('Browser acceptance:', report.status)
+          if report.status != 'passed': raise SystemExit(1)
+          PY
