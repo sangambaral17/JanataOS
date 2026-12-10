@@ -1,0 +1,2 @@
+# Contributing
+JanataOS welcomes respectful public discussion and proposed corrections. Software license and contribution terms are not yet selected; avoid substantial third-party code submissions until clarified. Do not contribute proprietary materials, unlicensed datasets, personal data or credentials. For a change, explain its citizen benefit, cite sources where applicable, use a branch and PR, record testing and disclose limitations. No claim of government endorsement or completed work without evidence.
