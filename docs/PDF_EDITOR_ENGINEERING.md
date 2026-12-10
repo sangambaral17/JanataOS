@@ -1,0 +1,18 @@
+# PDF editor engineering — JanataOS citizen preview
+
+## User-facing scope
+- Merge 2–8 PDFs in displayed selection order.
+- Extract one inclusive page range as a separate PDF (split/extract, not a ZIP of all individual pages).
+- Rotate all pages by 90/180/270 degrees clockwise relative to existing page rotation.
+- Local download, cancellation, invalidation when inputs change, Nepali/English UI and page digits; no upload, login, paid API or runtime CDN.
+
+## Implementation
+Pinned pdf-lib 1.17.1 UMD asset from cdnjs/cdnjs, ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js, Git blob edb12c72cdaa11b608eb5967cf1531892b7f3b31. Upstream https://github.com/Hopding/pdf-lib/tree/v1.17.1 (MIT). Upstream release yarn.lock identifies standard-fonts 1.0.0, upng 1.0.1, pako 1.0.11 (and 1.0.10 for other dependencies), tslib 1.11.1. Original vendor bytes preserved; build removes only source-map directive and appends JanataOS worker source. Build checks vendor and license Git blob IDs. Upstream and bundled component license/attribution texts are embedded in the HTML and downloadable through the editor. License and provenance screening is not legal certification or a full software supply-chain audit. No source rebuild or independent bit-for-bit npm tarball comparison performed.
+Worker startup is lazy, using a blob URL allowed by CSP worker-src; connect-src remains none. Each operation gets a disposable worker; abort/cancel/timeout terminates it. No existing PDFs rendered in the page or uploaded. Inputs and outputs in memory only; downloads user initiated. Reconstructs page documents using copyPages; does not promise preservation of outlines, tags, forms, metadata, signatures or advanced features. The source HTML requires the standalone build for PDF worker payload.
+
+## Limits and security boundaries
+12 MiB total input, up to 8 files, 100 source pages, 24 MiB output, 20 second parse/processing timeout; object and traversal caps after parse. Strict page ranges; malformed header, invalid parser result, encrypted PDFs and known interactive/annotation/form/action/attachment structures rejected conservatively. These controls do not guarantee safe adversarial PDFs, bound decompressed memory, preserve all features or remove every possible active element. Not a redaction, malware scanner or sanitizer; test synthetic non-sensitive samples only. Review parser maintenance/dependency risks, fuzzing, complex and encrypted fixtures, actual low-memory devices and source licenses before broader public document-processing release. PDF library release is mature but old; no known-advisory result is a security guarantee.
+
+## Verified functional evidence
+At CI checkpoint ef9fd94b86b6d14cf361fbbd660529af70a05f5a run 48490688620, actual Chrome 31/31, Firefox 31/31 and Linux WebKit 27/27 in-page tests passed. All three additionally downloaded and independently rendered actual edited PDFs with Poppler: red then green merged pages, green-only extracted page, two rotated landscape pages, correct page count and center colors. Invalid range, malformed and annotated fixture rejection, cancellation and stale output checks passed. Synthetic network/storage checks still passed. Same HTML 1,614,568 bytes SHA-256 5e9d5402d73628699eb3d789984736331174d4cf840379f08baeb297ac1b623c before additional license and input limit improvements. Do not select this older package for release; latest candidate adds all additional notices and stricter input checks.
+Latest test checkpoint d88e7675fc400e96df872fdc5314837e2c84b508, run https://github.com/sangambaral17/JanataOS/actions/runs/48491026547. Packaging only after three engine acceptance. Preserve prior verified non-editor package until latest qualification. No deployment or main merge.
