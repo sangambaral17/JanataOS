@@ -91,13 +91,14 @@ const valid=(...x)=>x.every(n=>Number.isFinite(n)&&n>=0&&n<=1e12);
 function setResult(s,error=false){const el=$('result');if(el){el.textContent=s;el.classList.toggle('error',error)}}
 function numericStatus(id,n,max=1e12){$(id).setAttribute('aria-invalid',String($(id).value.trim()!==''&&(!valid(n)||n>max)))}
 function compare(){const a=val('official'),b=val('quoted');numericStatus('official',a);numericStatus('quoted',b);if(!valid(a,b))return setResult(tr('दुवै मान्य गैरऋणात्मक रकम लेख्नुहोस्।','Enter two valid nonnegative amounts.'),true);setResult(tr('मागिएको रकम र सन्दर्भ शुल्कको फरक: रु ','Quoted minus reference fee: NPR ')+money(b-a))}
-let pdfEditorWorker=null,pdfEditorURL=null,pdfEditorFinish=null,pdfEditorGeneration=0;
+let pdfEditorWorker=null,pdfEditorURL=null,pdfEditorScriptURL=null,pdfEditorFinish=null,pdfEditorGeneration=0;
 function pdfControls(){
 return '<label for="pdfMode">'+tr('काम छान्नुहोस्','Choose operation')+'</label><select id="pdfMode"><option value="merge">'+tr('PDF जोड्ने','Merge PDFs')+'</option><option value="extract">'+tr('पृष्ठ दायरा छुट्याउने','Split / extract page range')+'</option><option value="rotate">'+tr('सबै पृष्ठ घुमाउने','Rotate all pages')+'</option></select><label for="pdfFiles">'+tr('नमुना PDF छान्नुहोस्','Select sample PDFs')+'</label><input id="pdfFiles" type="file" accept=".pdf,application/pdf" multiple><p class="muted" id="pdfFileSummary"></p><div id="pdfRange" hidden><label for="pdfStart">'+tr('पहिलो पृष्ठ','First page')+'</label><input id="pdfStart" inputmode="numeric" value="1" maxlength="3"><label for="pdfEnd">'+tr('अन्तिम पृष्ठ','Last page')+'</label><input id="pdfEnd" inputmode="numeric" value="1" maxlength="3"></div><div id="pdfAngleRow" hidden><label for="pdfAngle">'+tr('घुमाउने कोण (घडीको दिशा)','Clockwise rotation')+'</label><select id="pdfAngle"><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div><p class="notice">'+tr('अधिकतम ८ फाइल, जम्मा १२ MB र १०० पृष्ठ। नमुना मात्र प्रयोग गर्नुहोस्। पासवर्ड, फारम, हस्ताक्षर र टिप्पणी भएका PDF समर्थित छैनन्। आउटपुटमा बुकमार्क वा मेटाडाटा हराउन सक्छ।','Up to 8 files, 12 MB total, 100 source pages. Use synthetic files only. Passwords, forms, signatures and annotations are unsupported. Output may omit bookmarks and metadata.')+'</p><div class="row"><button type="button" class="btn" id="pdfProcess">'+tr('PDF तयार गर्नुहोस्','Process PDF')+'</button><button type="button" class="btn secondary" id="pdfCancel" disabled>'+tr('रोक्नुहोस्','Cancel')+'</button><a class="btn secondary" id="pdfDownload" download="janataos-edited.pdf" hidden>'+tr('PDF डाउनलोड','Download PDF')+'</a></div><details><summary>'+tr('तेस्रो पक्षका लाइसेन्स','Third-party licenses')+'</summary><button type="button" class="btn secondary" id="pdfLicenses">'+tr('लाइसेन्स डाउनलोड','Download license notices')+'</button></details>';
 }
 function clearPdfEditor(){
  pdfEditorGeneration++;
  if(pdfEditorWorker){pdfEditorWorker.terminate();pdfEditorWorker=null}
+ if(pdfEditorScriptURL){URL.revokeObjectURL(pdfEditorScriptURL);pdfEditorScriptURL=null}
  if(pdfEditorFinish){const fn=pdfEditorFinish;pdfEditorFinish=null;fn({ok:false,code:'cancelled'})}
  if(pdfEditorURL){URL.revokeObjectURL(pdfEditorURL);pdfEditorURL=null}
 }
@@ -138,10 +139,10 @@ async function runPdfEditor(){
   const buffers=[];for(const file of files){buffers.push(await file.arrayBuffer());if(!alive())return}
   const workerBytes=Uint8Array.from(atob(payload),x=>x.charCodeAt(0));
   const url=URL.createObjectURL(new Blob([workerBytes],{type:'text/javascript'}));
-  let worker;try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
+  pdfEditorScriptURL=url;let worker;try{worker=new Worker(url)}catch(err){URL.revokeObjectURL(url);pdfEditorScriptURL=null;throw err}
   pdfEditorWorker=worker;
   const reply=await new Promise(resolve=>{
-    let timer;const finish=value=>{clearTimeout(timer);worker.terminate();if(pdfEditorWorker===worker)pdfEditorWorker=null;if(pdfEditorFinish===finish)pdfEditorFinish=null;resolve(value)};
+    let timer;const finish=value=>{clearTimeout(timer);worker.terminate();URL.revokeObjectURL(url);if(pdfEditorScriptURL===url)pdfEditorScriptURL=null;if(pdfEditorWorker===worker)pdfEditorWorker=null;if(pdfEditorFinish===finish)pdfEditorFinish=null;resolve(value)};
     pdfEditorFinish=finish;timer=setTimeout(()=>finish({ok:false,code:'timeout'}),20000);
     worker.onmessage=e=>finish(e.data);worker.onerror=()=>finish({ok:false,code:'unavailable'});
     worker.postMessage({mode,buffers,start,end,angle},buffers);
@@ -149,7 +150,7 @@ async function runPdfEditor(){
   if(!alive())return;
   if(!reply.ok){setResult(pdfError(reply.code),true);return}
   pdfEditorURL=URL.createObjectURL(new Blob([reply.bytes],{type:'application/pdf'}));
-  $('pdfDownload').href=pdfEditorURL;$('pdfDownload').hidden=false;
+  $('pdfDownload').href=pdfEditorURL;$('pdfDownload').download='janataos-'+({merge:'merged',extract:'extracted',rotate:'rotated'}[mode])+'.pdf';$('pdfDownload').hidden=false;
   setResult(tr('तयार पृष्ठ: ','Output pages: ')+reply.pages+' · '+(reply.bytes.byteLength/1024).toFixed(1)+' KB');
  }catch(err){if(alive())setResult(pdfError(err.message==='unavailable'?'unavailable':'format'),true)}
  finally{if(alive()){$('pdfProcess').disabled=false;$('pdfCancel').disabled=true}}
