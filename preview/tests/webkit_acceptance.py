@@ -1,5 +1,7 @@
 """Run the generated citizen preview in Playwright WebKit (Linux, not Safari)."""
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 from playwright.sync_api import sync_playwright
 
@@ -37,6 +39,20 @@ with sync_playwright() as p, TemporaryDirectory() as temp:
     raw = jpeg.read_bytes()
     assert raw[:2] == b"\xff\xd8" and raw[-2:] == b"\xff\xd9" and len(raw) > 100
     print("PASS: WebKit actual JPEG download bytes")
+    with page.expect_download() as download:
+        citizen.locator("#savepdf").click()
+    pdf = Path(temp) / download.value.suggested_filename
+    download.value.save_as(pdf)
+    subprocess.run([sys.executable, "preview/tests/validate_image_pdf.py", str(pdf)], check=True)
+    citizen.locator('#nav [data-go="sewa"]').click()
+    citizen.locator('#record-birth').locator('..').locator('summary').click()
+    citizen.locator('#prep-birth-0').check()
+    with page.expect_download() as download:
+        citizen.locator('[data-prep="sewa:birth"]').click()
+    checklist = Path(temp) / download.value.suggested_filename
+    download.value.save_as(checklist)
+    assert "[x] Which office" in checklist.read_text() and "Questions only" in checklist.read_text()
+    print("PASS: WebKit actual preparation checklist download")
     citizen.locator("#feedbackNav").click()
     citizen.locator("#rating").select_option("5")
     citizen.locator("#feedbacktext").fill("Synthetic WebKit QA")
