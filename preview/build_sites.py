@@ -89,6 +89,7 @@ def main():
         ("upng.txt", "491e2390770c375b854cd0dd65fcf5216a957a29"),
         ("pako.txt", "a934ef8db478453e38b2f29af67610916fa9fc99"),
         ("tslib.txt", "8746124b277914d0f0fd9cf4aef2ed3b587143d9"),
+        ("additional-notices.txt", "7cb4d9bae6e2d0169764cb715d7dda530fa52c36"),
     ]
     third_party = "\n\n".join(name + "\n" + checked(ROOT / "vendor" / "licenses" / name, sha).decode("utf-8") for name, sha in licenses)
     third_party = "pdf-lib 1.17.1 and bundled dependencies. Copyright (c) Microsoft Corporation (tslib).\n\n" + third_party
