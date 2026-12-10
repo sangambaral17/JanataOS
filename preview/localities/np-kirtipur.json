@@ -1,7 +1,7 @@
 {
   "schema": "janataos.locality.v1",
   "locality_id": "np-kirtipur",
-  "revision": "2026-12-10.5",
+  "revision": "2026-12-10.6",
   "identified": "2026-12-10",
   "current_verified": false,
   "guides": [
@@ -1952,52 +1952,197 @@
       "icon": "☷",
       "descNe": "कार्यालय र कागजात तयारी।",
       "descEn": "Office and document preparation."
-    }
-  ],
-  "pending": [
+    },
     {
       "id": "kt-permanent-permit",
       "ne": "स्थायी निर्माण इजाजत",
       "en": "Permanent building permit above plinth",
+      "keywords": "plinth permanent building permit plinth inspection dpc डीपीसी प्लिन्थ निरीक्षण स्थायी अनुमति",
       "category": "property",
-      "keywords": "plinth permanent building permit",
-      "url": "https://www.kirtipurmun.gov.np/services/palnatha-lbhal-bhanatha-mathaka-ghara-naramanaeka-sathaya-iijajata?lang=ne",
-      "evidence": "department_listing",
+      "url": "https://ebps.kirtipurmun.gov.np/Hom/BuildingPermit",
+      "evidence": "municipal_ebps",
       "scope": "kirtipur",
+      "docs": [
+        [
+          "प्लिन्थ तह पुगेपछि स्थायी इजाजतका लागि अनुरोध",
+          "Request permanent permission at plinth stage"
+        ],
+        [
+          "स्वीकृत नक्सा अनुसार स्थलगत निरीक्षणको व्यवस्था",
+          "Arrange site inspection against approved drawings"
+        ],
+        [
+          "निरीक्षणमा डिजाइनर वा इन्जिनियरको उपस्थिति",
+          "Arrange engineer or architect attendance for inspection"
+        ]
+      ],
+      "who": [
+        "घरधनी वा अधिकारप्राप्त प्रतिनिधि",
+        "Owner or authorized representative"
+      ],
+      "office": [
+        "भवन तथा नक्सा शाखा",
+        "Building and map section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "यो प्रकाशित प्रक्रिया हो, पूर्ण कागजात सूची होइन। लिखित स्थायी अनुमति प्राप्त नभएसम्म माथिल्लो निर्माण नगर्नुहोस्।",
+        "Published process, not a complete document list. Do not proceed above plinth before permanent permission is issued."
+      ],
       "dest": "kirtipur:kt-permanent-permit",
       "icon": "☷",
-      "descNe": "सेवा सूचीमा भेटिएको; विस्तृत जानकारी पुष्टि बाँकी।",
-      "descEn": "Listed service; detailed guidance pending."
+      "descNe": "कार्यालय र तयारी मार्गदर्शन।",
+      "descEn": "Office and preparation guidance."
     },
     {
       "id": "kt-plan-amend",
       "ne": "नक्सा संशोधन",
       "en": "Building plan amendment",
+      "keywords": "naksa plan revision amendment naksa sansodhan revised drawing नक्सा संशोधन",
       "category": "property",
-      "keywords": "naksa plan revision amendment",
-      "url": "https://www.kirtipurmun.gov.np/services/nakasa-sasathhana?lang=ne",
-      "evidence": "department_listing",
+      "url": "https://kirtipurmun.gov.np/storage/01K56BJHJPQ3MJ0N896PS7WZKV.pdf?lang=ne",
+      "evidence": "historical_municipal",
       "scope": "kirtipur",
+      "docs": [
+        [
+          "संशोधन निवेदन र संशोधित नक्सा",
+          "Application and revised drawings"
+        ],
+        [
+          "पुरानो स्वीकृत नक्सा र निर्माण इजाजत",
+          "Previously approved drawings and permit"
+        ],
+        [
+          "परिचय, जग्गाधनी प्रमाण र कर रसिद",
+          "Identity, title and tax receipt"
+        ],
+        [
+          "सूचीकृत डिजाइनरबाट ईबीपीएस प्रविष्टि",
+          "e-BPS submission by listed designer"
+        ]
+      ],
+      "who": [
+        "घरधनी वा अधिकारप्राप्त प्रतिनिधि",
+        "Owner or authorized representative"
+      ],
+      "office": [
+        "भवन तथा नक्सा शाखा",
+        "Building and map section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "पुरानो बडापत्रको सूची हो; प्रतिको संख्या र हालको मापदण्ड पुष्टि गर्नुहोस्।",
+        "Older charter checklist; confirm copy count and current standards."
+      ],
       "dest": "kirtipur:kt-plan-amend",
       "icon": "☷",
-      "descNe": "सेवा सूचीमा भेटिएको; विस्तृत जानकारी पुष्टि बाँकी।",
-      "descEn": "Listed service; detailed guidance pending."
+      "descNe": "कार्यालय र तयारी मार्गदर्शन।",
+      "descEn": "Office and preparation guidance."
     },
     {
       "id": "kt-animal-disposal",
       "ne": "मृत बेवारिसे पशु व्यवस्थापन",
       "en": "Unclaimed dead animal management",
+      "keywords": "dead animal waste disposal पशु फोहोर dead stray animal carcass पशु मृत फोहोर",
       "category": "environment",
-      "keywords": "dead animal waste disposal पशु फोहोर",
-      "url": "https://www.kirtipurmun.gov.np/department/services/75?lang=ne",
-      "evidence": "department_listing",
+      "url": "https://kirtipurmun.gov.np/storage/01K56BJHJPQ3MJ0N896PS7WZKV.pdf?lang=ne",
+      "evidence": "historical_municipal",
       "scope": "kirtipur",
+      "docs": [
+        [
+          "मृत बेवारिसे पशु भेटिएको जानकारी",
+          "Report an unclaimed dead animal"
+        ],
+        [
+          "नगरपालिकाले सोधेको स्थान र आवश्यक विवरण",
+          "Location and other details requested by the municipality"
+        ]
+      ],
+      "who": [
+        "जानकारी दिने नागरिक",
+        "Resident reporting the incident"
+      ],
+      "office": [
+        "फोहोरमैला व्यवस्थापन वा पशु सेवा शाखा (पुरानो बडापत्र)",
+        "Waste management or animal services section (older charter)"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "पशु आफैँ नछुनुहोस्; नगरपालिकालाई जानकारी दिनुहोस्। JanataOS मा स्थान पठाउने सुविधा छैन।",
+        "Avoid handling the animal; notify the municipality. JanataOS does not submit location reports."
+      ],
       "dest": "kirtipur:kt-animal-disposal",
       "icon": "☷",
-      "descNe": "सेवा सूचीमा भेटिएको; विस्तृत जानकारी पुष्टि बाँकी।",
-      "descEn": "Listed service; detailed guidance pending."
+      "descNe": "कार्यालय र तयारी मार्गदर्शन।",
+      "descEn": "Office and preparation guidance."
+    },
+    {
+      "id": "kt-reconstruction",
+      "ne": "घर पुनर्निर्माण नक्सा",
+      "en": "Building reconstruction plan",
+      "keywords": " rebuild reconstruction punarnirman ghar naksa पुनर्निर्माण पुनः निर्माण नक्सा",
+      "category": "property",
+      "url": "https://ebps.kirtipurmun.gov.np/Hom/BuildingPermitDocument",
+      "evidence": "municipal_ebps",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "नक्सा स्वीकृत नभएको पुरानो भवनको भुइँतला र चारैतिरको एलिभेसन",
+          "Existing unapproved building ground-floor plan and four elevations"
+        ],
+        [
+          "साइट नक्सा र नयाँ नक्सापासका लागू कागजात",
+          "Site plan and applicable new-building documents"
+        ]
+      ],
+      "who": [
+        "घरधनी वा अधिकारप्राप्त प्रतिनिधि",
+        "Owner or authorized representative"
+      ],
+      "office": [
+        "भवन तथा नक्सा शाखा",
+        "Building and map section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "हालको पुनर्निर्माण अनुमति र संरचनात्मक आवश्यकता इन्जिनियरबाट पुष्टि गर्नुहोस्।",
+        "Confirm current reconstruction approval and structural requirements with an engineer."
+      ],
+      "dest": "kirtipur:kt-reconstruction",
+      "icon": "☷",
+      "descNe": "कार्यालय र तयारी मार्गदर्शन।",
+      "descEn": "Office and preparation guidance."
     }
   ],
+  "pending": [],
   "groups": [
     [
       "family",
