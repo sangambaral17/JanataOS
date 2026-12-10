@@ -2,6 +2,7 @@
 import json
 import re
 from pathlib import Path
+from datetime import date
 from urllib.parse import urlparse
 
 def require(condition, message):
@@ -39,4 +40,13 @@ def load_pack(path):
     require([w[0] for w in p["wards"]]==list(range(1,11)),"ward coverage")
     for w in p["wards"]:
         require(len(w)==5 and w[1]==f"ward{w[0]}.kirtipur@gmail.com" and official(w[2]) and (w[3:]==[None,None] or pair(w[3:])),"ward record")
+    require(isinstance(p["resources"],list) and len(p["resources"])<=100,"resource count")
+    resource_ids=set()
+    for r in p["resources"]:
+        require(set(r)=={"id","kind","ne","en","posted","url","evidence","current_verified"},"resource shape")
+        require(re.fullmatch(r"[a-z0-9-]+",r["id"]) and r["id"] not in resource_ids,"resource id")
+        resource_ids.add(r["id"])
+        require(r["kind"] in {"law","notice"} and r["evidence"] in {"search_listing","cached_listing"} and r["current_verified"] is False,"resource qualification")
+        require(pair([r["ne"],r["en"]]) and official(r["url"]),"resource title or URL")
+        require(re.fullmatch(r"\d{4}-\d{2}-\d{2}",r["posted"]) and date.fromisoformat(r["posted"])<=date.fromisoformat(p["identified"]),"resource posted date")
     return p

@@ -1,7 +1,7 @@
 {
   "schema": "janataos.locality.v1",
   "locality_id": "np-kirtipur",
-  "revision": "2026-12-10.6",
+  "revision": "2026-12-10.7",
   "identified": "2026-12-10",
   "current_verified": false,
   "guides": [
@@ -2256,5 +2256,77 @@
       null,
       null
     ]
+  ],
+  "resources": [
+    {
+      "id": "economic-2083",
+      "kind": "law",
+      "ne": "आर्थिक ऐन २०८३",
+      "en": "Economic Act 2083",
+      "posted": "2026-08-24",
+      "url": "https://www.kirtipurmun.gov.np/information-center?lang=en&type=17",
+      "evidence": "search_listing",
+      "current_verified": false
+    },
+    {
+      "id": "appropriation-2083",
+      "kind": "law",
+      "ne": "विनियोजन ऐन २०८३",
+      "en": "Appropriation Act 2083",
+      "posted": "2026-08-24",
+      "url": "https://www.kirtipurmun.gov.np/information-center?lang=en&type=17",
+      "evidence": "search_listing",
+      "current_verified": false
+    },
+    {
+      "id": "consumer-committee-2083",
+      "kind": "law",
+      "ne": "उपभोक्ता समिति व्यवस्थापन कार्यविधि २०८३",
+      "en": "Consumer committee management procedure 2083",
+      "posted": "2026-11-24",
+      "url": "https://www.kirtipurmun.gov.np/information-center?lang=en&type=17",
+      "evidence": "search_listing",
+      "current_verified": false
+    },
+    {
+      "id": "sarangi-training",
+      "kind": "notice",
+      "ne": "सारङ्गी निर्माण तालिम सूचना",
+      "en": "Sarangi-making training notice",
+      "posted": "2026-08-06",
+      "url": "https://kirtipurmun.gov.np/announcements/saraga-naramanae-talma-samabnathha-sacana?lang=en",
+      "evidence": "cached_listing",
+      "current_verified": false
+    },
+    {
+      "id": "mediators",
+      "kind": "notice",
+      "ne": "मेलमिलापकर्ता सूची अद्यावधिक",
+      "en": "Mediator list update notice",
+      "posted": "2026-08-04",
+      "url": "https://kirtipurmun.gov.np/announcements/malmalpakarataharaka-namaval-athayavathhaka-eva-sacakata-garaeka-bra-sacanaaaaa?lang=en",
+      "evidence": "cached_listing",
+      "current_verified": false
+    },
+    {
+      "id": "teacher-transfer",
+      "kind": "notice",
+      "ne": "शिक्षक सरुवा आवेदन सूचना",
+      "en": "Teacher transfer application notice",
+      "posted": "2026-07-28",
+      "url": "https://kirtipurmun.gov.np/announcements/shakashhaka-sarava-samabnathha-tharakhasata-aahavana-samabnathhama?lang=en",
+      "evidence": "cached_listing",
+      "current_verified": false
+    },
+    {
+      "id": "judicial-files",
+      "kind": "notice",
+      "ne": "न्यायिक समितिका नष्ट भएका मिसिल सम्बन्धी सूचना",
+      "en": "Notice concerning destroyed judicial committee files",
+      "posted": "2026-07-27",
+      "url": "https://kirtipurmun.gov.np/announcements/nayayaka-samataka-matahata-rahaka-nashhata-bhaeka-masal-samabnathha-sacana?lang=en",
+      "evidence": "cached_listing",
+      "current_verified": false
+    }
   ]
 }
