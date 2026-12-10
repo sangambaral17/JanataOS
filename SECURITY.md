@@ -1,0 +1,2 @@
+# Security and privacy
+Do not post secrets, citizen documents, identity numbers, credentials or exploit details in public issues. Use GitHub private vulnerability reporting if enabled; otherwise request a private contact channel without including sensitive details. No supported production release yet. Proposed security controls are documented in docs/ARCHITECTURE.md. Report data inaccuracies via a public issue only when it contains no personal data. Private vulnerability reporting setup and response procedure are pending founder review.
