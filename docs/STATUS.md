@@ -1,5 +1,5 @@
 # Project status — 2026-12-10
-J0 IN PROGRESS; J1 exploratory concepts prepared in parallel, not approved. No production application/deployment.
+J0 IN PROGRESS; J1 brand direction approved (BR-001); product mockups and final asset QA pending. No production application/deployment.
 
 ## Verified baseline
 Public repository sangambaral17/JanataOS, main, admin/push confirmed. PR #1 merged; checkpoint 1678e5cf989326170ce72e32cb50774a08a9a43f. All 11 files fetched, README internal link targets present, basic secret pattern scan no matches (not full audit). main unprotected; branch protection pending. Active design/evidence branch development/j0-evidence-j1-concepts.
@@ -14,7 +14,7 @@ Candidate source register with 5 Nepal source pages and 3 benchmark/standard ref
 - Product/architecture/governance: draft; pilot/cost planning draft; actual provider qualification pending.
 - Domain and brand clearance: unresolved; registry lookup not verified; no purchase.
 - License and public contribution terms: founder decision pending.
-- J1: 3 unapproved logo sketches and 18 initial layouts; high-fidelity module-specific designs, complete localization, responsive and accessibility validation and explicit founder approval pending.
+- J1: refined Concept C approved by founder on 2026-12-10; see design/brand/BR-001.md. Vector reconstruction and asset QA pending. 18 initial layouts; high-fidelity module-specific designs, complete localization, responsive/accessibility validation and explicit product mockup approval pending.
 - No purchases, production services, partnership or deployment.
 
-Next: reconcile original package; close J0, review design concepts, refine 18 desktop/mobile experiences. See docs/J1_HANDOFF.md.
+Next: reconcile original package; close J0, apply locked identity, refine 18 desktop/mobile experiences. See docs/J1_HANDOFF.md.

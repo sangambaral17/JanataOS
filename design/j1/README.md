@@ -28,4 +28,4 @@ Open atlas.html locally with logos/ alongside it. 18 screen concepts, each selec
 - error/white: 6.57:1
 - focus/white: 5.86:1
 - primary/paper: 6.05:1
-These are arithmetic checks on selected opaque colors only, not WCAG certification. Browser and assistive technology tests pending. Candidate fonts must be license/performance reviewed. Choose or revise identity before major frontend work. No trademark clearance claimed.
+These are arithmetic checks on selected opaque colors only, not WCAG certification. Browser and assistive technology tests pending. Candidate fonts must be license/performance reviewed. Brand direction approved: refined Concept C, see ../brand/BR-001.md. Earlier sketches are archived concepts. Final vector QA and product mockup approval required before major frontend work. No trademark clearance claimed.
