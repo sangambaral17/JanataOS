@@ -37,3 +37,9 @@ with TemporaryDirectory() as temp:
     assert result["rejected_files"]==10 and result["accepted_outcome_files"]==2
     assert result["verified_citizen_impact"] is False
 print("PASS: Actual outcome, correction, 33-record catalogue downloads and 10 malformed/nonconsenting report rejection cases")
+
+checklist=(root/"janataos-kirtipur-birth.txt").read_text(encoding="utf-8")
+assert "JanataOS — Kirtipur — Birth registration" in checklist
+assert "Selected ward: 4" in checklist and "[x] Parent and informant ID copies" in checklist
+assert "current applicability unconfirmed" in checklist and "donidcr.gov.np" in checklist
+print("PASS: Actual Kirtipur birth registration checklist contains ward, document marks and source caution")
