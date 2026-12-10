@@ -74,3 +74,79 @@ jobs:
             await delay(500);try{rmSync(profile,{recursive:true,force:true})}catch{}
           }
           JS
+  firefox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run standalone acceptance in Firefox
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 preview/build_sites.py
+          firefox --version
+          geckodriver --version
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/janata-server.log 2>&1 &
+          server=$!
+          geckodriver --host 127.0.0.1 --port 4444 >/tmp/janata-gecko.log 2>&1 &
+          driver=$!
+          trap 'kill "$server" "$driver" 2>/dev/null || true' EXIT
+          python3 - <<'PY'
+          import json, tempfile, time, urllib.request
+          from pathlib import Path
+          def call(method, path, body=None):
+              req=urllib.request.Request('http://127.0.0.1:4444'+path,data=None if body is None else json.dumps(body).encode(),method=method,headers={'Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=45) as res:
+                  return json.load(res)['value']
+          for i in range(50):
+              try:
+                  call('GET','/status')
+                  break
+              except OSError:
+                  time.sleep(.2)
+          with tempfile.TemporaryDirectory() as directory:
+              session=call('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'firefox','moz:firefoxOptions':{'args':['-headless'],'prefs':{'browser.download.folderList':2,'browser.download.dir':directory,'browser.download.useDownloadDir':True,'browser.helperApps.neverAsk.saveToDisk':'image/jpeg,text/plain','browser.download.alwaysOpenPanel':False}}}}})['sessionId']
+              base='/session/'+session
+              try:
+                  call('POST',base+'/url',{'url':'http://127.0.0.1:8765/preview/tests/browser.html?downloads=1&standalone=1'})
+                  for _ in range(120):
+                      report=call('POST',base+'/execute/sync',{'script':"return {status:document.getElementById('summary')?.dataset.status,summary:document.getElementById('summary')?.textContent,results:document.getElementById('results')?.innerText}",'args':[]})
+                      if report['status'] in ('passed','failed'): break
+                      time.sleep(.25)
+                  print(report['results'],report['summary'],sep='\n')
+                  if report['status']!='passed': raise SystemExit('Firefox acceptance failed')
+                  jpeg=Path(directory)/'janataos-image.jpg'
+                  txt=Path(directory)/'janataos-feedback.txt'
+                  for _ in range(40):
+                      if jpeg.exists() and txt.exists(): break
+                      time.sleep(.25)
+                  raw=jpeg.read_bytes()
+                  assert len(raw)>100 and raw[:2]==bytes([255,216]) and raw[-2:]==bytes([255,217]), 'Invalid JPEG'
+                  assert 'Ease: 5/5' in txt.read_text() and 'Synthetic download QA' in txt.read_text(), 'Invalid feedback'
+                  print('PASS: Firefox downloaded JPEG and feedback bytes')
+              finally:
+                  call('DELETE',base)
+          PY
+  package:
+    needs: [chromium, firefox]
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rebuild verified single-file candidate
+        run: |
+          python3 preview/build_sites.py
+          cd preview/dist
+          sha256sum index.html > SHA256SUMS.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: JanataOS-Sites-preview
+          path: |
+            preview/dist/index.html
+            preview/dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
