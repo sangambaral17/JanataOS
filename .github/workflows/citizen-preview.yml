@@ -29,7 +29,8 @@ jobs:
           import {spawn,execFileSync} from 'node:child_process';
           import {mkdtempSync,rmSync,mkdirSync,readdirSync,readFileSync,existsSync} from 'node:fs';
           import {tmpdir} from 'node:os';
-          import {join} from 'node:path';
+          import {join,resolve} from 'node:path';
+          import {pathToFileURL} from 'node:url';
           const profile=mkdtempSync(join(tmpdir(),'janata-chrome-'));
           const downloads=join(profile,'downloads');mkdirSync(downloads);
           const chrome=spawn('google-chrome',['--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--remote-debugging-port=9222','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
@@ -79,6 +80,25 @@ jobs:
             const writes=requests.filter(r=>!['GET','HEAD'].includes(r.method));
             if(external.length||writes.length)throw Error('Unexpected network activity: '+JSON.stringify({external,writes}));
             console.log('PASS: No external page requests or write requests during synthetic browser session');
+            // Actual keyboard navigation on a fresh standalone page.
+            await call('Page.navigate',{url:'http://127.0.0.1:8765/preview/dist/index.html'});
+            for(let i=0;i<40;i++){const v=await call('Runtime.evaluate',{expression:"location.pathname.endsWith('/dist/index.html') && !!document.querySelector('#view h1')",returnByValue:true});if(v.result.value)break;await delay(100)}
+            const key=async(k,code,v)=>{await call('Input.dispatchKeyEvent',{type:'keyDown',key:k,code,windowsVirtualKeyCode:v,nativeVirtualKeyCode:v});await call('Input.dispatchKeyEvent',{type:'keyUp',key:k,code,windowsVirtualKeyCode:v,nativeVirtualKeyCode:v})};
+            await key('Tab','Tab',9);
+            let focused=await call('Runtime.evaluate',{expression:"document.activeElement.classList.contains('skip')",returnByValue:true});
+            if(!focused.result.value)throw Error('Chrome skip link not first tab stop');
+            await key('Enter','Enter',13);
+            focused=await call('Runtime.evaluate',{expression:"document.activeElement.id === 'main'",returnByValue:true});
+            if(!focused.result.value)throw Error('Chrome skip link failed');
+            const ax=await call('Accessibility.getFullAXTree',{});
+            if(!ax.nodes.some(n=>n.role?.value==='main')||!ax.nodes.some(n=>n.role?.value==='navigation'&&n.name?.value)||!ax.nodes.some(n=>n.role?.value==='heading'&&n.name?.value))throw Error('Missing exposed AX landmarks');
+            console.log('PASS: Chrome keyboard skip link and exposed accessibility landmarks');
+            await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+            await call('Page.navigate',{url:pathToFileURL(resolve('preview/dist/index.html')).href});
+            for(let i=0;i<40;i++){const v=await call('Runtime.evaluate',{expression:"location.protocol==='file:' && !!document.querySelector('#view h1')",returnByValue:true});if(v.result.value)break;await delay(100)}
+            const offline=await call('Runtime.evaluate',{expression:readFileSync('preview/tests/local_file.js','utf8'),awaitPromise:true,returnByValue:true});
+            if(offline.exceptionDetails||!offline.result.value?.startsWith('PASS:'))throw Error('Local file acceptance failed: '+JSON.stringify(offline));
+            console.log(offline.result.value);
           } finally {
             socket?.close();chrome.kill();
             await delay(500);try{rmSync(profile,{recursive:true,force:true})}catch{}
@@ -148,6 +168,11 @@ jobs:
                   subprocess.run([sys.executable,'preview/tests/validate_image_pdf.py',str(pdf)],check=True)
                   subprocess.run([sys.executable,'preview/tests/validate_edited_pdfs.py',directory],check=True)
                   subprocess.run([sys.executable,'preview/tests/validate_reports.py',directory],check=True)
+                  call('POST',base+'/url',{'url':Path('preview/dist/index.html').resolve().as_uri()})
+                  expression=Path('preview/tests/local_file.js').read_text()
+                  local=call('POST',base+'/execute/async',{'script':"const done=arguments[arguments.length-1]; ("+expression.strip()+").then(done,e=>done('FAIL: '+e.message));",'args':[]})
+                  assert local.startswith('PASS:'),local
+                  print(local)
               finally:
                   call('DELETE',base)
           PY
