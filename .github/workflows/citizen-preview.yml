@@ -11,6 +11,8 @@ jobs:
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - name: Run local synthetic browser acceptance
         shell: bash
         run: |
@@ -19,19 +21,40 @@ jobs:
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/preview/tests/browser.html >/dev/null && break; sleep 0.2; done
-          google-chrome --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --disable-background-networking --no-first-run --virtual-time-budget=15000 --dump-dom http://127.0.0.1:8765/preview/tests/browser.html >/tmp/janata-browser.html
-          python3 - <<'PY'
-          from html.parser import HTMLParser
-          from pathlib import Path
-          class Report(HTMLParser):
-              status = None
-              def handle_starttag(self, tag, attrs):
-                  a = dict(attrs)
-                  if a.get('id') == 'summary': self.status = a.get('data-status')
-              def handle_data(self, data):
-                  if data.strip().startswith(('PASS:', 'FAIL:')): print(data.strip())
-          report = Report()
-          report.feed(Path('/tmp/janata-browser.html').read_text())
-          print('Browser acceptance:', report.status)
-          if report.status != 'passed': raise SystemExit(1)
-          PY
+          node --input-type=module <<'JS'
+          import {spawn} from 'node:child_process';
+          import {mkdtempSync,rmSync} from 'node:fs';
+          import {tmpdir} from 'node:os';
+          import {join} from 'node:path';
+          const profile=mkdtempSync(join(tmpdir(),'janata-chrome-'));
+          const chrome=spawn('google-chrome',['--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--remote-debugging-port=9222','--user-data-dir='+profile,'http://127.0.0.1:8765/preview/tests/browser.html'],{stdio:'ignore'});
+          const delay=ms=>new Promise(r=>setTimeout(r,ms));
+          let socket;
+          try {
+            let target;
+            for(let i=0;i<80&&!target;i++){
+              try{target=(await (await fetch('http://127.0.0.1:9222/json/list')).json()).find(t=>t.type==='page'&&t.url.includes('/preview/tests/browser.html'))}catch{}
+              if(!target)await delay(250);
+            }
+            if(!target)throw Error('No browser target');
+            socket=new WebSocket(target.webSocketDebuggerUrl);
+            await new Promise((resolve,reject)=>{socket.addEventListener('open',resolve,{once:true});socket.addEventListener('error',reject,{once:true})});
+            let id=0;
+            const pending=new Map();
+            socket.addEventListener('message',e=>{const msg=JSON.parse(e.data);const p=pending.get(msg.id);if(p){pending.delete(msg.id);msg.error?p.reject(Error(msg.error.message)):p.resolve(msg.result)}});
+            const call=(method,params)=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});socket.send(JSON.stringify({id:n,method,params}))});
+            let report;
+            for(let i=0;i<120;i++){
+              const value=await call('Runtime.evaluate',{expression:"JSON.stringify({status:document.getElementById('summary')?.dataset.status,summary:document.getElementById('summary')?.textContent,results:document.getElementById('results')?.innerText})",returnByValue:true});
+              report=JSON.parse(value.result.value);
+              if(['passed','failed'].includes(report.status))break;
+              await delay(250);
+            }
+            console.log(report.results);
+            console.log(report.summary);
+            if(report.status!=='passed')throw Error('Browser acceptance: '+report.status);
+          } finally {
+            socket?.close();chrome.kill();
+            await delay(500);try{rmSync(profile,{recursive:true,force:true})}catch{}
+          }
+          JS
