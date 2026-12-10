@@ -31,3 +31,26 @@ Public website pages were manually inspected on 10 December 2026. Page access is
 | NP-04B | Department social security allowance rate — https://donidcr.gov.np/pages/social-security-allowance-rate/ | Direct page opened; published category table, effective date and amendments unresolved | Category discovery and official link only; no amounts/eligibility reproduced |
 
 13 searchable records: six civil/local service referrals (birth, marriage, migration, death, divorce, local services); seven benefits referrals (senior citizens, disability, children/families, single women, widows, endangered Indigenous communities, social security). Category labels are descriptive, not eligibility criteria. Next evidence gate: verify exact effective legal instruments and municipal schedule versions, translation and independent human review, and corrections/expiry procedure. No automated bulk ingestion or source rights assertion. No government partnership claimed.
+
+## Sector referral expansion — 2026-12-10
+15 public-source records located through web search on 10 December 2026. Search retrieval only, not independent direct browser access or validation of current availability, individual listings, fee schedules, eligibility, medical services, deadlines, or redistribution rights. Links only; no bulk copying, automated ingestion, or live-feed claims.
+
+| Sector | Publisher and referral | Intended discovery |
+|---|---|---|
+| Health | National Health Facility Registry — https://nhfr.mohp.gov.np/search | Facility lookup |
+| Health | Health Insurance Board — https://hib.gov.np/ | Insurance guidance |
+| Health | Health Insurance Board — https://hib.gov.np/category/service-provider/ | Provider notices |
+| Employment | National Employment Promotion Programme — https://www.pmep.gov.np/notice | Public employment programme notices |
+| Employment | Department of Foreign Employment — https://foreignjob.dofe.gov.np/ | Official job-search referral |
+| Employment | Department of Foreign Employment — https://dofe.gov.np/ | Labour approval guidance |
+| Employment | Public Service Commission — https://psc.gov.np/category/advertisement | Public vacancies notices |
+| Education | CEHRD — https://cehrd.gov.np/category/notice/ | Scholarship and school notices |
+| Education | CTEVT — https://www.ctevt.org.np/ | Technical/vocational education |
+| Education | CTEVT — https://ctevt.org.np/public/index.php/quotas-scholarships | Scholarship guidance |
+| Education | National Examination Board — https://neb.gov.np/ | Examination notices |
+| Agriculture | Kalimati market — https://kalimatimarket.gov.np/price | Dated wholesale market information; search retrieval showed no table data for selected date, so no price reproduced |
+| Agriculture | Agriculture Information and Training Centre — https://www.aitc.gov.np/ | Training notices |
+| Agriculture | NARC — https://agritechinfo.narc.gov.np/ | Agricultural technology information |
+| Agriculture | Department of Agriculture — https://doanepal.gov.np/home | Programme and service notices |
+
+Health directory does not diagnose, recommend treatments or provide emergency dispatch. Employment is referral-only, not a vacancy aggregator or guarantee; no recruitment or payment processing. Education does not decide eligibility or display unverified deadlines. Agriculture does not present wholesale prices as retail/farm-gate prices or provide crop treatment recommendations. Each record is marked source located, direct access unconfirmed. Human translation and applicability review remain pending. Search keywords include English, Nepali and selected Romanized aliases; not comprehensive transliteration.
