@@ -54,3 +54,16 @@ Public website pages were manually inspected on 10 December 2026. Page access is
 | Agriculture | Department of Agriculture — https://doanepal.gov.np/home | Programme and service notices |
 
 Health directory does not diagnose, recommend treatments or provide emergency dispatch. Employment is referral-only, not a vacancy aggregator or guarantee; no recruitment or payment processing. Education does not decide eligibility or display unverified deadlines. Agriculture does not present wholesale prices as retail/farm-gate prices or provide crop treatment recommendations. Each record is marked source located, direct access unconfirmed. Human translation and applicability review remain pending. Search keywords include English, Nepali and selected Romanized aliases; not comprehensive transliteration.
+
+## Nepal Live referral sources — 2026-12-10
+Search-located official monitoring endpoints (not authorized live data adapters):
+
+| Source | Intended use | Qualification |
+|---|---|---|
+| https://dhm.gov.np/ — DHM | Weather bulletins | Search located; no feed or current conditions imported |
+| https://www.hydrology.gov.np/ — DHM Hydrology | River/rainfall/flood information | Search located; no station readings or alerts imported |
+| https://satark.bipadportal.gov.np/ — SATARK/BIPAD | Disaster risk information | Search located; no incident status or risk scores imported |
+| https://pollution.gov.np/portal/ — Department of Environment | Air quality | Search located; no AQI or station data imported |
+| https://seismonepal.gov.np/en/earthquakes — NEMRC | Earthquake reports | Search located; no event measurements imported |
+
+JanataOS presents all five as referral-only and feed not connected. No reassuring zero values, no invented timestamps, no automatic emergency notifications. Official instructions take precedence. Future adapters require publisher terms/rights review, time-zone/units/schema qualification, stale-data handling, source outage policy, independent safety review and cost caps. No proxying or bulk scraping authorized. Ask Janata currently matches keywords in the local catalogue, not generative AI or open-domain question answering.
