@@ -17,7 +17,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 preview/build_sites.py
+          python3 -m venv /tmp/janata-build-env
+          /tmp/janata-build-env/bin/python -m pip install --disable-pip-version-check -r preview/requirements-build.txt
+          /tmp/janata-build-env/bin/python preview/build_sites.py --optimized
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/janata-server.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
@@ -85,7 +87,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 preview/build_sites.py
+          python3 -m venv /tmp/janata-build-env
+          /tmp/janata-build-env/bin/python -m pip install --disable-pip-version-check -r preview/requirements-build.txt
+          /tmp/janata-build-env/bin/python preview/build_sites.py --optimized
           firefox --version
           geckodriver --version
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/janata-server.log 2>&1 &
@@ -139,7 +143,9 @@ jobs:
           persist-credentials: false
       - name: Rebuild verified single-file candidate
         run: |
-          python3 preview/build_sites.py
+          python3 -m venv /tmp/janata-build-env
+          /tmp/janata-build-env/bin/python -m pip install --disable-pip-version-check -r preview/requirements-build.txt
+          /tmp/janata-build-env/bin/python preview/build_sites.py --optimized
           cd preview/dist
           sha256sum index.html > SHA256SUMS.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
