@@ -61,8 +61,8 @@ def main():
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     pack = load_pack(ROOT / "localities" / "np-kirtipur.json")
     pattern = r"/\* LOCALITY_PACK_START \*/.*?/\* LOCALITY_PACK_END \*/"
-    # ASCII JSON prevents literal markup and JavaScript line separators.
-    payload = json.dumps(pack, ensure_ascii=True, separators=(",", ":")).replace("<", r"\u003c")
+    # Compact UTF-8 JSON; escape literal markup and JavaScript line separators.
+    payload = json.dumps(pack, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c").replace("\u2028", r"\u2028").replace("\u2029", r"\u2029")
     html, count = re.subn(pattern, lambda _: "/* LOCALITY_PACK_START */" + payload + "/* LOCALITY_PACK_END */", html, flags=re.DOTALL)
     if count != 1:
         raise ValueError("Unexpected locality pack marker")

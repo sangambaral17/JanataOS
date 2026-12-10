@@ -1,7 +1,7 @@
 {
   "schema": "janataos.locality.v1",
   "locality_id": "np-kirtipur",
-  "revision": "2026-12-10.4",
+  "revision": "2026-12-10.5",
   "identified": "2026-12-10",
   "current_verified": false,
   "guides": [
@@ -1485,6 +1485,470 @@
         "Older disclosure describes assessment and receipt issuance. Current 2083 rates, exemptions and penalties are not calculated."
       ],
       "dest": "kirtipur:kt-property-tax",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-temporary-residence",
+      "ne": "अस्थायी बसोबास सिफारिस",
+      "en": "Temporary residence recommendation",
+      "keywords": "asthai basobas temporary residence rental tenant अस्थायी बसोबास भाडा",
+      "category": "identity",
+      "url": "https://kirtipurmun.gov.np/storage/01K567ZFCTN7GNXCC2WP1R3S12.pdf?lang=ne",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "व्यहोरा खुलेको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "नागरिकता प्रतिलिपि",
+          "Citizenship copy"
+        ],
+        [
+          "घर नम्बर, टोल र बाटो खुल्ने प्रमाण",
+          "Evidence identifying house number, neighborhood and road"
+        ],
+        [
+          "भाडामा भए घरधनीको सनाखत र परिचय प्रतिलिपि",
+          "Landlord verification and ID copy if renting"
+        ],
+        [
+          "कर्मचारी भए कार्यरत कार्यालयको पत्र",
+          "Employer letter if employed"
+        ],
+        [
+          "भाडामा भए बहाल सम्झौता र लागू कर प्रमाण",
+          "Lease and applicable rental-tax evidence if rented"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालय; हालको शाखा पुष्टि गर्नुहोस्",
+        "Relevant ward office; confirm current section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "पुरानो सूचीका बहाल सर्तहरू हाल पुष्टि गर्नुहोस्।",
+        "Confirm the older list’s conditional lease requirements with the ward."
+      ],
+      "dest": "kirtipur:kt-temporary-residence",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-permanent-residence",
+      "ne": "स्थायी बसोबास सिफारिस",
+      "en": "Permanent residence recommendation",
+      "keywords": "sthai basobas permanent residence residency स्थायी बसोबास",
+      "category": "identity",
+      "url": "https://kirtipurmun.gov.np/storage/01K567ZFCTN7GNXCC2WP1R3S12.pdf?lang=ne",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "व्यहोरा खुलेको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "नागरिकता प्रतिलिपि",
+          "Citizenship copy"
+        ],
+        [
+          "बसाइँ सरेको भए बसाइँसराइ प्रमाण",
+          "Migration record if relocated"
+        ],
+        [
+          "लागू सम्पत्ति कर रसिद",
+          "Applicable property-tax receipt"
+        ],
+        [
+          "जग्गाधनी प्रमाणको प्रतिलिपि",
+          "Land ownership copy"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालय; हालको शाखा पुष्टि गर्नुहोस्",
+        "Relevant ward office; confirm current section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "घरजग्गा आफ्नो नाममा नभए वैकल्पिक प्रमाण सोध्नुहोस्।",
+        "If property is not in your name, ask about acceptable alternative evidence."
+      ],
+      "dest": "kirtipur:kt-permanent-residence",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-business-recommendation",
+      "ne": "व्यवसाय दर्ता सिफारिस",
+      "en": "Business registration recommendation",
+      "keywords": "byabasaya darta business registration recommendation shop पसल व्यवसाय दर्ता",
+      "category": "business",
+      "url": "https://kirtipurmun.gov.np/storage/01K567ZFCTN7GNXCC2WP1R3S12.pdf?lang=ne",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "व्यहोरा खुलेको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "नागरिकता प्रतिलिपि",
+          "Citizenship copy"
+        ],
+        [
+          "आफ्नो घरमा भए सम्पत्ति कर रसिद",
+          "Property-tax receipt if using own premises"
+        ],
+        [
+          "भाडामा भए बहाल सम्झौता",
+          "Lease agreement if renting"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालय; हालको शाखा पुष्टि गर्नुहोस्",
+        "Relevant ward office; confirm current section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "यो वडा सिफारिस हो, व्यवसाय दर्ता प्रमाणपत्र होइन। छुट्टै दर्ता र कर प्रक्रिया पुष्टि गर्नुहोस्।",
+        "This is a ward recommendation, not a business registration certificate. Confirm separate registration and tax procedures."
+      ],
+      "dest": "kirtipur:kt-business-recommendation",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-business-closure",
+      "ne": "व्यवसाय बन्द सिफारिस",
+      "en": "Business closure recommendation",
+      "keywords": "business close closure band banda व्यवसाय बन्द खारेजी",
+      "category": "business",
+      "url": "https://kirtipurmun.gov.np/storage/01K567VBZQ1883DN1ZF2BMFWSC.pdf",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "व्यवसाय विवरणसहित बन्द गर्ने निवेदन",
+          "Application describing business and closure"
+        ],
+        [
+          "नागरिकता प्रतिलिपि",
+          "Citizenship copy"
+        ],
+        [
+          "चालु वर्षसम्म नवीकरण भएको प्रमाणपत्रको सक्कल",
+          "Original registration certificate renewed through applicable year"
+        ],
+        [
+          "भाडामा भए बहाल सम्झौता र लागू कर प्रमाण",
+          "Lease and applicable rental-tax evidence if rented"
+        ],
+        [
+          "विदेशीको हकमा लागू परिचय वा दूतावास प्रमाण",
+          "Applicable identity or embassy evidence for foreign applicants"
+        ],
+        [
+          "लागू सम्पत्ति कर रसिद",
+          "Applicable property-tax receipt"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालय; हालको शाखा पुष्टि गर्नुहोस्",
+        "Relevant ward office; confirm current section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "सिफारिसले दर्ता वा कर दायित्व स्वतः अन्त्य गर्दैन।",
+        "A recommendation does not automatically cancel registration or tax liabilities. Confirm with the relevant authorities."
+      ],
+      "dest": "kirtipur:kt-business-closure",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-business-inactive",
+      "ne": "व्यवसाय सञ्चालन नभएको सिफारिस",
+      "en": "Business inactivity recommendation",
+      "keywords": "business inactive not operating byabasaya sanchalan nabhayeko व्यवसाय सञ्चालन नभएको",
+      "category": "business",
+      "url": "https://kirtipurmun.gov.np/storage/01K567ZFCTN7GNXCC2WP1R3S12.pdf?lang=ne",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "सञ्चालन नभएको कारण खुल्ने निवेदन",
+          "Application explaining non-operation"
+        ],
+        [
+          "नागरिकता प्रतिलिपि",
+          "Citizenship copy"
+        ],
+        [
+          "स्थानीय व्यवसाय दर्ता प्रमाण",
+          "Local business registration evidence"
+        ],
+        [
+          "लागू सम्पत्ति कर रसिद",
+          "Applicable property-tax receipt"
+        ],
+        [
+          "भाडामा भए बहाल सम्झौता र लागू कर प्रमाण",
+          "Lease and applicable rental-tax evidence if rented"
+        ],
+        [
+          "आवश्यक भए स्थलगत प्रतिवेदन वा सर्जमिन",
+          "Site inspection or local inquiry if required"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालय; हालको शाखा पुष्टि गर्नुहोस्",
+        "Relevant ward office; confirm current section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "सञ्चालन नभएको सिफारिस र औपचारिक खारेजी फरक हुन्।",
+        "Inactivity recommendation and formal closure are different procedures."
+      ],
+      "dest": "kirtipur:kt-business-inactive",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-industry-relocation",
+      "ne": "उद्योग ठाउँसारी सिफारिस",
+      "en": "Industry relocation recommendation",
+      "keywords": "udyog industry relocation place transfer उद्योग ठाउँ सारी ठाउँसारी",
+      "category": "business",
+      "url": "https://kirtipurmun.gov.np/storage/01K567ZFCTN7GNXCC2WP1R3S12.pdf?lang=ne",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "व्यहोरा खुलेको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "उद्योग दर्ता प्रमाणको प्रतिलिपि",
+          "Industry registration copy"
+        ],
+        [
+          "नवीकरण भएको स्थानीय व्यवसाय दर्ता",
+          "Renewed local business registration"
+        ],
+        [
+          "लागू सम्पत्ति कर रसिद",
+          "Applicable property-tax receipt"
+        ],
+        [
+          "भाडामा भए बहाल सम्झौता र लागू कर प्रमाण",
+          "Lease and applicable rental-tax evidence if rented"
+        ],
+        [
+          "गन्तव्य कार्यालयको अनुमति वा सिफारिस",
+          "Permission or recommendation from relevant destination office"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालय; हालको शाखा पुष्टि गर्नुहोस्",
+        "Relevant ward office; confirm current section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "नयाँ स्थान र उद्योग प्रकार अनुसार अनुमति फरक हुन सक्छ।",
+        "Approvals may differ by destination and industry type."
+      ],
+      "dest": "kirtipur:kt-industry-relocation",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-house-road",
+      "ne": "घर बाटो प्रमाणित",
+      "en": "House and road certification",
+      "keywords": "ghar bato house road access certification घर बाटो सिफारिस प्रमाणित",
+      "category": "property",
+      "url": "https://kirtipurmun.gov.np/storage/01K55VFN41Z669J4NDA70GP2XV.pdf",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "बाटो र टोल खुलेको निवेदन",
+          "Application identifying road and neighborhood"
+        ],
+        [
+          "नागरिकता प्रतिलिपि",
+          "Citizenship copy"
+        ],
+        [
+          "जग्गाधनी प्रमाणको प्रतिलिपि",
+          "Land ownership copy"
+        ],
+        [
+          "प्रमाणित नापी नक्सा",
+          "Certified cadastral map"
+        ],
+        [
+          "लागू सम्पत्ति कर रसिद",
+          "Applicable property-tax receipt"
+        ],
+        [
+          "लेनदेन भए दुवै पक्षको परिचय वा अधिकृत वारिस प्रमाण",
+          "For a transaction, both parties’ ID or authorized representative evidence"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालय; हालको शाखा पुष्टि गर्नुहोस्",
+        "Relevant ward office; confirm current section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "पुरानो विवरणमा निरीक्षण र प्रयोजन अनुसार शुल्क उल्लेख छ। हालको दर पुष्टि गर्नुहोस्।",
+        "The older record describes inspection and purpose-specific fees. Confirm current rates and process."
+      ],
+      "dest": "kirtipur:kt-house-road",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-boundary",
+      "ne": "चार किल्ला प्रमाणित",
+      "en": "Land boundary certification",
+      "keywords": "char killa charkilla boundary land parcel चार किल्ला चारकिल्ला",
+      "category": "property",
+      "url": "https://kirtipurmun.gov.np/storage/01K55VFN41Z669J4NDA70GP2XV.pdf",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "व्यहोरा खुलेको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "नागरिकता प्रतिलिपि",
+          "Citizenship copy"
+        ],
+        [
+          "जग्गाधनी प्रमाणको प्रतिलिपि",
+          "Land ownership copy"
+        ],
+        [
+          "प्रमाणित नापी नक्साको प्रतिलिपि",
+          "Certified cadastral map copy"
+        ],
+        [
+          "लागू सम्पत्ति कर रसिद",
+          "Applicable property-tax receipt"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालय; हालको शाखा पुष्टि गर्नुहोस्",
+        "Relevant ward office; confirm current section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "यो तयारी हो, जग्गाको हक वा सीमा विवादको फैसला होइन।",
+        "This prepares for certification; it does not decide ownership or boundary disputes."
+      ],
+      "dest": "kirtipur:kt-boundary",
       "icon": "☷",
       "descNe": "कार्यालय र कागजात तयारी।",
       "descEn": "Office and document preparation."
