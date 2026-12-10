@@ -92,11 +92,15 @@ with sync_playwright() as p, TemporaryDirectory() as temp:
     writes = [(m,u) for m,u in requests if m not in ("GET","HEAD")]
     assert not unexpected and not writes, (unexpected,writes)
     print("PASS: No external page requests or network writes")
-    # File URL: a separate context, no server or third-party network for the local copy.
-    local=browser.new_context(offline=True)
+    # Linux WebKit rejects file URL navigation in offline emulation itself.
+    # Test file access in a separate context, observing all HTTP(S) requests.
+    local=browser.new_context()
+    local_requests=[]
+    local.on('request',lambda r:local_requests.append(r.url))
     local_page=local.new_page()
     local_page.goto(Path("preview/dist/index.html").resolve().as_uri(),wait_until="load")
     print(local_page.evaluate(Path("preview/tests/local_file.js").read_text()))
+    assert not any(u.startswith(('http:','https:')) for u in local_requests),local_requests
     local.close()
     context.close()
     browser.close()
