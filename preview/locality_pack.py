@@ -33,8 +33,8 @@ def load_pack(path):
         if g in p["pending"]:
             require(set(g)==base and g["evidence"]=="department_listing" and g["scope"]=="kirtipur","pending records must not contain unqualified claims")
         else:
-            require(set(g)==base|{"docs","who","office","fee","time","note"} and g["evidence"] in {"national_faq","municipal_page","municipal_ebps","district_guidance"} and g["scope"] in {"national","kirtipur","district"},"guide shape")
-            require((g["evidence"],g["scope"]) in {("national_faq","national"),("municipal_page","kirtipur"),("municipal_ebps","kirtipur"),("district_guidance","district")},"evidence scope mismatch")
+            require(set(g)==base|{"docs","who","office","fee","time","note"} and g["evidence"] in {"national_faq","municipal_page","municipal_ebps","district_guidance","historical_municipal"} and g["scope"] in {"national","kirtipur","district"},"guide shape")
+            require((g["evidence"],g["scope"]) in {("national_faq","national"),("municipal_page","kirtipur"),("municipal_ebps","kirtipur"),("district_guidance","district"),("historical_municipal","kirtipur")},"evidence scope mismatch")
             require(len(g["docs"])>=2 and all(pair(d) for d in g["docs"]) and all(pair(g[k]) for k in ("who","office","fee","time","note")),"bilingual content")
     require([w[0] for w in p["wards"]]==list(range(1,11)),"ward coverage")
     for w in p["wards"]:

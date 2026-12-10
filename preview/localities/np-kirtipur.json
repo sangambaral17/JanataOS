@@ -1,7 +1,7 @@
 {
   "schema": "janataos.locality.v1",
   "locality_id": "np-kirtipur",
-  "revision": "2026-12-10.3",
+  "revision": "2026-12-10.4",
   "identified": "2026-12-10",
   "current_verified": false,
   "guides": [
@@ -1164,6 +1164,330 @@
       "icon": "☷",
       "descNe": "कार्यालय, तयारी र प्रकाशित जानकारी।",
       "descEn": "Office, preparation and published information."
+    },
+    {
+      "id": "kt-national-id",
+      "ne": "राष्ट्रिय परिचयपत्र",
+      "en": "National identity card",
+      "keywords": "nid national id rastriya parichayapatra राष्ट्रिय परिचयपत्र एनआईडी",
+      "category": "identity",
+      "url": "https://donidcr.gov.np/pages/abboyed-asked-questions--rational-identity-10/",
+      "evidence": "national_faq",
+      "scope": "national",
+      "docs": [
+        [
+          "सक्कल नेपाली नागरिकता",
+          "Original Nepali citizenship certificate"
+        ],
+        [
+          "स्थायी ठेगाना बदलेको भए बसाइँसराइको सक्कल प्रमाण",
+          "Original migration record if permanent address changed"
+        ],
+        [
+          "पति वा पत्नीको विवरण नागरिकतामा नभए विवाह वा नाता प्रमाण",
+          "Marriage or relationship evidence if spouse details are missing"
+        ],
+        [
+          "जन्म मिति नखुलेको भए आधिकारिक जन्ममिति प्रमाण",
+          "Official birth-date evidence if absent on citizenship"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "जिल्ला प्रशासन वा अधिकृत विवरण दर्ता केन्द्र; वडा अभियान भए मात्र वडामा",
+        "District administration or authorized enrollment station; ward only during an enrollment campaign"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "आधिकारिक केन्द्रमा विवरण र जैविक दर्ता हुन्छ। JanataOS मा नागरिकता नम्बर, फोटो वा औँठाछाप नदिनुहोस्।",
+        "Enrollment takes place at an authorized station. Do not enter ID numbers, photos or fingerprints into JanataOS."
+      ],
+      "dest": "kirtipur:kt-national-id",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-senior-card",
+      "ne": "ज्येष्ठ नागरिक परिचयपत्र",
+      "en": "Senior citizen identity card",
+      "keywords": "senior card jyestha jeshtha bridda parichayapatra ज्येष्ठ वृद्ध परिचयपत्र",
+      "category": "support",
+      "url": "https://kirtipurmun.gov.np/storage/01K56BJHJPQ3MJ0N896PS7WZKV.pdf?lang=ne",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "व्यहोरा खुलेको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "नागरिकता प्रतिलिपि",
+          "Citizenship copy"
+        ],
+        [
+          "दुई पासपोर्ट आकारका फोटो",
+          "Two passport-size photos"
+        ],
+        [
+          "वडाको सिफारिस",
+          "Ward recommendation"
+        ],
+        [
+          "स्थायी बसोबासको प्रमाण",
+          "Proof of permanent residence"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "महिला तथा बालबालिका शाखा (पुरानो बडापत्रमा उल्लिखित)",
+        "Women and Children section (as listed in older charter)"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "यो पुरानो प्रकाशित विवरण हो। हालको कागजात सूची कार्यालयबाट पुष्टि गर्नुहोस्।",
+        "Historical published guidance. Confirm the current document list with the office."
+      ],
+      "dest": "kirtipur:kt-senior-card",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-disability-card",
+      "ne": "अपाङ्गता परिचयपत्र",
+      "en": "Disability identity card",
+      "keywords": "disability card apangata parichayapatra अपाङ्गता परिचयपत्र रातो नीलो",
+      "category": "support",
+      "url": "https://kirtipurmun.gov.np/storage/01K56BJHJPQ3MJ0N896PS7WZKV.pdf?lang=ne",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "व्यहोरा खुलेको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "नागरिकता वा जन्मदर्ताको प्रमाण",
+          "Citizenship or birth registration evidence"
+        ],
+        [
+          "वडाको सिफारिस",
+          "Ward recommendation"
+        ],
+        [
+          "स्थायी बसोबासको प्रमाण",
+          "Proof of permanent residence"
+        ],
+        [
+          "सम्बन्धित चिकित्सकको सिफारिस",
+          "Relevant clinician recommendation"
+        ],
+        [
+          "बालबालिकाका लागि अभिभावकको परिचय र लागू फोटो",
+          "Guardian identification and applicable photos for children"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "महिला तथा बालबालिका शाखा (पुरानो बडापत्रमा उल्लिखित)",
+        "Women and Children section (as listed in older charter)"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "पुरानो बडापत्रमा स्थानीय समन्वय समितिको निर्णय उल्लेख छ। वर्ग निर्धारण अधिकारप्राप्त निकायले गर्छ।",
+        "Older charter describes a local coordination committee decision. Only the authorized body determines classification."
+      ],
+      "dest": "kirtipur:kt-disability-card",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-relationship-living",
+      "ne": "जीवित व्यक्तिसँग नाता प्रमाणित",
+      "en": "Relationship certification — living relatives",
+      "keywords": "nata pramanit relationship certificate relatives family नाता प्रमाणित",
+      "category": "identity",
+      "url": "https://kirtipurmun.gov.np/storage/01K55VFN41Z669J4NDA70GP2XV.pdf",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "व्यहोरा खुलेको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "नागरिकता प्रतिलिपि",
+          "Citizenship copy"
+        ],
+        [
+          "नाता खुल्ने प्रमाण",
+          "Evidence of relationship"
+        ],
+        [
+          "सम्पत्ति कर रसिद र सम्बन्धित व्यक्तिका फोटो (पुरानो सूची अनुसार)",
+          "Property-tax receipt and photos of relevant people (older list)"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालय; हालको शाखा पुष्टि गर्नुहोस्",
+        "Relevant ward office; confirm current section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "यो पुरानो प्रकाशित विवरण हो। हालको कागजात सूची कार्यालयबाट पुष्टि गर्नुहोस्।",
+        "Historical published guidance. Confirm the current document list with the office."
+      ],
+      "dest": "kirtipur:kt-relationship-living",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-relationship-deceased",
+      "ne": "मृतकसँग नाता प्रमाणित",
+      "en": "Relationship certification — deceased relative",
+      "keywords": "mritak nata deceased relationship heir मृत्यु मृतक नाता प्रमाणित",
+      "category": "identity",
+      "url": "https://kirtipurmun.gov.np/storage/01K55VFN41Z669J4NDA70GP2XV.pdf",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "व्यहोरा खुलेको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "नाता र हकदारको परिचय प्रमाण",
+          "Relationship and claimant identification evidence"
+        ],
+        [
+          "मृत्यु दर्ता तथा मृतकको परिचय",
+          "Death registration and deceased person's identification"
+        ],
+        [
+          "बाल हकदार भए जन्मदर्ता; बसाइँ सरेको भए सो प्रमाण",
+          "Birth registration for minor claimant; migration proof if applicable"
+        ],
+        [
+          "लागू फोटो र आवश्यक स्थानीय जाँचबारे सोध्नुहोस्",
+          "Ask about applicable photographs and local inquiry"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालय; हालको शाखा पुष्टि गर्नुहोस्",
+        "Relevant ward office; confirm current section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "यो नाता प्रमाणितको तयारी हो, सम्पत्तिको हक निर्धारण होइन। पुरानो विवरणलाई हालको नियमसँग मिलाउनुहोस्।",
+        "This prepares for relationship certification, not determination of inheritance. Confirm current rules against the older source."
+      ],
+      "dest": "kirtipur:kt-relationship-deceased",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-property-tax",
+      "ne": "सम्पत्ति कर तिर्ने तयारी",
+      "en": "Property tax payment preparation",
+      "keywords": "sampatti kar property tax land house tax tirne सम्पत्ति कर घर जग्गा कर राजस्व",
+      "category": "property",
+      "url": "https://kirtipurmun.gov.np/storage/01K567ZFCTN7GNXCC2WP1R3S12.pdf?lang=ne",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "पहिलो पटक सम्पत्ति विवरण फाराम र परिचय प्रतिलिपि",
+          "First assessment: property declaration and identification copy"
+        ],
+        [
+          "जग्गाधनी प्रमाण र लागू पुरानो कर चुक्ता प्रमाण",
+          "Land title and applicable prior tax clearance"
+        ],
+        [
+          "पछिल्लो भुक्तानी भए अघिल्लो आर्थिक वर्षसम्मको रसिद",
+          "For repeat payment: prior-year tax receipt"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालय; हालको शाखा पुष्टि गर्नुहोस्",
+        "Relevant ward office; confirm current section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "पुरानो विवरणमा कर निर्धारण र रसिद दिने प्रक्रिया उल्लेख छ। २०८३ को दर, छुट र जरिवाना यहाँ गणना गरिएको छैन।",
+        "Older disclosure describes assessment and receipt issuance. Current 2083 rates, exemptions and penalties are not calculated."
+      ],
+      "dest": "kirtipur:kt-property-tax",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
     }
   ],
   "pending": [
