@@ -117,7 +117,7 @@ function pdfError(code){const m={
  };return tr(...(m[code]||m.format))}
 function setupPdfEditor(){
  const reset=()=>{clearPdfEditor();$('pdfDownload').hidden=true;$('pdfProcess').disabled=false;$('pdfCancel').disabled=true;const mode=$('pdfMode').value;$('pdfRange').hidden=mode!=='extract';$('pdfAngleRow').hidden=mode!=='rotate';const files=[...$('pdfFiles').files];$('pdfFileSummary').textContent=files.length?files.map((f,i)=>(i+1)+'. '+f.name).join(' · '):tr('फाइल छानिएको छैन।','No files selected.');setResult(tr('फाइल र काम छान्नुहोस्।','Choose files and operation.'))};
- for(const id of ['pdfMode','pdfFiles','pdfStart','pdfEnd','pdfAngle'])$(id).addEventListener('change',reset);
+ for(const id of ['pdfMode','pdfFiles','pdfAngle'])$(id).addEventListener('change',reset);for(const id of ['pdfStart','pdfEnd'])$(id).addEventListener('input',reset);
  $('pdfProcess').addEventListener('click',runPdfEditor);
  $('pdfCancel').addEventListener('click',()=>{reset();setResult(pdfError('cancelled'))});
  $('pdfLicenses').addEventListener('click',()=>{const s=$('pdfLicenseNotices').textContent;if(!s.startsWith('JANATAOS_'))downloadText(s,'janataos-pdf-licenses.txt')});
@@ -129,7 +129,7 @@ async function runPdfEditor(){
  $('pdfDownload').hidden=true;
  if(files.length<1||files.length>8||(mode==='merge'?files.length<2:files.length!==1))return setResult(pdfError('selection'),true);
  if(files.some(f=>f.size<8||(f.type&&f.type!=='application/pdf'))||files.reduce((n,f)=>n+f.size,0)>12*1024*1024)return setResult(pdfError('limit'),true);
- const digits=id=>Number($(id).value.trim().replace(/[०-९]/g,c=>String(c.charCodeAt(0)-2406)));
+ const digits=id=>{const v=$(id).value.trim().replace(/[०-९]/g,c=>String(c.charCodeAt(0)-2406));return /^\d{1,3}$/.test(v)?Number(v):NaN};
  const start=digits('pdfStart'),end=digits('pdfEnd'),angle=Number($('pdfAngle').value);
  if(mode==='extract'&&(!Number.isInteger(start)||!Number.isInteger(end)||start<1||end<start||end>100))return setResult(pdfError('range'),true);
  $('pdfProcess').disabled=true;$('pdfCancel').disabled=false;setResult(tr('PDF प्रशोधन हुँदैछ…','Processing PDF…'));
