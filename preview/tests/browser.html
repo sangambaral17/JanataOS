@@ -37,7 +37,38 @@ await check('Referral catalogue counts, source states and fee notice link',()=>{
 await check('Jurisdiction guard hides Kirtipur fee referrals elsewhere',()=>{go('pay');input('official','500');input('quoted','700');$('jurisdiction').value='other';$('jurisdiction').dispatchEvent(new w.Event('change'));assert($('feeSources').hidden&&$('jurisdictionNote').textContent.includes('unavailable'));assert(result().includes('200.00'));click('language');assert($('jurisdiction').value==='other'&&$('feeSources').hidden);click('language');$('jurisdiction').value='kirtipur';$('jurisdiction').dispatchEvent(new w.Event('change'));assert(!$('feeSources').hidden);fit()});
 await check('Preparation checklist, local print staging and topic filter',()=>{go('sewa');const detail=$('record-birth').closest('article').querySelector('details');detail.open=true;$('prep-birth-0').checked=true;const prepared=w.checklistText('sewa','birth');assert(prepared.includes('[x] Which office')&&prepared.includes('[ ] Which documents')&&prepared.includes('Questions only')&&prepared.includes('donidcr.gov.np'));const print=w.print;let staged=false;try{w.print=()=>{staged=d.body.classList.contains('printing-checklist')&&$('printChecklist').textContent===prepared};detail.querySelector('[data-print]').click();assert(staged);w.dispatchEvent(new w.Event('afterprint'));assert(!d.body.classList.contains('printing-checklist')&&!$('printChecklist').textContent)}finally{w.print=print}go('benefits');$('benefitTopic').value='widow';$('benefitTopic').dispatchEvent(new w.Event('change'));assert(d.querySelectorAll('#view article:not([hidden])').length===1&&!$('record-widow').closest('article').hidden);assert($('view').textContent.includes('does not determine eligibility'));fit()});
 await check('Local image PDF integrity and stale output invalidation',async()=>{go('tools');go('tool:image');const c=d.createElement('canvas');c.width=1600;c.height=800;const ctx=c.getContext('2d');ctx.fillStyle='#006b60';ctx.fillRect(0,0,c.width,c.height);const b=await new Promise(resolve=>c.toBlob(resolve,'image/png'));const dt=new w.DataTransfer();dt.items.add(new w.File([b],'synthetic-pdf.png',{type:'image/png'}));$('file').files=dt.files;$('file').dispatchEvent(new w.Event('change',{bubbles:true}));await w.compress();assert(!$('savepdf').hidden&&$('savepdf').download==='janataos-image.pdf');assert($('savepdf').href.startsWith('blob:'));const jpeg=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg'));const pdf=await w.jpegToPdf(jpeg,1600,800);const raw=new Uint8Array(await pdf.arrayBuffer()),s=new TextDecoder('latin1').decode(raw);assert(pdf.type==='application/pdf'&&s.startsWith('%PDF-1.4')&&s.includes('/Count 1')&&s.includes('/Width 1600 /Height 800'));const m=s.match(/startxref\n(\d+)\n%%EOF/);assert(m&&s.slice(Number(m[1]),Number(m[1])+4)==='xref');input('quality','60');assert($('savepdf').hidden&&$('saveimg').hidden&&$('imgpreview').hidden);fit()});
+// Synthetic PDF fixtures with valid byte offsets and distinctly colored pages.
+function pdfFixture(colors,interactive=false){
+ const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids ['+colors.map((_,i)=>(3+i*2)+' 0 R').join(' ')+'] /Count '+colors.length+' >>'];
+ colors.forEach((color,i)=>{
+ const stream=color+' rg\n0 0 200 300 re f\n';
+ objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 300] /Resources << >> /Contents '+(4+i*2)+' 0 R '+(interactive?' /Annots []':'')+' >>');
+ objects.push('<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream');
+ });
+ let pdf='%PDF-1.4\n',offsets=[0];
+ objects.forEach((s,i)=>{offsets.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+s+'\nendobj\n'});
+ const xref=pdf.length;pdf+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n';
+ for(let i=1;i<offsets.length;i++)pdf+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
+ pdf+='trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n';return pdf;
+}
+const red='1 0 0',green='0 1 0';
+function setEdit(mode,fixtures){go('tools');go('tool:pdf');$('pdfMode').value=mode;$('pdfMode').dispatchEvent(new w.Event('change'));const dt=new w.DataTransfer();fixtures.forEach((s,i)=>dt.items.add(new w.File([s],'sample-'+i+'.pdf',{type:'application/pdf'})));$('pdfFiles').files=dt.files;$('pdfFiles').dispatchEvent(new w.Event('change'))}
+window.prepareEditedPdf=async(mode)=>{
+ const fixtures=mode==='merge'?[pdfFixture([red]),pdfFixture([green])]:[pdfFixture([red,green])];setEdit(mode,fixtures);
+ if(mode==='extract'){input('pdfStart','२');input('pdfEnd','2')}
+ if(mode==='rotate')$('pdfAngle').value='90';
+ let output;const original=w.URL.createObjectURL;w.URL.createObjectURL=function(blob){if(blob.type==='application/pdf')output=blob;return original.call(w.URL,blob)};
+ try{await w.runPdfEditor()}finally{w.URL.createObjectURL=original}
+ assert(!$('pdfDownload').hidden,mode+' failed: '+result());assert(output&&output.size>100,'Missing output PDF');
+ const s=new TextDecoder('latin1').decode(await output.arrayBuffer());assert(s.startsWith('%PDF-'));assert(s.includes('/Count '+(mode==='extract'?1:2)),mode+' page count');
+ if(mode==='rotate')assert((s.match(/\/Rotate 90/g)||[]).length===2,'Expected two rotated pages');
+ return true;
+};
+await check('Worker PDF merge, extract and rotate preserve expected page counts',async()=>{for(const mode of ['merge','extract','rotate'])await window.prepareEditedPdf(mode);fit()});
+await check('Worker PDF rejects invalid ranges, malformed and interactive files',async()=>{setEdit('extract',[pdfFixture([red])]);input('pdfEnd','2');await w.runPdfEditor();assert($('pdfDownload').hidden&&result().includes('valid inclusive page range'));setEdit('rotate',['%PDF-invalid sample']);await w.runPdfEditor();assert($('pdfDownload').hidden&&$('result').classList.contains('error'));setEdit('rotate',[pdfFixture([red],true)]);await w.runPdfEditor();assert($('pdfDownload').hidden&&result().includes('annotations'));fit()});
+await check('PDF worker cancellation and stale output removal',async()=>{await window.prepareEditedPdf('merge');$('pdfMode').value='rotate';$('pdfMode').dispatchEvent(new w.Event('change'));assert($('pdfDownload').hidden);setEdit('rotate',[pdfFixture([red,green])]);const pending=w.runPdfEditor();click('pdfCancel');await pending;assert($('pdfDownload').hidden&&result().includes('cancelled')&&!$('pdfProcess').disabled)});
 if(new URLSearchParams(location.search).has('downloads')){
+await check('Actual edited PDF downloads requested',async()=>{for(const mode of ['merge','extract','rotate']){await window.prepareEditedPdf(mode);click('pdfDownload')}});
 await check('Real JPEG download requested',async()=>{go('tools');go('tool:image');const c=d.createElement('canvas');c.width=1600;c.height=800;const ctx=c.getContext('2d');ctx.fillStyle='#006b60';ctx.fillRect(0,0,c.width,c.height);const b=await new Promise(resolve=>c.toBlob(resolve,'image/png'));assert(b);const dt=new w.DataTransfer();dt.items.add(new w.File([b],'synthetic-download.png',{type:'image/png'}));$('file').files=dt.files;$('file').dispatchEvent(new w.Event('change',{bubbles:true}));await w.compress();assert(!$('saveimg').hidden&&!$('savepdf').hidden);click('saveimg');click('savepdf')});
 await check('Real preparation checklist download requested',()=>{go('sewa');$('record-birth').closest('article').querySelector('details').open=true;$('prep-birth-0').checked=true;d.querySelector('[data-prep="sewa:birth"]').click()});
 await check('Real anonymous feedback download requested',()=>{click('feedbackNav');input('rating','5');input('feedbacktext','Synthetic download QA');click('prepare');assert(!$('downloadFeedback').hidden);click('downloadFeedback')});
