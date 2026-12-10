@@ -23,26 +23,30 @@ jobs:
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/preview/tests/browser.html >/dev/null && break; sleep 0.2; done
           node --input-type=module <<'JS'
           import {spawn} from 'node:child_process';
-          import {mkdtempSync,rmSync} from 'node:fs';
+          import {mkdtempSync,rmSync,mkdirSync,readdirSync,readFileSync,existsSync} from 'node:fs';
           import {tmpdir} from 'node:os';
           import {join} from 'node:path';
           const profile=mkdtempSync(join(tmpdir(),'janata-chrome-'));
-          const chrome=spawn('google-chrome',['--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--remote-debugging-port=9222','--user-data-dir='+profile,'http://127.0.0.1:8765/preview/tests/browser.html'],{stdio:'ignore'});
+          const downloads=join(profile,'downloads');mkdirSync(downloads);
+          const chrome=spawn('google-chrome',['--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--remote-debugging-port=9222','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
           const delay=ms=>new Promise(r=>setTimeout(r,ms));
           let socket;
           try {
             let target;
             for(let i=0;i<80&&!target;i++){
-              try{target=(await (await fetch('http://127.0.0.1:9222/json/list')).json()).find(t=>t.type==='page'&&t.url.includes('/preview/tests/browser.html'))}catch{}
+              try{target=(await (await fetch('http://127.0.0.1:9222/json/list')).json()).find(t=>t.type==='page')}catch{}
               if(!target)await delay(250);
             }
             if(!target)throw Error('No browser target');
             socket=new WebSocket(target.webSocketDebuggerUrl);
             await new Promise((resolve,reject)=>{socket.addEventListener('open',resolve,{once:true});socket.addEventListener('error',reject,{once:true})});
             let id=0;
-            const pending=new Map();
-            socket.addEventListener('message',e=>{const msg=JSON.parse(e.data);const p=pending.get(msg.id);if(p){pending.delete(msg.id);msg.error?p.reject(Error(msg.error.message)):p.resolve(msg.result)}});
+            const pending=new Map(),requests=[];
+            socket.addEventListener('message',e=>{const msg=JSON.parse(e.data);if(msg.method==='Network.requestWillBeSent')requests.push({url:msg.params.request.url,method:msg.params.request.method});const p=pending.get(msg.id);if(p){pending.delete(msg.id);msg.error?p.reject(Error(msg.error.message)):p.resolve(msg.result)}});
             const call=(method,params)=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});socket.send(JSON.stringify({id:n,method,params}))});
+            await call('Network.enable',{});
+            await call('Page.setDownloadBehavior',{behavior:'allow',downloadPath:downloads});
+            await call('Page.navigate',{url:'http://127.0.0.1:8765/preview/tests/browser.html?downloads=1'});
             let report;
             for(let i=0;i<120;i++){
               const value=await call('Runtime.evaluate',{expression:"JSON.stringify({status:document.getElementById('summary')?.dataset.status,summary:document.getElementById('summary')?.textContent,results:document.getElementById('results')?.innerText})",returnByValue:true});
@@ -53,6 +57,17 @@ jobs:
             console.log(report.results);
             console.log(report.summary);
             if(report.status!=='passed')throw Error('Browser acceptance: '+report.status);
+            const jpeg=join(downloads,'janataos-image.jpg'),feedback=join(downloads,'janataos-feedback.txt');
+            for(let i=0;i<40&&(!existsSync(jpeg)||!existsSync(feedback));i++)await delay(250);
+            const image=readFileSync(jpeg),txt=readFileSync(feedback,'utf8');
+            if(image.length<100||image[0]!==255||image[1]!==216||image.at(-2)!==255||image.at(-1)!==217)throw Error('Downloaded file is not a complete JPEG');
+            if(!txt.includes('Ease: 5/5')||!txt.includes('Synthetic download QA')||/https?:|@|citizenship number/i.test(txt))throw Error('Unexpected feedback export');
+            console.log('PASS: Actual JPEG download bytes ('+image.length+' bytes)');
+            console.log('PASS: Actual UTF-8 feedback download content');
+            const external=requests.filter(r=>!r.url.startsWith('http://127.0.0.1:8765/')&&!r.url.startsWith('blob:')&&!r.url.startsWith('data:')&&r.url!=='about:blank');
+            const writes=requests.filter(r=>!['GET','HEAD'].includes(r.method));
+            if(external.length||writes.length)throw Error('Unexpected network activity: '+JSON.stringify({external,writes}));
+            console.log('PASS: No external page requests or write requests during synthetic browser session');
           } finally {
             socket?.close();chrome.kill();
             await delay(500);try{rmSync(profile,{recursive:true,force:true})}catch{}
