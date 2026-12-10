@@ -17,6 +17,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python3 preview/build_sites.py
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/janata-server.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
@@ -46,7 +47,7 @@ jobs:
             const call=(method,params)=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});socket.send(JSON.stringify({id:n,method,params}))});
             await call('Network.enable',{});
             await call('Page.setDownloadBehavior',{behavior:'allow',downloadPath:downloads});
-            await call('Page.navigate',{url:'http://127.0.0.1:8765/preview/tests/browser.html?downloads=1'});
+            await call('Page.navigate',{url:'http://127.0.0.1:8765/preview/tests/browser.html?downloads=1&standalone=1'});
             let report;
             for(let i=0;i<120;i++){
               const value=await call('Runtime.evaluate',{expression:"JSON.stringify({status:document.getElementById('summary')?.dataset.status,summary:document.getElementById('summary')?.textContent,results:document.getElementById('results')?.innerText})",returnByValue:true});
