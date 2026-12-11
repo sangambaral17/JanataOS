@@ -521,6 +521,7 @@ ktResourceEntries.push({id:'kt-schools',dest:'kirtipur:schools',icon:'☷',ne:'�
 // Map candidates are publicly sourced points, not municipal-surveyed entrances.
 const ktMapOnlineAvailable=false;
 const ktGoogleEmbedKey='';
+let ktGooglePlaceId='';
 const ktMapImageryAvailable=false;
 const ktMapModes=[['hybrid','हाइब्रिड','Hybrid'],['street','सडक','Street'],['satellite','उपग्रह','Satellite']];
 const ktMapEOX='https://tiles.maps.eox.at/wmts/1.0.0/';
@@ -550,7 +551,7 @@ let ktMapQuery='',ktMapCategory='',ktMapChosen='',ktMapTravel='walking',ktMapOnl
 const ktMapHasPoint=p=>Number.isFinite(p.lat)&&Number.isFinite(p.lon);
 function ktMapProject(lat,lon,z){const scale=256*2**z,rad=lat*Math.PI/180;return [(lon+180)/360*scale,(1-Math.asinh(Math.tan(rad))/Math.PI)/2*scale]}
 function ktMapUnproject(x,y,z){const scale=256*2**z;return [Math.atan(Math.sinh(Math.PI*(1-2*y/scale)))*180/Math.PI,x/scale*360-180]}
-function ktMapReset(){ktGpsStop();ktNearestCategory='';ktManualDestination='';ktManualPin=null;ktDistanceFrom='';ktDistanceTo='';ktMapQuery='';ktMapCategory='';ktMapChosen='';ktMapTravel='walking';ktMapOnline=false;ktMapMode='hybrid';ktMapZoom=14;ktMapLat=27.6705;ktMapLon=85.280}
+function ktMapReset(){ktGpsStop();ktGooglePlaceId='';ktNearestCategory='';ktManualDestination='';ktManualPin=null;ktDistanceFrom='';ktDistanceTo='';ktMapQuery='';ktMapCategory='';ktMapChosen='';ktMapTravel='walking';ktMapOnline=false;ktMapMode='hybrid';ktMapZoom=14;ktMapLat=27.6705;ktMapLon=85.280}
 function ktMapDistance(a,b){if(!ktMapHasPoint(a)||!ktMapHasPoint(b))return null;const rad=Math.PI/180,dLat=(b.lat-a.lat)*rad,dLon=(b.lon-a.lon)*rad,h=Math.sin(dLat/2)**2+Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin(dLon/2)**2;return 6371008.8*2*Math.asin(Math.sqrt(Math.max(0,Math.min(1,h))))}
 let ktDistanceFrom='',ktDistanceTo='',ktManualPin=null,ktManualDestination='',ktNearestCategory='';
 let ktGpsWatch=null,ktGpsGeneration=0,ktGpsAccuracy=null,ktGpsMessage='',ktGpsRedraw=null,ktGpsFollow=false,ktGpsLastCentre=0;
@@ -628,7 +629,7 @@ $('ktMapPins').addEventListener('click',e=>{const b=e.target.closest('[data-map-
 $('ktMapRows').addEventListener('click',e=>{const b=e.target.closest('[data-map-place]');if(b)choose(b.dataset.mapPlace)});
 $('ktMapTravel').addEventListener('change',()=>{ktMapTravel=$('ktMapTravel').value;detail(matches().find(p=>p.id===ktMapChosen));manual()});q.addEventListener('input',()=>{ktMapChosen='';draw()});category.addEventListener('change',()=>{ktMapChosen='';draw()});$('ktMapOnline').addEventListener('click',()=>{if(ktMapOnlineAvailable){ktMapOnline=!ktMapOnline;draw()}});
 $('ktMapMode').addEventListener('change',()=>{const next=$('ktMapMode').value;if(!ktMapModes.some(m=>m[0]===next)||(next!=='street'&&!ktMapImageryAvailable))return;ktMapMode=next;draw()});
-$('ktMapReset').addEventListener('click',()=>{const consent=ktMapOnline,mode=ktMapMode;picking=false;ktMapReset();manualDestination.value='';nearestCategory.value='';ktMapOnline=consent;ktMapMode=mode;$('ktMapMode').value=mode;$('ktDistanceFrom').value='';$('ktDistanceTo').value='';$('ktDistanceFrom').dispatchEvent(new Event('change'));q.value='';category.value='';$('ktMapTravel').value=ktMapTravel;draw()});
+$('ktMapReset').addEventListener('click',()=>{const consent=ktMapOnline,mode=ktMapMode;picking=false;ktMapReset();if(googlePanel){const select=$('ktGooglePlace');select.value='';select.dispatchEvent(new Event('change'))}manualDestination.value='';nearestCategory.value='';ktMapOnline=consent;ktMapMode=mode;$('ktMapMode').value=mode;$('ktDistanceFrom').value='';$('ktDistanceTo').value='';$('ktDistanceFrom').dispatchEvent(new Event('change'));q.value='';category.value='';$('ktMapTravel').value=ktMapTravel;draw()});
 $('ktMapFit').addEventListener('click',()=>{const points=matches().filter(ktMapHasPoint);if(!points.length)return;let chosenZoom=13,center=null;for(let z=16;z>=13;z--){const pixels=points.map(p=>ktMapProject(p.lat,p.lon,z)),xs=pixels.map(p=>p[0]),ys=pixels.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);chosenZoom=z;center=ktMapUnproject((minX+maxX)/2,(minY+maxY)/2,z);if(maxX-minX<=640&&maxY-minY<=420)break}ktMapZoom=chosenZoom;[ktMapLat,ktMapLon]=center;draw()});
 $('ktBoundaryShow').addEventListener('change',draw);$('ktMapPlus').addEventListener('click',()=>{ktMapZoom=Math.min(18,ktMapZoom+1);draw()});$('ktMapMinus').addEventListener('click',()=>{ktMapZoom=Math.max(13,ktMapZoom-1);draw()});
 const pan=(dx,dy)=>{const [x,y]=ktMapProject(ktMapLat,ktMapLon,ktMapZoom),[lat,lon]=ktMapUnproject(x+dx,y+dy,ktMapZoom);ktMapLat=Math.max(27.62,Math.min(27.72,lat));ktMapLon=Math.max(85.22,Math.min(85.34,lon));draw()};
@@ -643,6 +644,7 @@ $('ktManualClear').addEventListener('click',()=>{ktGpsStop();ktManualPin=null;kt
 const googlePanel=$('ktGoogleEmbed');
 if(googlePanel){
 const googlePlace=$('ktGooglePlace');
+googlePlace.value=ktGooglePlaceId;
 const updateGoogleMap=()=>{
   if(!googlePanel.open||!googlePanel.isConnected)return;
   const place=rows.find(row=>row.id===googlePlace.value);
@@ -651,7 +653,10 @@ const updateGoogleMap=()=>{
   if(!frame)return;
   frame.src='https://www.google.com/maps/embed/v1/place?'+new URLSearchParams({key:ktGoogleEmbedKey,q:query});
 };
-googlePlace.addEventListener('change',updateGoogleMap);
+googlePlace.addEventListener('change',()=>{
+  ktGooglePlaceId=googlePlace.value;
+  updateGoogleMap();
+});
 googlePanel.addEventListener('toggle',()=>{
   const container=$('ktGoogleFrame');
   if(!container||!googlePanel.isConnected)return;
