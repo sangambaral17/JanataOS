@@ -85,6 +85,11 @@ with sync_playwright() as p, TemporaryDirectory() as temp:
         citizen.locator("#ktDownload").click()
     download.value.save_as(Path(temp) / download.value.suggested_filename)
     subprocess.run([sys.executable, "preview/tests/validate_reports.py", temp], check=True)
+    page.evaluate("window.prepareVisitPlan()")
+    with page.expect_download() as download:
+        citizen.locator("#ktPlanDownload").click()
+    download.value.save_as(Path(temp) / download.value.suggested_filename)
+    subprocess.run([sys.executable, "preview/tests/validate_visit_plan.py", temp], check=True)
     # Tab from a fresh page to the skip link, then activate it.
     page.goto(BASE + "preview/dist/index.html", wait_until="load")
     page.keyboard.press("Tab")
