@@ -23,7 +23,7 @@ def main():
     # Only the separately hosted variant permits same-origin worker, icon and manifest.
     html = once(html, "worker-src blob:", "worker-src 'self' blob:; manifest-src 'self'")
     html = once(html, "img-src blob: data:", "img-src 'self' blob: data:")
-    html = once(html, "</title>", '</title><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#006b60"><link rel="icon" href="./icon.svg" type="image/svg+xml">')
+    html = once(html, "<title>JanataOS · जनता — Citizen feedback preview</title>", '<title>JanataOS · जनता — Citizen feedback preview</title><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#006b60"><link rel="icon" href="./icon.svg" type="image/svg+xml">')
     html = once(html, "Local-file support varies by device. This is not an installed PWA.", "Hosted preview: supported browsers can install this app; the standalone file remains a separate option.")
     html = once(html, "स्थानीय फाइल खोल्ने क्षमता मोबाइल प्रणाली अनुसार फरक हुन सक्छ। यो स्थापित PWA होइन।", "होस्ट गरिएको परीक्षण: समर्थित ब्राउजरमा एप स्थापना गर्न सकिन्छ; स्थानीय HTML पनि छुट्टै उपलब्ध छ।")
     # Rehash the application after the localized hosted-only wording change.
@@ -48,8 +48,8 @@ def main():
               "manifest.webmanifest": (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8"),
               "icon.svg": icon}
     hashes = {name: digest(raw) for name, raw in assets.items()}
-    version = digest(json.dumps(hashes, sort_keys=True).encode("utf-8"))
     template = (ROOT / "pwa_sw.js").read_text(encoding="utf-8")
+    version = digest(json.dumps({"assets": hashes, "worker_template": digest(template.encode("utf-8"))}, sort_keys=True).encode("utf-8"))
     worker = once(template, "JANATAOS_ASSET_HASHES", json.dumps(hashes, sort_keys=True))
     worker = once(worker, "JANATAOS_ASSET_VERSION", json.dumps(version))
     assets["sw.js"] = worker.encode("utf-8")

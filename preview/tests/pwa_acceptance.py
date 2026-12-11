@@ -19,7 +19,7 @@ with sync_playwright() as p:
     context.on("request", lambda request: requests.append((request.method, request.url)))
     page.goto(BASE, wait_until="load")
     page.wait_for_function("!!navigator.serviceWorker.controller", timeout=30000)
-    assert "Offline app shell ready" in page.locator("#pwaStatus").inner_text()
+    page.wait_for_function("document.querySelector('#pwaStatus').textContent.includes('Offline app shell ready')", timeout=10000)
     assert page.evaluate("document.documentElement.lang") == "ne"
     entries = page.evaluate("""async () => {
       const names = await caches.keys();
