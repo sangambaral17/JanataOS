@@ -250,6 +250,7 @@ jobs:
             "${{ needs.webkit.outputs.html_sha256 }}"
           python3 preview/build_pwa.py
           python3 preview/build_cloudflare.py
+          python3 preview/performance_audit.py
           /tmp/janata-build-env/bin/python -m playwright install --with-deps chromium
           python3 preview/tests/pages_like_server.py >/tmp/janata-pwa-server.log 2>&1 &
           server=$!
@@ -259,6 +260,12 @@ jobs:
           /tmp/janata-build-env/bin/python preview/tests/mobile_acceptance.py
           /tmp/janata-build-env/bin/python preview/tests/directory_acceptance.py
           python3 preview/tests/validate_live_verifier.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: JanataOS-performance-audit
+          path: preview/dist/performance-audit.json
+          if-no-files-found: error
+          retention-days: 14
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: JanataOS-hosted-PWA-candidate
