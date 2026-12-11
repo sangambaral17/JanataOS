@@ -256,3 +256,4 @@ Prior finalization run 48744288783 all five jobs passed. New hosted hybrid defau
 ## Kirtipur nearby selection accessibility
 
 - Selecting a nearby place by keyboard or pointer now moves focus to the populated destination selector, next to the distance, directions and service actions. A hosted browser case exercises keyboard selection, focus and the continued absence of map tile requests.
+- Qualified candidate `75a6fbe`: [run 48765439138](https://github.com/sangambaral17/JanataOS/actions/runs/48765439138) passed the Chromium, Firefox, WebKit, package and hosted PWA gates. Production was not updated.
