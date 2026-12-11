@@ -42,8 +42,13 @@ with sync_playwright() as p:
       const names = await caches.keys();
       return await Promise.all(names.map(async n => (await (await caches.open(n)).keys()).map(r=>r.url)));
     }""")
-    expected_assets=("index.html", "manifest.webmanifest", "icon.svg", "inter.woff2", "noto-devanagari.woff2", "pdf-engine.js")
+    expected_assets=("index.html", "manifest.webmanifest", "icon.svg", "inter.woff2", "noto-devanagari.woff2")
     assert len(entries) == 1 and set(entries[0]) == {BASE + n for n in expected_assets}, entries
+    assert not any(url.endswith("pdf-engine.js") for method,url in requests), requests
+    page.locator("#pwaPdfOffline").click()
+    expect(page.locator("#pwaPdfStatus")).to_contain_text("Offline PDF ready",timeout=20000)
+    expected_assets+=("pdf-engine.js",)
+    assert page.evaluate("async () => Boolean(await caches.match(new URL('pdf-engine.js',location.href).href))")
     assert page.evaluate("""async () => {
         await document.fonts.ready;
         return (await document.fonts.load('400 16px Inter','JanataOS')).length>0 &&

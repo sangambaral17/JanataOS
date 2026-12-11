@@ -248,7 +248,7 @@ jobs:
             "${{ needs.chromium.outputs.html_sha256 }}" \
             "${{ needs.firefox.outputs.html_sha256 }}" \
             "${{ needs.webkit.outputs.html_sha256 }}"
-          python3 preview/build_pwa.py
+          /tmp/janata-build-env/bin/python preview/build_pwa.py
           python3 preview/build_cloudflare.py
           python3 preview/performance_audit.py
           /tmp/janata-build-env/bin/python -m playwright install --with-deps chromium

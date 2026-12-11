@@ -25,7 +25,7 @@ def main():
             "hosted_initial_shell_gzip_budget_met":initial<=budget,
             "hosted_offline_install_unique_asset_gzip_bytes":offline,
             "hosted_offline_install_unique_asset_gzip_budget_met":offline<=budget,
-            "qualification":"Build-size diagnostic. Initial shell includes fonts, manifest, icon and service-worker script; excludes PDF engine, separately counted in offline installation. Automatic precache may transfer resources again; neither sum measures actual CDN transfer, latency, LCP, INP or CLS.",
+            "qualification":"Build-size diagnostic. Initial shell includes fonts, manifest, icon and service-worker script. Optional PDF engine is not automatically downloaded; the full offline-install sum includes it. Core precache may transfer resources again; neither sum measures actual CDN transfer, latency, LCP, INP or CLS.",
             "field_performance_verified":False}
     out=ROOT/"dist/performance-audit.json"
     out.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")

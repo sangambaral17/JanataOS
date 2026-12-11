@@ -22,6 +22,39 @@ def main():
     html = standalone
     # Hosted delivery separates heavy static resources; standalone remains self-contained.
     external = {}
+    # Primary hosted languages use ASCII/Latin and Devanagari. Keep full Noto
+    # shaping and preserve the complete original fonts in the standalone build.
+    def subset_inter(raw):
+        from fontTools import subset
+        from fontTools.ttLib import TTFont
+        from io import BytesIO
+        font = TTFont(BytesIO(raw), recalcTimestamp=False)
+        before = set(font.getBestCmap())
+        axes = [(a.axisTag,a.minValue,a.defaultValue,a.maxValue) for a in font["fvar"].axes]
+        ranges = ((0x20,0xFF),(0x100,0x17F),(0x2000,0x206F),(0x20A0,0x20CF),
+                  (0x2190,0x21FF),(0x2212,0x2212),(0x25A0,0x25FF),(0xFFFD,0xFFFD))
+        wanted = {c for first,last in ranges for c in range(first,last+1)}
+        required = set(range(0x20,0x7F))
+        if not required <= before:
+            raise ValueError("Inter missing basic English characters")
+        options = subset.Options()
+        options.layout_features = ["*"]
+        options.name_IDs = ["*"]
+        options.name_languages = ["*"]
+        sub = subset.Subsetter(options=options)
+        sub.populate(unicodes=wanted)
+        sub.subset(font)
+        font.flavor = "woff2"
+        output = BytesIO()
+        font.save(output, reorderTables=False)
+        encoded = output.getvalue()
+        restored = TTFont(BytesIO(encoded), recalcTimestamp=False)
+        if not (wanted & before) <= set(restored.getBestCmap()) or axes != [(a.axisTag,a.minValue,a.defaultValue,a.maxValue) for a in restored["fvar"].axes]:
+            raise ValueError("Inter subset lost supported characters or variation axes")
+        if len(encoded) >= len(raw):
+            raise ValueError("Inter subset did not reduce payload")
+        print(f"Hosted Inter Latin subset: {len(encoded)} bytes (full: {len(raw)}); {len(restored.getBestCmap())} mapped characters")
+        return encoded
     font_names = iter(("inter.woff2", "noto-devanagari.woff2"))
     def split_font(match):
         try:
@@ -31,7 +64,7 @@ def main():
         raw = base64.b64decode(match.group(1), validate=True)
         if not raw.startswith(b"wOF2"):
             raise ValueError("Expected optimized WOFF2 font")
-        external[name] = raw
+        external[name] = subset_inter(raw) if name == "inter.woff2" else raw
         return 'url("./' + name + '")'
     html, font_count = re.subn(r'url\("data:font/woff2;base64,([A-Za-z0-9+/=]+)"\)', split_font, html)
     if font_count != 2 or "data:font/" in html:
@@ -66,7 +99,7 @@ def main():
     if "</script" in register.lower():
         raise ValueError("Unexpected script terminator")
     html = once(html, "'sha256-" + sha_script(old_app) + "'", "'sha256-" + sha_script(app[0]) + "' 'sha256-" + sha_script(register) + "'")
-    html = once(html, "</footer>", '<p><a href="./kirtipur/">कीर्तिपुर सेवा निर्देशिका / Kirtipur service directory (online)</a></p><p id="pwaStatus" role="status" lang="ne">अफलाइन स्थिति / Offline status: checking</p></footer>')
+    html = once(html, "</footer>", '<p><a href="./kirtipur/">कीर्तिपुर सेवा निर्देशिका / Kirtipur service directory (online)</a></p><p id="pwaStatus" role="status" lang="ne">अफलाइन स्थिति / Offline status: checking</p><p><button type="button" class="btn secondary" id="pwaPdfOffline" disabled>अफलाइन PDF तयार / Prepare offline PDF</button></p><p id="pwaPdfStatus" role="status">PDF उपकरण आवश्यक हुँदा मात्र डाउनलोड हुन्छ। / PDF engine downloads when needed.</p></footer>')
     html = once(html, "</body></html>", "<script>" + register + "</script></body></html>")
     manifest = {
         "id": "./", "name": "JanataOS — जनताको डिजिटल साथी", "short_name": "JanataOS",

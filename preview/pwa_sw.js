@@ -7,18 +7,22 @@ const PREFIX = 'janataos-shell:' + ROOT.href + ':';
 const CACHE = PREFIX + VERSION;
 const urls = Object.fromEntries(Object.keys(ASSETS).map(name => [new URL(name, ROOT).href, name]));
 const hex = buffer => [...new Uint8Array(buffer)].map(b => b.toString(16).padStart(2, '0')).join('');
+async function verifiedResponse(url, name) {
+  const requestURL = name === 'index.html' ? ROOT.href : url;
+  const response = await fetch(requestURL, {cache: 'reload', credentials: 'same-origin', redirect: 'error'});
+  if (!response.ok || response.type !== 'basic') throw Error('Asset unavailable');
+  const hash = hex(await crypto.subtle.digest('SHA-256', await response.clone().arrayBuffer()));
+  if (hash !== ASSETS[name]) throw Error('Asset integrity mismatch');
+  return response;
+}
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     try {
       for (const [url, name] of Object.entries(urls)) {
-        // Pages canonicalizes index.html to the directory URL. Fetch root bytes but keep the stable cache key.
-        const requestURL = name === 'index.html' ? ROOT.href : url;
-        const response = await fetch(requestURL, {cache: 'reload', credentials: 'same-origin', redirect: 'error'});
-        if (!response.ok || response.type !== 'basic') throw Error('Asset unavailable');
-        const hash = hex(await crypto.subtle.digest('SHA-256', await response.clone().arrayBuffer()));
-        if (hash !== ASSETS[name]) throw Error('Asset integrity mismatch');
-        await cache.put(url, response);
+        // Do not spend bandwidth on the optional PDF engine until explicitly used.
+        if (name === 'pdf-engine.js') continue;
+        await cache.put(url, await verifiedResponse(url, name));
       }
     } catch (error) {
       await caches.delete(CACHE);
@@ -44,6 +48,12 @@ self.addEventListener('fetch', event => {
   if (!Object.hasOwn(urls, key)) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    return (await cache.match(key)) || fetch(event.request);
+    const cached = await cache.match(key);
+    if (cached) return cached;
+    // The optional PDF engine becomes available offline after its first verified
+    // download. A missing core asset is also rechecked, never cached unverified.
+    const response = await verifiedResponse(key, urls[key]);
+    await cache.put(key, response.clone());
+    return response;
   })());
 });

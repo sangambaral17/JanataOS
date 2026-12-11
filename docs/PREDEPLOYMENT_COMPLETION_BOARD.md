@@ -179,3 +179,7 @@ Prior finalization run 48744288783 all five jobs passed. New hosted hybrid defau
 
 ## 2026-12-11 — J12 locality architecture increment
 - Parameterized locality.v1 validation with an immutable, explicit repository-controlled locality policy; Kirtipur remains the only public default. Policy separates route/service namespaces, municipal scope, official host allowlist and ward inventory. Added alternate synthetic locality acceptance and five cross-locality/unqualified rejection tests. No invented public municipality records and no coverage expansion. CI pending; nationwide UI routing, reviewed locality registry and authorized source packs remain open.
+
+## 2026-12-11 — J9 initial-shell bandwidth refinement
+- Split-resource candidate [48749247424](https://github.com/sangambaral17/JanataOS/actions/runs/48749247424) passed all five jobs. Measured HTML gzip 106,740 bytes; initial shell including fonts 724,005; full offline-install unique assets 931,646. Initial-shell budget still failed, so no release qualification claim.
+- Hosted Inter Latin subset preserves supported English/Latin codepoints and variation axes; full Devanagari and standalone fonts retained. Other scripts may use fallback fonts. Optional PDF engine no longer automatically precached; first online use or explicit offline preparation caches only verified bytes. Core offline installation remains automatic. New CI pending; actual CDN transfer and device performance still require live testing.
