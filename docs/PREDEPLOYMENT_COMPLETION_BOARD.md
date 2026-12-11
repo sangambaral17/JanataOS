@@ -80,3 +80,21 @@ Public-release checkpoint ba17ab1 fully qualified, Cloudflare artifact 164885184
 
 
 Baseline 7757302 qualified in 48722318342; deployment held per founder. New local municipal review workbench and searchable notices added; no public verification state changes, official approvals, authentication or automated collection. New candidate awaits CI. External sources and full official municipal review remain open.
+
+
+## 2026-12-11 — Master Engineering Charter J0/J1/J2 continuation
+Scope: latest founder charter milestone numbering supersedes earlier bootstrap milestone labels above; historical evidence remains intact. Baseline HEAD 8dbb606beada245d47a311c6684be2d96fc39d95; Actions run 48724135280 succeeded in chromium, firefox, webkit, hosted-pwa and package. Repository visibility was observed public, not changed. Live custom-domain deployment and municipal verification remain unconfirmed. Founder continuation interpreted as approval to implement J1 direction, not production publication.
+
+| Requirement | Priority | Status | Acceptance / next action |
+|---|---|---|---|
+| J0 repository baseline | P0 | Partially verified | HEAD/CI confirmed; live manifest, provider settings, visibility decision remain open |
+| J1 design direction | P0 | Accepted for implementation | Retain BR-001, eight destinations and responsive review direction; no independent accessibility certification |
+| J2.1 desktop shell, header search and contextual navigation | P0 | Implemented; qualification pending | Three-engine browser and hosted acceptance; preserve all existing route IDs and data |
+| J2.2 mobile navigation, compact home, grouped tools | P0 | Implemented; qualification pending | 320–1920px, enlarged text, keyboard, touch navigation, zero unintended overflow |
+| J2.3 integrated map and directory layout | P0 | Initial regression; fix committed | Run 48734153871: Chromium 84/89, Firefox 84/89, WebKit 74/79; first failure 359/320 map overflow followed by four assertions. Constrain map canvas; rerun all engines, do not assume subsequent failures resolved. |
+| J2.4 explicit visit-plan add / universal search | P0 | Implemented; qualification pending | Three added acceptance cases; use explicit add-to-plan control in prior visit tests |
+| J2.5 remaining workspace/detail redesign | P1 | In progress | Complete service detail progressive disclosure, advanced GIS, full mobile/device and accessibility review, deep-link and package verification |
+| J3–J10 | P0/P1 | Existing partial coverage; pending expansion | Preserve already qualified engines and evidence status; complete new charter acceptance before release |
+| J11–J12 | P1 | Externally dependent / planned | Authorized Kirtipur pilot, then validated locality packs; no endorsement or nationwide coverage claim |
+
+Development branch development/j2-citizen-shell; draft PR https://github.com/sangambaral17/JanataOS/pull/4. Revised code/test checkpoint a30107fe2de1d2eece73e3a0ec40d92944c00cd7, Actions https://github.com/sangambaral17/JanataOS/actions/runs/48734407742 queued when inspected. No deployment or merge. JS parsing succeeded, not proof of runtime behavior. Local clone unavailable in this execution environment (DNS); rely on actual Actions evidence for full build and browser tests. No new data claims, network writes, dependencies or paid services introduced.
