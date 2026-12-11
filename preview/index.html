@@ -648,6 +648,7 @@ const updateGoogleMap=()=>{
   const place=rows.find(row=>row.id===googlePlace.value);
   const query=place?place.en+', Kirtipur, Nepal':'Kirtipur, Nepal';
   const frame=$('ktGoogleFrame').firstElementChild;
+  if(!frame)return;
   frame.src='https://www.google.com/maps/embed/v1/place?'+new URLSearchParams({key:ktGoogleEmbedKey,q:query});
 };
 googlePlace.addEventListener('change',updateGoogleMap);
