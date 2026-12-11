@@ -107,6 +107,15 @@ with sync_playwright() as p, TemporaryDirectory() as temp:
         citizen.locator("#ktReviewDownload").click()
     download.value.save_as(Path(temp) / download.value.suggested_filename)
     subprocess.run([sys.executable, "preview/tests/validate_review_draft.py", temp], check=True)
+    page.evaluate("window.prepareIssueSample()")
+    with page.expect_download() as download:
+        citizen.locator("#issueDownload").click()
+    issue_file = Path(temp) / download.value.suggested_filename
+    download.value.save_as(issue_file)
+    assert issue_file.name == "janataos-kirtipur-issue-draft.txt"
+    issue_text = issue_file.read_text(encoding="utf-8")
+    assert "Synthetic pothole at public landmark" in issue_text and "Not submitted" in issue_text and "[ward-8]" in issue_text
+    print("PASS: WebKit actual local issue draft download")
     # Tab from a fresh page to the skip link, then activate it.
     page.goto(BASE + "preview/dist/index.html", wait_until="load")
     page.keyboard.press("Tab")
