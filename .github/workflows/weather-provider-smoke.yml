@@ -1,0 +1,17 @@
+name: Private weather provider smoke
+on:
+  push:
+    branches: ['development/j2-citizen-shell']
+    paths: ['.github/workflows/weather-provider-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  weather-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate actual response without publishing readings
+        run: timeout 60s python3 preview/tests/weather_live_smoke.py
