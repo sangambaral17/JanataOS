@@ -195,3 +195,7 @@ Prior finalization run 48744288783 all five jobs passed. New hosted hybrid defau
 ## 2026-12-11 — J5 independent compressed-PDF acceptance
 - Calendar checkpoint measured initial shell 497,702 / 512,000 compressed bytes (pass).
 - Extended all three browser download gates to export compressed PDF with 30 alternating-color pages and independently render every page using Poppler, checking page count, order, dimensions and color. Existing PDF output gates preserved. This is synthetic structural-compression evidence, not qualification of every PDF or scanned-image compression. CI pending.
+
+## 2026-12-11 — J4 citizen map pin increment
+- Prior image and compressed-PDF qualification [48751768389](https://github.com/sangambaral17/JanataOS/actions/runs/48751768389) passed all five jobs.
+- Added user-controlled manual map pin, centre placement, explicit canvas picking, movement by pan/replacement, local coordinate download and directions handoff. Kept pin distinct from public-source candidates, no GPS/persistence, no new provider or claimed boundaries. Browser regression added; CI pending. Human review, authoritative GIS and public release remain open.

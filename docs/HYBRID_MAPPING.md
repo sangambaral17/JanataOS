@@ -23,3 +23,6 @@ Actual two-request provider smoke: https://github.com/sangambaral17/JanataOS/act
 ## Higher resolution path
 
 Investigate OpenAerialMap (https://openaerialmap.org/) and municipal-authorized orthophotos, verify actual Kirtipur coverage, per-image licence, capture date, ground sampling distance, alignment, and permission before adding. Never reuse Google/Esri tile URLs without authorization, or imply 10 m imagery offers building-level accuracy. Official ward boundaries, coordinates and physical-device visual review remain open.
+
+## Manual citizen pin — 2026-12-11
+Local transient map pin can be placed at the view centre using accessible controls, or picked on the canvas after explicit activation. Pan and place again to move it. User-selected points are separate from the verified/candidate directory inventory, limited to the pilot view bounds, never represented as ward boundaries or official locations. No GPS access, persistence or automatic external request. Optional local coordinate TXT and explicit external directions use the chosen coordinates. Reset clears the pin. Browser regression covers centre placement, movement, travel mode, bilingual retention and clearing; physical touch testing remains pending.
