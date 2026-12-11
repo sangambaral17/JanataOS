@@ -26,3 +26,6 @@ Owner: Sangam Baral. Draft engineering protocol; organizational structure, softw
 | Cost per outcome | Documented operating expenditure / independently defined successful outcomes; unavailable for zero or unknown denominator |
 
 Real pilot requires separate consent protocol, retention and deletion rules, secure approved intake, deduplication methodology, sample design, ethics and independent review. Do not present automated test counts, referral counts or synthetic examples as citizen outcomes. No actual impact values, funding claims, government endorsement or organizational registration claimed.
+
+
+Kirtipur evidence register introduced as a separate catalogue (janataos.kirtipur.evidence.v1). It covers local guides, publication listings and selected fee rows, not official municipal service performance. Explicit inventory_complete=false, current_verified=false. Local JSON export only, no central tracking, and existing national v1 report schemas unchanged. CI qualification pending.
