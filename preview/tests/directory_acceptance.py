@@ -25,6 +25,8 @@ with sync_playwright() as p:
         assert response.status==200 and "noindex" not in response.headers.get("x-robots-tag","")
         assert page.locator('link[rel="canonical"]').get_attribute("href")==canonical
         assert page.locator("h1").count()==1 and page.locator("aside.notice").count()==1
+        assert page.evaluate("getComputedStyle(document.body).backgroundColor")== "rgb(250, 248, 243)", "Directory stylesheet did not load"
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), path
         assert page.locator("script").count()==0 and page.locator('meta[name="description"]').get_attribute("content")
         if path not in ("kirtipur/","kirtipur/wards/"):
             for card in page.locator("article.card").all():

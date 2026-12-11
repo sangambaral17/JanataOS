@@ -11,6 +11,8 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_header("Location","/preview/dist/pwa/")
             self.end_headers()
             return
+        if path=="/directory.css":
+            self.path="/preview/dist/cloudflare-pages/directory.css"
         if path.startswith("/preview/dist/pwa/"):
             self.path=self.path.replace("/preview/dist/pwa/","/preview/dist/cloudflare-pages/",1)
         super().do_GET()
