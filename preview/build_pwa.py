@@ -83,13 +83,14 @@ def main():
     html = once(html, "connect-src 'none'", "connect-src 'self'")
     # Only the separately hosted variant permits same-origin worker, icon and manifest.
     html = once(html, "worker-src blob:", "worker-src 'self' blob:; manifest-src 'self'")
-    html = once(html, "img-src blob: data:", "img-src 'self' blob: data: https://tile.openstreetmap.org https://tiles.maps.eox.at")
+    html = once(html, "img-src blob: data:", "img-src 'self' blob: data: https://tile.openstreetmap.org")
     html = once(html, "<title>JanataOS · जनता — Citizen feedback preview</title>", '<title>JanataOS | कीर्तिपुर नागरिक सेवा · Kirtipur citizen services</title><meta name="description" content="कीर्तिपुरका नागरिक सेवा, वडा सम्पर्क, तयारी सूची र निःशुल्क डिजिटल उपकरण। Independent Kirtipur citizen-service guidance, ward contacts and free tools."><link rel="canonical" href="https://janata.urjaos.com/"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#006b60"><link rel="icon" href="./icon.svg" type="image/svg+xml">')
     html = once(html, "Local-file support varies by device. This is not an installed PWA.", "Hosted preview: supported browsers can install this app; the standalone file remains a separate option.")
     html = once(html, "स्थानीय फाइल खोल्ने क्षमता मोबाइल प्रणाली अनुसार फरक हुन सक्छ। यो स्थापित PWA होइन।", "होस्ट गरिएको परीक्षण: समर्थित ब्राउजरमा एप स्थापना गर्न सकिन्छ; स्थानीय HTML पनि छुट्टै उपलब्ध छ।")
     html = once(html, "const ktMapOnlineAvailable=false;", "const ktMapOnlineAvailable=true;")
-    # Non-commercial hosted preview only; imagery remains explicit opt-in.
-    html = once(html, "const ktMapImageryAvailable=false;", "const ktMapImageryAvailable=true;")
+    # Public pilot: leave restricted imagery disabled until usage rights are confirmed.
+    if html.count("const ktMapImageryAvailable=false;") != 1:
+        raise ValueError("Missing public imagery gate")
     # Rehash the application after the localized hosted-only wording change.
     app = re.findall(r"<script>(.*?)</script>", html, flags=re.DOTALL)
     if len(app) != 1:

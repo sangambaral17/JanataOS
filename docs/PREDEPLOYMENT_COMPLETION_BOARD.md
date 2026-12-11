@@ -236,3 +236,6 @@ Prior finalization run 48744288783 all five jobs passed. New hosted hybrid defau
 ## 2026-12-11 — public-pilot stabilization
 - Run 48761031897: three standalone browser gates and package passed; hosted gate failed due to ambiguous locator after adding an official source link. Initial shell 509,531/512,000 bytes passed. Corrected locator to target the origin-bearing directions link.
 - Hardened GPS cleanup on restart/stop/pagehide and cleared selected destination/category with location state; added hosted denied-permission/manual fallback and cleared measurement checks. Latest qualification pending. No public deployment yet; pilot remains independent and unverified data labelled.
+
+## 2026-12-11 — fail-closed public imagery gate
+- Public hosted candidate defaults to OpenStreetMap street mode, retains GPS, candidate pins and indicative boundary, disables satellite/hybrid modes until use rights qualification, and removes EOX from allowed image origins. Packaging refuses imagery-enabled HTML. Public hosted tests now assert disabled modes and zero EOX requests; prior hybrid layer-plan regression remains. This is intentional feature restriction for launch, not completion of hybrid imagery licensing. No public deployment.

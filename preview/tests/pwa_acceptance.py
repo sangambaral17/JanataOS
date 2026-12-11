@@ -103,45 +103,18 @@ with sync_playwright() as p:
     page.evaluate("go('kirtipur:map')")
     assert page.locator("#ktMapTiles img").count()==0
     assert not tile_requests
-    # Hosted default is hybrid, but no external requests until explicit opt-in.
-    assert page.locator("#ktMapMode").input_value()=="hybrid"
+    # Public pilot deliberately disables unqualified imagery; street tiles remain opt-in.
     imagery_requests=[]
     def imagery(route):
         imagery_requests.append(route.request.url)
-        route.fulfill(status=200,content_type="image/png",body=pixel)
+        route.abort("failed")
     context.route("https://tiles.maps.eox.at/**",imagery)
-    page.locator("#ktMapOnline").click()
-    page.locator("#ktMapTiles img").first.wait_for(state="attached")
-    wait_for(page, "() => Array.from(document.querySelectorAll('#ktMapTiles img')).every(i=>i.complete)")
-    assert not tile_requests and 2<=len(imagery_requests)<=24
-    assert page.locator('#ktMapTiles [data-layer="imagery"]').count()>0
-    assert page.locator('#ktMapTiles [data-layer="labels"]').count()>0
-    assert page.locator("#ktMapImageryCredit").is_visible()
-    assert any("s2cloudless-2025_3857" in u for u in imagery_requests)
-    assert any("overlay_bright_3857" in u for u in imagery_requests)
-    page.locator("#ktMapMode").select_option("satellite")
-    assert page.locator('#ktMapTiles [data-layer="labels"]').count()==0
-    page.locator("#ktMapPlus").click()
-    assert "native zoom 14" in page.locator("#ktMapStatus").inner_text() or "१४" in page.locator("#ktMapStatus").inner_text()
-    assert all("/default/g/14/" in u or "/default/g/13/" in u for u in imagery_requests)
-    page.locator("#ktMapOnline").click()
-    assert page.locator("#ktMapTiles img").count()==0
-    # Fail the transparent layer in a fresh viewport, preserving usable location pins.
-    context.unroute("https://tiles.maps.eox.at/**",imagery)
-    def broken_overlay(route):
-        if "overlay_bright_3857" in route.request.url:
-            route.abort("failed")
-        else:
-            route.fulfill(status=200,content_type="image/png",body=pixel)
-    context.route("https://tiles.maps.eox.at/**",broken_overlay)
+    assert page.locator("#ktMapMode").input_value()=="street"
+    assert page.locator('#ktMapMode option[value="hybrid"]').is_disabled()
+    assert page.locator('#ktMapMode option[value="satellite"]').is_disabled()
+    assert not page.locator("#ktMapImageryCredit").is_visible()
+    assert not imagery_requests and not tile_requests
     page.locator("#language").click()
-    page.locator("#ktMapMode").select_option("hybrid")
-    page.locator("#ktMapOnline").click()
-    wait_for(page, "() => document.querySelector('#ktMapStatus').textContent.includes('Some layers unavailable')")
-    assert page.locator("#ktMapRows [data-map-place]").count()==41
-    assert page.locator("#ktMapImageryCredit").is_visible()
-    page.locator("#ktMapOnline").click()
-    assert not page.locator("#ktMapTiles img").count()
     page.locator("#ktMapMode").select_option("street")
     page.locator("#ktMapReset").click()
     assert not tile_requests

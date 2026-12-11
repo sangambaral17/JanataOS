@@ -23,6 +23,9 @@ def build():
     DEST.mkdir(parents=True)
     for name in sorted(ASSETS):shutil.copyfile(SRC/name,DEST/name)
     shutil.copyfile(ROOT/"cloudflare"/"_headers",DEST/"_headers")
+    page=(DEST/'index.html').read_text(encoding='utf-8')
+    if 'const ktMapImageryAvailable=false;' not in page or 'const ktMapImageryAvailable=true;' in page:
+        raise ValueError('Public pilot imagery gate failed')
     extra=build_directory(DEST)
     # No source, review notes, private snapshots, dependencies or repository metadata.
     expected=ASSETS|{"_headers"}|extra
