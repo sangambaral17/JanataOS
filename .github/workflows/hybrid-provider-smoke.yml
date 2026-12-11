@@ -1,0 +1,17 @@
+name: Hybrid map provider smoke
+on:
+  push:
+    branches: ['development/j2-citizen-shell']
+    paths: ['.github/workflows/hybrid-provider-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  tile-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check two actual provider tiles without saving imagery
+        run: timeout 55s python3 preview/tests/hybrid_provider_smoke.py

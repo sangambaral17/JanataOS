@@ -86,14 +86,23 @@ def main():
     html = html.replace("</head>", "<!-- Embedded font license notices\n" + "\n\n".join(notices) + "\n-->\n</head>", 1)
     if 'url("fonts/' in html or html.count('data:font/woff2;base64,') != (2 if args.optimized else 1) or (not args.optimized and 'data:font/ttf;base64,' not in html):
         raise ValueError("Standalone font packaging incomplete")
-    # The PDF parser is packaged as inert base64 and loaded only into a disposable worker.
+    # The PDF parser is packaged as inert, HTML-safe JSON text, decoded only
+    # when needed into a disposable local worker. No vendor bytes are changed.
     vendor = checked(ROOT / "vendor" / "pdf-lib.min.js", "edb12c72cdaa11b608eb5967cf1531892b7f3b31")
     vendor = vendor.split(b"\n//# sourceMappingURL=", 1)[0]
     worker = vendor + b"\n;\n" + (ROOT / "pdf_worker.js").read_bytes()
     marker = "JANATAOS_PDF_WORKER_PAYLOAD"
     if html.count(marker) != 1:
         raise ValueError("Missing PDF worker packaging marker")
-    html = html.replace(marker, base64.b64encode(worker).decode("ascii"))
+    # Escape all less-than signs, CR/LF/control characters and line separators.
+    # This prevents script-end tags and HTML parser newline normalization.
+    encoded_worker = json.dumps(worker.decode("utf-8"), ensure_ascii=False).replace("<", r"\u003c").replace("\u2028", r"\u2028").replace("\u2029", r"\u2029")
+    if "<" in encoded_worker or json.loads(encoded_worker).encode("utf-8") != worker:
+        raise ValueError("PDF worker round-trip integrity failure")
+    base64_worker = base64.b64encode(worker).decode("ascii")
+    worker_payload = min((encoded_worker, base64_worker), key=lambda x: len(x.encode("utf-8")))
+    print(f"PDF worker packaging: {len(worker_payload.encode('utf-8'))} bytes; base64 reference {len(base64_worker)} bytes")
+    html = html.replace(marker, worker_payload)
     licenses = [
         ("pdf-lib.txt", "7a237e68e37abe7ac934c4e89f49e1a94f161f33"),
         ("standard-fonts.txt", "08fbc430175f5f53cec3cd5c34c1efbe3f8b8c00"),

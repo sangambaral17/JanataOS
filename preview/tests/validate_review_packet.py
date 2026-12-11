@@ -25,4 +25,16 @@ with TemporaryDirectory() as directory:
         services = list(csv.DictReader(f))
     assert len(services) == 44 and len({r["service_id"] for r in services}) == 44
     assert all(r["current_verified"] == "false" and r["review_status"] == "unreviewed" and not r["current_authority_url"] for r in services)
-print("PASS: Human review packet: all 104 page assignments and 44 service assignments remain unreviewed")
+    assert m["ward_assignments"] == 10 and m["publication_assignments"] == 7 and m["pilot_gates"] == 12
+    assert m["pilot_approved"] is False
+    with (path / "ward-review.csv").open(encoding="utf-8-sig", newline="") as f:
+        wards=list(csv.DictReader(f))
+    assert {int(r["ward"]) for r in wards} == set(range(1,11))
+    assert all(r["current_verified"]=="false" and r["review_status"]=="unreviewed" and not r["latitude"] and not r["boundary_source"] for r in wards)
+    with (path / "publication-review.csv").open(encoding="utf-8-sig", newline="") as f:
+        pubs=list(csv.DictReader(f))
+    assert len(pubs)==7 and all(r["current_verified"]=="false" and not r["deadline"] for r in pubs)
+    with (path / "pilot-gates.csv").open(encoding="utf-8-sig", newline="") as f:
+        gates=list(csv.DictReader(f))
+    assert len(gates)==12 and all(r["status"]=="pending" and not r["evidence_reference"] for r in gates)
+print("PASS: Municipal review packet: 104 page, 44 service, 10 ward, 7 publication assignments; 12 pending pilot gates")

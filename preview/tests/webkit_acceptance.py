@@ -44,7 +44,9 @@ with sync_playwright() as p, TemporaryDirectory() as temp:
     pdf = Path(temp) / download.value.suggested_filename
     download.value.save_as(pdf)
     subprocess.run([sys.executable, "preview/tests/validate_image_pdf.py", str(pdf)], check=True)
-    citizen.locator('#nav [data-go="sewa"]').click()
+    # National referrals now live under Citizen Services, with contextual navigation.
+    citizen.locator('#nav .shell-primary [data-go="kirtipur"]').click()
+    citizen.locator('#shellTabs [data-go="sewa"]').click()
     citizen.locator('#record-birth').locator('..').locator('summary').click()
     citizen.locator('#prep-birth-0').check()
     with page.expect_download() as download:
@@ -105,6 +107,15 @@ with sync_playwright() as p, TemporaryDirectory() as temp:
         citizen.locator("#ktReviewDownload").click()
     download.value.save_as(Path(temp) / download.value.suggested_filename)
     subprocess.run([sys.executable, "preview/tests/validate_review_draft.py", temp], check=True)
+    page.evaluate("window.prepareIssueSample()")
+    with page.expect_download() as download:
+        citizen.locator("#issueDownload").click()
+    issue_file = Path(temp) / download.value.suggested_filename
+    download.value.save_as(issue_file)
+    assert issue_file.name == "janataos-kirtipur-issue-draft.txt"
+    issue_text = issue_file.read_text(encoding="utf-8")
+    assert "Synthetic pothole at public landmark" in issue_text and "Not submitted" in issue_text and "[ward-8]" in issue_text
+    print("PASS: WebKit actual local issue draft download")
     # Tab from a fresh page to the skip link, then activate it.
     page.goto(BASE + "preview/dist/index.html", wait_until="load")
     page.keyboard.press("Tab")
