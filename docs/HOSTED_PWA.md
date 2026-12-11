@@ -14,3 +14,6 @@ Qualification resolved: run 48706686020 at a2af26a passed all jobs including act
 
 ## Cloudflare public-testing target — 2026-12-11
 Founder requested janata.urjaos.com. Separate Pages direct-upload project recommended to publish only a tested artifact, not every development commit. Root canonicalization handled in SW install while retaining canonical cache keys and strict no-redirect asset verification. Cloudflare upload adds only _headers; byte-identical PWA assets. Hosted gate uses Pages-like local server with index redirect and security headers. Mobile audit corrected for collapsed details controls. No account access or actual deployment performed; CI pending. See docs/CLOUDFLARE_DEPLOYMENT.md.
+
+
+Hosted-only map opt-in adds https://tile.openstreetmap.org to img-src and rehashes app; no connect-src allowance, no GPS, no external requests without user action; OSM image referrerPolicy origin, public tile usage policy and attribution linked, SW does not handle or retain external URLs. Browser cache follows provider response; no offline tile prefetch. Local standalone has only coordinate point view. Synthetic CI tile responses validate wiring but do not certify live tile availability. External directions open Google Maps with destination only. Pending CI.
