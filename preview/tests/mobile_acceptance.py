@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright
 
 BASE = "http://127.0.0.1:8765/preview/dist/index.html"
-ROUTES = ("home","tools","tool:percent","tool:pdf","tool:image","tool:tax","tool:split","tool:cleanup","pay","sewa","benefits","kirtipur","kirtipur:kt-birth","kirtipur:fee-help","kirtipur:visit","kirtipur:evidence","kirtipur:wards","kirtipur:schools","kirtipur:health-directory","kirtipur:heritage","kirtipur:form-prep","kirtipur:local","kirtipur:map","kirtipur:finder","kirtipur:trip-cost","kirtipur:notices","kirtipur:review","kirtipur:issue","ask","opportunities","live","live:quake","governance","offline","feedback")
+ROUTES = ("home","tools","tool:percent","tool:pdf","tool:image","tool:tax","tool:split","tool:cleanup","tool:land","tool:units","tool:age","tool:digits","pay","sewa","benefits","kirtipur","kirtipur:kt-birth","kirtipur:fee-help","kirtipur:visit","kirtipur:evidence","kirtipur:wards","kirtipur:schools","kirtipur:health-directory","kirtipur:heritage","kirtipur:form-prep","kirtipur:local","kirtipur:map","kirtipur:finder","kirtipur:trip-cost","kirtipur:notices","kirtipur:review","kirtipur:issue","ask","opportunities","live","live:quake","governance","offline","feedback")
 CHECK = """() => {
  const visible = el => {
    for(let node=el;node;node=node.parentElement){
