@@ -26,3 +26,6 @@ Run a supervised actual fetch with current timestamps, verify schema and coverag
 
 ## Rights recheck — 2026-12-11
 Rechecked official USGS GeoJSON summary usage (https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php) and copyright/data licensing (https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits and https://www.usgs.gov/data-management/data-licensing). Automated use of summary format is intended; USGS-produced material is generally public domain, while third-party and collaborator restrictions may apply. Do not treat this as universal redistribution authorization; keep publication_allowed=false pending contributor-specific and hazard review. No current readings, schedules or public feed enabled.
+
+
+Actual response smoke candidate: preview/tests/usgs_live_smoke.py and separate one-request workflow. Trigger limited to changes to smoke test/workflow on preview branch; no cron, no secret, no public event data or raw snapshots, temporary restricted runner directory cleaned after execution. Hard 60-second process cap. Success only establishes provider response compatibility and private handling at test time. Publication remains false pending independent rights and hazard-information review. Actual result pending. Official data usage guidance rechecked 2026-12-11; contributor restrictions remain possible.

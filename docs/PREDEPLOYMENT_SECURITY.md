@@ -17,3 +17,7 @@ Offline run 48514901770: WebKit/Firefox passed local-file checks; Chrome stopped
 
 ## Required before broader publication
 Independent security review of parser/worker and dependencies, build supply-chain verification including artifact hashes and provenance, hosted header and privacy validation, physical-device/assistive-technology tests, source qualification, founder design and pilot approval. No automatic deployment or data collection.
+
+
+## Mobile and privacy regression extension — 2026-12-11
+Added hosted release-gate test of standalone app using Chromium Pixel 7 and iPhone 13 emulation profiles, 17 routes, both languages and 100/200% text scale. Checks page reflow, single main and h1, visible control labels and accessible-name proxies, external link isolation and no unexpected network/storage. This is targeted automated evidence, not physical iOS Safari/Android Chrome, screen-reader review, touch target or contrast certification, or independent security audit. New gate pending.

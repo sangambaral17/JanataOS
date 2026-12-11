@@ -1,0 +1,17 @@
+name: Nepal Live one-request private qualification
+on:
+  push:
+    branches: ['preview/citizen-feedback']
+    paths: ['preview/tests/usgs_live_smoke.py', '.github/workflows/nepal-live-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  one-request:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate actual response privately
+        run: timeout 60s python3 preview/tests/usgs_live_smoke.py

@@ -63,3 +63,7 @@ Full workflow 48706686020 at a2af26a passed Chromium, Firefox, Linux WebKit, hos
 
 ## 2026-12-11 latest verified release
 Run 48707788399 at ee30693 fully passed: 202 in-page cases across three engines plus actual downloads and hosted offline reload. Standalone artifact 16485145703 (984,909 bytes), hosted artifact 16485215791 (987,437 bytes). New contextual fee-link and structured review packet work pending CI. Historical inventory remains incomplete; no new rate transcriptions or current legal assertions, no public deployment.
+
+
+## 2026-12-11 completion gate correction
+Run 48710334561 failed one legacy citizenship authority assertion in each engine (Chromium 70/71, Firefox 70/71, WebKit 62/63); contextual fee test passed. Authority test assumed first detail link, now checks the official authority source within guide source details and independently checks the municipal fee source. No source content removed. Added mobile viewport/touch emulation (Chromium, Pixel 7 and iPhone 13 profiles), Nepali/English and 100/200% font size over 17 routes, targeted semantic controls and network/storage assertions; not physical-device or independent accessibility certification. One explicit provider smoke separate from release workflow; no event values/counts, raw data or artifacts published. Current live public feed remains disconnected. Review packet awaits first packaging qualification. No production deployment; Sites not available as a connected action. External review and physical devices still required.
