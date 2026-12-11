@@ -156,3 +156,6 @@ Founder requested public search visibility and Kirtipur municipal pilot readines
 
 ## Kirtipur individual guide and local referral expansion
 Generated 41 substantive static service pages with existing bilingual office/who/documents/fee/time/note fields, direct official source and interactive checklist link; 3 pending titles remain category-only (no thin individual page). Sitemap 52 canonical URLs. New local resources route contains seven official referral topics (health contacts, education, wards, heritage, waste, notices, department services), located 2026-12-11, source-linked only; no current collection schedule or emergency availability asserted. Ask Janata now supports all/office/documents/fee-time intent without generated advice or personal information. Automated acceptance pending. No new current-rule qualification; no deployment.
+
+
+Application preparation helper added for all 41 draft guides. Service selection only; no citizen identifying inputs. Generates blank printable/downloadable TXT worksheet with existing draft documents, office, source, and questions/blank fields to confirm authorized form, fee and submission location. Explicitly not an official form or application, never submits anything. Selection clears on leaving local hub. New browser state and content test; actual downloaded worksheet not independently validated yet. CI pending.
