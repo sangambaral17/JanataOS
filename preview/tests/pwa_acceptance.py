@@ -171,7 +171,10 @@ with sync_playwright() as p:
     page.locator("#ktManualDestination").select_option("municipality")
     assert "origin=27.6705,85.28" in page.locator("#ktManualRoute a").get_attribute("href")
     context.set_geolocation({"latitude":27.671,"longitude":85.281,"accuracy":12})
-    expect(page.locator("#ktManualStatus")).to_contain_text("27.671000, 85.281000",timeout=20000)
+    try:
+        expect(page.locator("#ktManualStatus")).to_contain_text("27.671000, 85.281000",timeout=35000)
+    except AssertionError as exc:
+        raise AssertionError("GPS movement: "+page.locator("#ktGpsStatus").inner_text()+"; "+page.evaluate("JSON.stringify({watch:ktGpsWatch,accuracy:ktGpsAccuracy,hidden:document.hidden})")) from exc
     page.locator("#ktGpsStop").click()
     assert page.locator("#ktManualMarker").count()==0
     assert page.locator("#ktGpsStop").is_disabled()

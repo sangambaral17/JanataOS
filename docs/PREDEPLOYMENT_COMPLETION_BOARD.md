@@ -221,3 +221,6 @@ Prior finalization run 48744288783 all five jobs passed. New hosted hybrid defau
 
 ## 2026-12-11 — GPS visualization and follow mode
 - Added estimated horizontal-accuracy ring and opt-in movement-follow, with minimum 100 m displacement and 10 s automatic recenter interval; manual recenter remains immediate. Explicitly distinguishes supported map extent from legal municipality boundaries. Follow and accuracy clear on stop. New synthetic tests added; full CI pending.
+
+## GPS recovery correction
+- Initial GPS run 48756649834: three standalone suites and package passed; hosted test acquired initial fix, then lost it on simulated position change. Hosted qualification failed; no release promoted. Transient geolocation errors now invalidate the displayed fix, turn tiles off, retain the watch awaiting a fresh fix, and allow explicit stop/manual fallback. Permission denial still terminates the watch. Movement test records GPS error state if unsuccessful. No claim of verified movement yet.
