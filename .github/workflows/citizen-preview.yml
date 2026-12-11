@@ -217,6 +217,33 @@ jobs:
         id: digest
         shell: bash
         run: echo "sha256=$(sha256sum preview/dist/index.html | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+  hosted-pwa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build and exercise hosted offline candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/janata-build-env
+          /tmp/janata-build-env/bin/python -m pip install --disable-pip-version-check -r preview/requirements-build.txt playwright==1.56.0
+          /tmp/janata-build-env/bin/python preview/build_sites.py --optimized
+          python3 preview/build_pwa.py
+          /tmp/janata-build-env/bin/python -m playwright install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/janata-pwa-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/preview/dist/pwa/ >/dev/null && break; sleep 0.2; done
+          /tmp/janata-build-env/bin/python preview/tests/pwa_acceptance.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: JanataOS-hosted-PWA-candidate
+          path: preview/dist/pwa/
+          if-no-files-found: error
+          retention-days: 14
   package:
     needs: [chromium, firefox, webkit]
     runs-on: ubuntu-24.04

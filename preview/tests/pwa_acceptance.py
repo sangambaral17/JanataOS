@@ -1,0 +1,46 @@
+"""Hosted app-shell acceptance, using actual Chromium offline reload."""
+from pathlib import Path
+import hashlib
+import json
+from playwright.sync_api import sync_playwright
+
+BASE = "http://127.0.0.1:8765/preview/dist/pwa/"
+root = Path("preview/dist/pwa")
+for line in (root / "SHA256SUMS.txt").read_text().splitlines():
+    expected, name = line.split("  ", 1)
+    assert hashlib.sha256((root / name).read_bytes()).hexdigest() == expected
+manifest = json.loads((root / "manifest.webmanifest").read_text())
+assert manifest["scope"] == "./" and manifest["display"] == "standalone"
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=True)
+    context = browser.new_context(service_workers="allow")
+    page = context.new_page()
+    requests = []
+    context.on("request", lambda request: requests.append((request.method, request.url)))
+    page.goto(BASE, wait_until="load")
+    page.wait_for_function("!!navigator.serviceWorker.controller", timeout=30000)
+    assert "Offline app shell ready" in page.locator("#pwaStatus").inner_text()
+    assert page.evaluate("document.documentElement.lang") == "ne"
+    entries = page.evaluate("""async () => {
+      const names = await caches.keys();
+      return await Promise.all(names.map(async n => (await (await caches.open(n)).keys()).map(r=>r.url)));
+    }""")
+    assert len(entries) == 1 and set(entries[0]) == {BASE + n for n in ("index.html", "manifest.webmanifest", "icon.svg")}, entries
+    context.set_offline(True)
+    page.reload(wait_until="load")
+    page.locator("#language").click()
+    page.locator('#nav [data-go="tools"]').click()
+    page.locator('#view [data-go="tool:percent"]').click()
+    page.locator("#amount").fill("१०००")
+    page.locator("#rate").fill("१२.५")
+    assert "125.00" in page.locator("#result").inner_text()
+    page.locator('#nav [data-go="home"]').click()
+    page.locator("#q").fill("janma darta")
+    page.locator("#searchForm button").click()
+    assert page.locator('#view [data-go="kirtipur:kt-birth"]').count()
+    assert page.evaluate("localStorage.length===0 && sessionStorage.length===0 && !location.href.includes('janma')")
+    assert page.evaluate("async () => (await Promise.all((await caches.keys()).map(async n => (await (await caches.open(n)).keys()).length))).reduce((a,b)=>a+b,0)") == 3
+    assert all(method == "GET" and url.startswith((BASE, "blob:", "data:")) for method, url in requests), requests
+    context.close()
+    browser.close()
+print("PASS: Hosted PWA manifest, integrity-bound shell, offline reload, calculator, search and storage scope (Chromium)")

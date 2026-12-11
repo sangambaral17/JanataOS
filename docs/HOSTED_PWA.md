@@ -1,0 +1,7 @@
+# Hosted PWA candidate — 2026-12-11
+
+Separate optional hosted bundle derived from the qualified standalone build. Build: `python3 preview/build_sites.py --optimized`, then `python3 preview/build_pwa.py`. Serve only the contents of `preview/dist/pwa` on an HTTPS origin or localhost; all four assets plus checksum file must remain together. Existing single-file release and its strict CSP are unchanged. No hosting account, domain or paid service created.
+
+Manifest references the existing BR-001 vector reconstruction. Hosted-only CSP permits same-origin icon, manifest and service worker; application and registration scripts have separate hashes. App-shell worker caches only the exact three allowlisted assets after SHA-256 verification. No arbitrary URL/query caching, API calls, background sync, tracking, citizen inputs, or account storage. Old shell removed only after newer worker activation; updates wait for old tabs to close. Offline content may become outdated. Official external links still need internet. No offline emergency feed.
+
+Chromium actual offline reload acceptance added as a separate CI job and hosted artifact; existing three-engine standalone package gate remains unchanged. Hosted browser install UI, iOS/Android real-device behavior, final icon acceptance, HTTPS hosting header/MIME/cache policy and hosted acceptance still pending. This is not a live deployment or a claim of universal installability.
