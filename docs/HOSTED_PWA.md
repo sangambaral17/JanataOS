@@ -10,3 +10,7 @@ First hosted build run 48706378989 failed closed at a nonunique HTML title termi
 
 
 Qualification resolved: run 48706686020 at a2af26a passed all jobs including actual Chromium offline reload and hosted asset integrity, artifact 16483784088. Standalone artifact 16483993799. Real installed-app and iOS/Android physical device acceptance, production HTTPS deployment and cache/header review still open.
+
+
+## Cloudflare public-testing target — 2026-12-11
+Founder requested janata.urjaos.com. Separate Pages direct-upload project recommended to publish only a tested artifact, not every development commit. Root canonicalization handled in SW install while retaining canonical cache keys and strict no-redirect asset verification. Cloudflare upload adds only _headers; byte-identical PWA assets. Hosted gate uses Pages-like local server with index redirect and security headers. Mobile audit corrected for collapsed details controls. No account access or actual deployment performed; CI pending. See docs/CLOUDFLARE_DEPLOYMENT.md.

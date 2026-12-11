@@ -70,3 +70,7 @@ Run 48710334561 failed one legacy citizenship authority assertion in each engine
 
 
 Provider smoke resolved: workflow 48711285862 at b9c105b passed on 2026-12-11; actual provider response, schema/freshness, expiry, publication=false and temporary cleanup confirmed. No event values or raw evidence published. Main browser rerun 48711285798 pending at checkpoint. Official FY 2083/84 policy document, PDF page 3 (printed p.2), describes service reform and compensation-bearing citizen charter as planned objectives, not evidence of implementation; current charter index still lists the 2024 uploads of historical 2076 documents. See municipal handoff for current-source request and physical-device test protocol.
+
+
+## Deployment target decision — 2026-12-11
+Founder requests janata.urjaos.com. Prior b9c105b workflow: all three core engines and package passed; hosted job failed only mobile visibility proxy for closed details. Review packet artifact 16486141602 and standalone 16486008129 available from 48711285798. Corrected mobile visibility and prepared gated Cloudflare upload artifact, Pages-like redirect and security-header tests. No change to official review, emergency feed, or private data boundaries. No automatic production publish; Cloudflare dashboard access not available. New CI pending.

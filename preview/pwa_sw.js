@@ -12,7 +12,9 @@ self.addEventListener('install', event => {
     const cache = await caches.open(CACHE);
     try {
       for (const [url, name] of Object.entries(urls)) {
-        const response = await fetch(url, {cache: 'reload', credentials: 'same-origin', redirect: 'error'});
+        // Pages canonicalizes index.html to the directory URL. Fetch root bytes but keep the stable cache key.
+        const requestURL = name === 'index.html' ? ROOT.href : url;
+        const response = await fetch(requestURL, {cache: 'reload', credentials: 'same-origin', redirect: 'error'});
         if (!response.ok || response.type !== 'basic') throw Error('Asset unavailable');
         const hash = hex(await crypto.subtle.digest('SHA-256', await response.clone().arrayBuffer()));
         if (hash !== ASSETS[name]) throw Error('Asset integrity mismatch');

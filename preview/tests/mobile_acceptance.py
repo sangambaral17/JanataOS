@@ -4,7 +4,16 @@ from playwright.sync_api import sync_playwright
 BASE = "http://127.0.0.1:8765/preview/dist/index.html"
 ROUTES = ("home","tools","tool:percent","tool:pdf","pay","sewa","benefits","kirtipur","kirtipur:kt-birth","kirtipur:fee-help","kirtipur:visit","kirtipur:evidence","ask","live","governance","offline","feedback")
 CHECK = """() => {
- const visible = el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+ const visible = el => {
+   for(let node=el;node;node=node.parentElement){
+     if(node.hidden||getComputedStyle(node).display==='none'||getComputedStyle(node).visibility==='hidden')return false;
+     if(node.matches('details:not([open])')){
+       const summary=node.querySelector(':scope > summary');
+       if(!summary||!summary.contains(el))return false;
+     }
+   }
+   return el.getClientRects().length>0;
+ };
  const bad = [];
  if (document.querySelectorAll('main').length !== 1) bad.push('main landmark');
  if (document.querySelectorAll('h1').length !== 1) bad.push('h1');
@@ -13,7 +22,7 @@ CHECK = """() => {
    if(visible(el) && !el.labels?.length && !el.getAttribute('aria-label') && !el.getAttribute('aria-labelledby')) bad.push('unlabelled '+el.id);
  }
  for(const el of document.querySelectorAll('button,a[href],summary')){
-   if(visible(el) && !el.innerText.trim() && !el.getAttribute('aria-label') && !el.getAttribute('aria-labelledby')) bad.push('empty control '+el.outerHTML.slice(0,100));
+   if(visible(el) && !el.textContent.trim() && !el.getAttribute('aria-label') && !el.getAttribute('aria-labelledby')) bad.push('empty control '+el.outerHTML.slice(0,100));
  }
  for(const el of document.querySelectorAll('a[target="_blank"]')){
    if(!el.relList.contains('noopener') || !el.relList.contains('noreferrer')) bad.push('external link isolation');

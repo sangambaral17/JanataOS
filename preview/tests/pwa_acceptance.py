@@ -17,7 +17,14 @@ with sync_playwright() as p:
     page = context.new_page()
     requests = []
     context.on("request", lambda request: requests.append((request.method, request.url)))
-    page.goto(BASE, wait_until="load")
+    response=page.goto(BASE, wait_until="load")
+    assert response.headers.get("x-frame-options")=="DENY"
+    assert response.headers.get("content-security-policy")=="frame-ancestors 'none'"
+    assert response.headers.get("cache-control")=="no-cache"
+    assert response.headers.get("x-content-type-options")=="nosniff"
+    assert response.headers.get("referrer-policy")=="no-referrer"
+    assert response.headers.get("x-robots-tag")=="noindex, nofollow"
+    assert context.request.get(BASE+"index.html",max_redirects=0).status==308
     page.wait_for_function("!!navigator.serviceWorker.controller", timeout=30000)
     page.wait_for_function("document.querySelector('#pwaStatus').textContent.includes('Offline app shell ready')", timeout=10000)
     assert page.evaluate("document.documentElement.lang") == "ne"
