@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright
 
 BASE = "http://127.0.0.1:8765/preview/dist/index.html"
-ROUTES = ("home","tools","tool:percent","tool:pdf","pay","sewa","benefits","kirtipur","kirtipur:kt-birth","kirtipur:fee-help","kirtipur:visit","kirtipur:evidence","kirtipur:wards","kirtipur:schools","kirtipur:health-directory","kirtipur:heritage","kirtipur:form-prep","kirtipur:local","kirtipur:map","kirtipur:finder","kirtipur:trip-cost","kirtipur:notices","kirtipur:review","ask","live","governance","offline","feedback")
+ROUTES = ("home","tools","tool:percent","tool:pdf","pay","sewa","benefits","kirtipur","kirtipur:kt-birth","kirtipur:fee-help","kirtipur:visit","kirtipur:evidence","kirtipur:wards","kirtipur:schools","kirtipur:health-directory","kirtipur:heritage","kirtipur:form-prep","kirtipur:local","kirtipur:map","kirtipur:finder","kirtipur:trip-cost","kirtipur:notices","kirtipur:review","kirtipur:issue","ask","live","governance","offline","feedback")
 CHECK = """() => {
  const visible = el => {
    for(let node=el;node;node=node.parentElement){
@@ -53,5 +53,5 @@ with sync_playwright() as p:
                     assert not findings, (device,language,zoom,route,findings)
         assert all(method in ("GET","HEAD") and url.startswith(("http://127.0.0.1:8765/preview/dist/", "blob:", "data:")) for method,url in requests), requests
         context.close()
-        print("PASS: "+device+" emulation; 112 route/language/zoom combinations, labels, landmarks, overflow, links and storage")
+        print("PASS: "+device+" emulation; 116 route/language/zoom combinations, labels, landmarks, overflow, links and storage")
     browser.close()
