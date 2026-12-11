@@ -187,3 +187,6 @@ Qualified baseline 7757302 run 48722318342, Cloudflare artifact 16490333719. Add
 
 ## Release usability and export qualification
 Baseline c36498a run 48722997442 passed all jobs, complete Cloudflare artifact 16491027607. Grouped all local tools into services/preparation, places/contacts, and information/transparency; no routes removed. New tests check grouped links, actual municipal review JSON download in all three engines, and actual dispatch of all mobile-tested routes. Added read-only post-upload hash/header/sitemap verifier and instructions. CI pending. No official source status changed, no backend/authentication, no production deployment.
+
+
+Final search-discovery increment: four crawlable directory pages using the existing app data; sitemap 56 URLs. No additional coordinates, facility records, current service claims or translation certifications. CI includes actual local deployment verifier and tampered hash negative fixture. External municipal and physical-device gates remain outstanding.

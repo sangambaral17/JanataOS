@@ -252,6 +252,7 @@ jobs:
           /tmp/janata-build-env/bin/python preview/tests/pwa_acceptance.py
           /tmp/janata-build-env/bin/python preview/tests/mobile_acceptance.py
           /tmp/janata-build-env/bin/python preview/tests/directory_acceptance.py
+          python3 preview/tests/validate_live_verifier.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: JanataOS-hosted-PWA-candidate

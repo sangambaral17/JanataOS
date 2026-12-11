@@ -9,7 +9,9 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest",type=Path)
     args=parser.parse_args()
-    p=json.loads(args.manifest.read_text(encoding="utf-8"))
+    verify(json.loads(args.manifest.read_text(encoding="utf-8")))
+
+def verify(p,base=ORIGIN):
     assert p["schema"]=="janataos.cloudflare-upload.v1" and p["target"]=="janata.urjaos.com"
     files=p["assets_sha256"]
     assert {"index.html","manifest.webmanifest","sw.js","icon.svg","robots.txt","sitemap.xml","404.html","directory.css","_headers"}<=set(files)
@@ -20,7 +22,7 @@ def main():
         # _headers is Cloudflare configuration rather than a public asset.
         if name in ("_headers","404.html"):continue
         path=name[:-len("index.html")] if name.endswith("index.html") else name
-        url=ORIGIN+path
+        url=base+path
         with urlopen(Request(url,headers={"User-Agent":"JanataOS-release-verifier/1.0","Accept-Encoding":"identity"}),timeout=20) as r:
             assert r.status==200 and r.geturl()==url,(name,r.status,r.geturl())
             assert r.headers.get("X-Content-Type-Options","").lower()=="nosniff",name

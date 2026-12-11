@@ -1,5 +1,7 @@
 """Static, bilingual directory generated solely from the validated locality pack."""
 from pathlib import Path
+from ast import literal_eval
+import re
 from html import escape
 from xml.etree.ElementTree import Element, SubElement, tostring
 from locality_pack import load_pack
@@ -16,10 +18,26 @@ def bilingual(ne,en):return e(ne)+' <span lang="en">'+e(en)+'</span>'
 def page(title,description,path,body,noindex=False):
     robots='<meta name="robots" content="noindex">' if noindex else '<link rel="canonical" href="'+e(ORIGIN+path)+'">'
     return '<!doctype html><html lang="ne"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'self\'; base-uri \'none\'; form-action \'none\'"><title>'+e(title)+'</title><meta name="description" content="'+e(description)+'">'+robots+'<link rel="stylesheet" href="/directory.css"></head><body><a class="skip" href="#main">मुख्य सामग्री / Skip to content</a><header><a class="brand" href="/">JanataOS · जनताको डिजिटल साथी</a><nav class="links" aria-label="मुख्य नेभिगेसन">'+link("/kirtipur/","कीर्तिपुर / Kirtipur")+link("/kirtipur/wards/","वडा सम्पर्क / Wards")+link("/#kirtipur","सेवा एप / Service app")+'</nav></header><main id="main">'+body+'</main><footer>नागरिकका लागि निःशुल्क · Free for citizens<br>Independent initiative · Founder: Sangam Baral</footer></body></html>'
+def existing_place_data():
+    """Read only literal arrays from the canonical app source; never execute JS."""
+    source=(ROOT/"index.html").read_text(encoding="utf-8")
+    def array(name,count):
+        match=re.findall(r"^const "+re.escape(name)+r"=(\[[\s\S]*?^\]);",source,re.M)
+        assert len(match)==1,name
+        rows=literal_eval(match[0])
+        assert isinstance(rows,list) and len(rows)==count and all(isinstance(r,list) and len(r)>=3 and all(isinstance(x,(str,int)) for x in r) for r in rows),name
+        return rows
+    def url(name):
+        match=re.findall(r"^const "+re.escape(name)+r"='(https://[^']+)';",source,re.M)
+        assert len(match)==1,name
+        return match[0]
+    return array("ktSchools",12),array("ktHealthFacilities",12),array("ktHeritage",6),url("ktSchoolsSource"),url("ktHealthSource")
+
 def build_directory(dest):
     pack=load_pack(ROOT/"localities"/"np-kirtipur.json")
     groups=pack["groups"]; assert tuple(g[0] for g in groups)==GROUPS
     records=pack["guides"]+pack["pending"]
+    schools,health,heritage,school_source,health_source=existing_place_data()
     urls=["/"]; files=set()
     def put(name,content):
         path=dest/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_text(content,encoding="utf-8");files.add(name)
@@ -30,7 +48,7 @@ def build_directory(dest):
     for ident,ne,en in groups:
         count=sum(r["category"]==ident for r in records)
         overview+='<section class="card"><h3>'+link("/kirtipur/"+ident+"/",ne+" / "+en)+'</h3><p>'+str(count)+' सेवा विषय / service entries</p></section>'
-    overview+='</div><h2>अन्य सहायता / More help</h2><div class="links">'+link("/kirtipur/wards/","वडा सम्पर्क / Ward directory")+link("/#kirtipur:forms","फाराम / Forms")+link("/#kirtipur:fee-help","शुल्क / Published fee reference")+link("/#kirtipur:evidence","स्रोत जाँच / Evidence register")+'</div><p>'+link("https://www.kirtipurmun.gov.np/services?lang=ne&type=citizen-charter","नगरपालिकाको आधिकारिक सेवा सूची / Official service directory")+'</p>'
+    overview+='</div><h2>स्थान र दिशा / Places and directions</h2><div class="links">'+link("/kirtipur/map/","नक्सा / Citizen map")+link("/kirtipur/schools/","विद्यालय / Schools")+link("/kirtipur/health-directory/","स्वास्थ्य संस्था / Health facilities")+link("/kirtipur/heritage/","सम्पदा / Heritage")+"</div>"+'<h2>अन्य सहायता / More help</h2><div class="links">'+link("/kirtipur/wards/","वडा सम्पर्क / Ward directory")+link("/#kirtipur:forms","फाराम / Forms")+link("/#kirtipur:fee-help","शुल्क / Published fee reference")+link("/#kirtipur:evidence","स्रोत जाँच / Evidence register")+'</div><p>'+link("https://www.kirtipurmun.gov.np/services?lang=ne&type=citizen-charter","नगरपालिकाको आधिकारिक सेवा सूची / Official service directory")+'</p>'
     emit("/kirtipur/","कीर्तिपुर नागरिक सेवा | Kirtipur Municipality service guide — JanataOS","कीर्तिपुरका सेवा विषय, वडा सम्पर्क र आधिकारिक स्रोत। Independent Kirtipur service guide and preparation tools.",overview)
     for ident,ne,en in groups:
         body='<p>'+link("/kirtipur/","← सबै सेवा / All services")+'</p><h1>'+bilingual(ne,en)+'</h1><p>कीर्तिपुर सेवा निर्देशिका / Kirtipur service directory</p>'+WARN+'<div class="grid">'
@@ -66,11 +84,28 @@ def build_directory(dest):
         wards+='<article class="card"><h2>वडा '+str(n)+' / Ward '+str(n)+'</h2><p>'+link("mailto:"+email,email)+'</p><p>'+ (bilingual(ne,en) if ne and en else "ठेगाना पुष्टि बाँकी / Address unconfirmed")+'</p>'+link(source,"आधिकारिक स्रोत / Official source")+'</article>'
     wards+='</div><h2>नगरपालिका / Municipality</h2><p>'+link("tel:+97714331110","01-4331110")+" · "+link("tel:+97714331381","01-4331381")+'</p><p>'+link("mailto:info@kirtipurmun.gov.np","info@kirtipurmun.gov.np")+'</p><p>'+link("https://www.kirtipurmun.gov.np/contact?lang=en","आधिकारिक सम्पर्क / Official contact")+'</p>'
     emit("/kirtipur/wards/","कीर्तिपुर वडा सम्पर्क | Kirtipur ward office contacts — JanataOS","कीर्तिपुरका १० वडाका प्रकाशित सम्पर्क र आधिकारिक स्रोत। Published contacts for ten wards.",wards)
+    places='<h1>कीर्तिपुर नक्सा र दिशा <span lang="en">Kirtipur citizen map and directions</span></h1>'+WARN+'<p>सार्वजनिक स्रोतका स्थान बिन्दु मात्र; कार्यालयले पुष्टि गरेको प्रवेशद्वार होइन। स्थान नखुलेका संस्थाको नामबाट खोज्नुहोस्।</p><p lang="en">Public-source coordinate candidates, not surveyed entrances. Other locations are searchable by name. Confirm destinations before travelling. Not an emergency map.</p>'+app("kirtipur:map","अन्तरक्रियात्मक नक्सा / Open interactive map")+'<div class="grid">'
+    for slug,ne,en,count in [("wards","नगरपालिका र वडा","Municipality and ward offices",11),("schools","सामुदायिक विद्यालय","Community schools",len(schools)),("health-directory","स्वास्थ्य संस्था","Health facilities",len(health)),("heritage","सम्पदा","Heritage",len(heritage))]:
+        places+='<section class="card"><h2>'+link("/kirtipur/"+slug+"/",ne+" / "+en)+'</h2><p>'+str(count)+' स्थान / listed places</p></section>'
+    places+='</div><p>सडक नक्सा इन्टरनेटमा मात्र। / Street tiles require internet and explicit activation.</p><p>'+link("https://www.openstreetmap.org/copyright","© OpenStreetMap contributors")+'</p>'
+    emit("/kirtipur/map/","कीर्तिपुर नक्सा | Kirtipur citizen map and directions — JanataOS","Find Kirtipur public offices, schools, health facilities and heritage places; confirm locations before travel.",places)
+    for slug,ne,en,rows,source,caution in [
+        ("schools","सामुदायिक विद्यालय","Kirtipur community schools",schools,school_source,"पुरानो सूचीको पहिलो पृष्ठका १२ विद्यालय मात्र। / Twelve schools from the first page of the historical inventory only. Confirm current grades, wards and admissions."),
+        ("health-directory","स्वास्थ्य संस्था","Kirtipur health facilities",health,health_source,"प्रकाशित संस्थाका नाम मात्र। / Published names only; not an emergency, nearest-facility or treatment availability directory. Seek immediate local emergency assistance in an emergency."),
+        ("heritage","सम्पदा र संस्कृति","Kirtipur heritage and culture",heritage,"https://kirtipurmun.gov.np/about/heritage-sites?lang=en","खुल्ने समय, शुल्क र पहुँच पुष्टि बाँकी। / Opening hours, access and fees unconfirmed. Respect local traditions.")]:
+        body='<h1>'+bilingual(ne,en)+'</h1>'+WARN+'<p>'+e(caution)+'</p><p>'+link(source,"मूल नगरपालिका स्रोत / Original municipal source")+'</p>'+app("kirtipur:"+slug,"खोज र विवरण / Open interactive directory")+app("kirtipur:map","नक्सा र दिशा / Map and directions")+'<div class="grid">'
+        for row in rows:
+            body+='<article class="card"><h2>'+bilingual(row[0],row[1])+'</h2>'
+            if slug=="schools":body+='<p>प्रकाशित वडा / Listed ward: '+e(row[2])+' · प्रकाशित कक्षा / Listed grades: '+e(row[3])+'</p>'
+            elif slug=="heritage":body+='<p>'+link("https://kirtipurmun.gov.np/heritage/"+row[2]+"/index.html","मूल विवरण / Official description")+'</p>'
+            body+='<p class="tag">हाल पुष्टि बाँकी / Current status unconfirmed</p></article>'
+        body+='</div>'
+        emit("/kirtipur/"+slug+"/",ne+" | "+en+" — JanataOS",en+" from published municipal sources; current information requires confirmation.",body)
     root=Element("urlset",xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for path in urls:SubElement(SubElement(root,"url"),"loc").text=ORIGIN+path
     put("sitemap.xml",tostring(root,encoding="unicode"))
     put("robots.txt","User-agent: *\nAllow: /\nSitemap: "+ORIGIN+"/sitemap.xml\n")
     put("404.html",page("पृष्ठ भेटिएन | Page not found — JanataOS","Page not found.","/404.html","<h1>पृष्ठ भेटिएन / Page not found</h1><p>"+link("/kirtipur/","कीर्तिपुर सेवा / Kirtipur services")+"</p>",True))
-    assert len(urls)==52 and len(records)==44
-    print("PASS: 52 canonical URLs, including 41 substantive draft service pages, 44 service references; no generated current-rule claims")
+    assert len(urls)==56 and len(records)==44
+    print("PASS: 56 canonical URLs, including 41 substantive draft service pages, 44 service references; no generated current-rule claims")
     return files

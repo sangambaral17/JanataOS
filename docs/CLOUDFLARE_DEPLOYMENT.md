@@ -36,3 +36,6 @@ Individual service discovery increment supersedes 11-URL count: 52 canonical URL
 
 ## Post-upload verification
 Use the successful CI run's separate JanataOS-Cloudflare-upload-integrity artifact (extract cloudflare-upload-manifest.json). After manual production upload, run `python3 preview/verify_live.py path/to/cloudflare-upload-manifest.json` from repository checkout. It reads public HTTPS only, validates canonical asset paths, byte hashes, headers and sitemap membership; skips _headers and special 404 file; not a browser or municipal content acceptance test. Do not mark deployment verified if it fails. Script has not been exercised against the new live release because production remains on hold.
+
+
+Release consolidation: 56 canonical URLs including map overview, schools, health facilities and heritage directories (55 static HTML pages besides root). Existing literal app records are read at build time without executing JS; no new data claims. Live verifier now exercised by CI using the Pages-like server and negative digest fixture; actual custom-domain acceptance remains after manual upload. Previous fully qualified 22f2bf9 package: run 48723617812 artifact 16491152019. Production held per founder.
