@@ -48,6 +48,7 @@ with sync_playwright() as p:
                 for route in ROUTES:
                     # Public route dispatch, no synthetic rapid history mutation.
                     page.evaluate("(route) => go(route, true)", route)
+                    assert page.evaluate("(route) => publicRoutes().has(route) && activeRoute===route", route), route
                     findings = page.evaluate(CHECK)
                     assert not findings, (device,language,zoom,route,findings)
         assert all(method in ("GET","HEAD") and url.startswith(("http://127.0.0.1:8765/preview/dist/", "blob:", "data:")) for method,url in requests), requests

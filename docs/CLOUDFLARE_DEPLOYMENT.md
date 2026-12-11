@@ -32,3 +32,7 @@ Founder requested Kirtipur search visibility. Removed global noindex header for 
 
 
 Individual service discovery increment supersedes 11-URL count: 52 canonical URLs, including 41 full draft service guides generated from validated local pack; pending titles remain directory-only. All static pages preserve independent preview status and current-rule warning. New directory no-JS test covers each page. CI and live deployment pending; no ranking assurance.
+
+
+## Post-upload verification
+Use the successful CI run's separate JanataOS-Cloudflare-upload-integrity artifact (extract cloudflare-upload-manifest.json). After manual production upload, run `python3 preview/verify_live.py path/to/cloudflare-upload-manifest.json` from repository checkout. It reads public HTTPS only, validates canonical asset paths, byte hashes, headers and sitemap membership; skips _headers and special 404 file; not a browser or municipal content acceptance test. Do not mark deployment verified if it fails. Script has not been exercised against the new live release because production remains on hold.
