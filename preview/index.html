@@ -56,7 +56,7 @@ h3,.card .card-title{font-size:1.05rem}
 .shell-tools-group{margin:12px 0 18px}.shell-tools-group .grid{margin:8px 0}
 .shell-map-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(250px,1fr);gap:12px;align-items:start}
 .shell-map-layout .card{min-width:0}.shell-map-layout #ktMapRows{max-height:65dvh;overflow-y:auto;overscroll-behavior:contain}
-.shell-map-layout #ktMapCanvas{max-height:54dvh;min-height:260px}
+.shell-map-layout #ktMapCanvas{width:100%;max-width:100%;max-height:54dvh;min-height:0;min-width:0}
 #ktResults{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
 .footer{max-width:1500px;padding:16px clamp(16px,2vw,32px)}
 #view :is(h1,h2,h3,[tabindex="-1"],[id^="record-"]){scroll-margin-top:12px}
@@ -79,7 +79,7 @@ body.shell-tall-header #nav{top:auto;max-height:75dvh}
 main{padding:14px 12px 24px}.shell-tabs{margin-bottom:12px;gap:4px}.shell-tabs button{padding:7px 9px;font-size:.8125rem}
 .hero{padding:16px}.hero .search{display:flex;flex-wrap:nowrap}.hero .search input{flex:1;min-width:0}.hero .search .btn{width:auto;padding:8px 12px}
 .shell-quick{gap:8px}.shell-quick button{padding:9px;font-size:.875rem;min-height:56px}
-.grid,.grid.three{grid-template-columns:1fr}.shell-map-layout{display:block}.shell-map-layout .card{margin-bottom:12px}.shell-map-layout #ktMapCanvas{max-height:none;min-height:220px}
+.grid,.grid.three{grid-template-columns:1fr}.shell-map-layout{display:block}.shell-map-layout .card{margin-bottom:12px}.shell-map-layout #ktMapCanvas{max-height:none;min-height:0;width:100%;max-width:100%}
 }
 @media(max-width:350px){.header .brand small{display:none}.header .actions .btn{padding:5px 6px}.shell-quick{grid-template-columns:1fr}}
 @media(max-height:520px){.bar{position:static}#nav:not([data-expanded="true"]){max-height:none}.shell-layout #nav{top:0;max-height:100dvh}html{scroll-padding-top:8px}}
