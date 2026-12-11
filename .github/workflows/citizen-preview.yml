@@ -1,7 +1,7 @@
 name: Citizen preview browser acceptance
 on:
   push:
-    branches: ['preview/citizen-feedback']
+    branches: ['preview/citizen-feedback', 'development/j2-citizen-shell']
     paths: ['preview/**', '.github/workflows/citizen-preview.yml']
 permissions:
   contents: read
