@@ -97,6 +97,22 @@ with sync_playwright() as p:
     assert all("/default/g/14/" in u or "/default/g/13/" in u for u in imagery_requests)
     page.locator("#ktMapOnline").click()
     assert page.locator("#ktMapTiles img").count()==0
+    # Fail the transparent layer in a fresh viewport, preserving usable location pins.
+    context.unroute("https://tiles.maps.eox.at/**",imagery)
+    def broken_overlay(route):
+        if "overlay_bright_3857" in route.request.url:
+            route.abort("failed")
+        else:
+            route.fulfill(status=200,content_type="image/png",body=pixel)
+    context.route("https://tiles.maps.eox.at/**",broken_overlay)
+    page.locator("#language").click()
+    page.locator("#ktMapMode").select_option("hybrid")
+    page.locator("#ktMapOnline").click()
+    wait_for(page, "() => document.querySelector('#ktMapStatus').textContent.includes('Some layers unavailable')")
+    assert page.locator("#ktMapRows [data-map-place]").count()==41
+    assert page.locator("#ktMapImageryCredit").is_visible()
+    page.locator("#ktMapOnline").click()
+    assert not page.locator("#ktMapTiles img").count()
     page.locator("#ktMapMode").select_option("street")
     page.locator("#ktMapReset").click()
     assert not tile_requests
