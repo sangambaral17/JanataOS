@@ -228,3 +228,7 @@ Prior finalization run 48744288783 all five jobs passed. New hosted hybrid defau
 ## 2026-12-11 — indicative municipality geometry
 - GPS correction `bdf85ba` [48757310614](https://github.com/sangambaral17/JanataOS/actions/runs/48757310614) passed all five jobs, including synthetic hosted GPS movement, accuracy and clearing. Initial shell 507,613/512,000 compressed bytes.
 - Added openly licensed Kirtipur candidate polygon with attribution, toggleable map overlay and local inside/outside/uncertain-boundary hint for manual or GPS pins. Source is generalized non-official data; no ward or legal jurisdiction inference. New browser regression added. CI pending; independent geographic verification remains open.
+
+## 2026-12-11 — release consolidation and local service handoff
+- Indicative municipality checkpoint ab6d001 [48759666668](https://github.com/sangambaral17/JanataOS/actions/runs/48759666668) passed all five jobs, including hosted initial shell 509,249/512,000 compressed bytes. Updated README and STATUS with qualified artifacts and actual GPS/Preeti/geometry scope.
+- Added dashed straight-line pin-to-destination measurement overlay (explicitly not a route), direct destination official-source and service guide links alongside existing external directions. Measurement clears with pin and updates when view changes. No new network source or road ETA claim. New CI pending. Authoritative jurisdiction, transport/road data, live feeds, field QA and municipal review remain open; no release or deployment approval.
