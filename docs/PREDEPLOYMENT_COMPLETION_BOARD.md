@@ -74,3 +74,6 @@ Provider smoke resolved: workflow 48711285862 at b9c105b passed on 2026-12-11; a
 
 ## Deployment target decision — 2026-12-11
 Founder requests janata.urjaos.com. Prior b9c105b workflow: all three core engines and package passed; hosted job failed only mobile visibility proxy for closed details. Review packet artifact 16486141602 and standalone 16486008129 available from 48711285798. Corrected mobile visibility and prepared gated Cloudflare upload artifact, Pages-like redirect and security-header tests. No change to official review, emergency feed, or private data boundaries. No automatic production publish; Cloudflare dashboard access not available. New CI pending.
+
+
+Public-release checkpoint ba17ab1 fully qualified, Cloudflare artifact 16488518444, run 48717807280. Next increment adds former-ward converter, official map/heritage/waste/disaster referrals and expanded mobile audit. Candidate awaits CI. No actual live URL verified; user will manually deploy. Verified current municipal data, schedules, GIS, independent security/accessibility, physical-device and partnership approvals remain unresolved. Limit 1.90 MB optimized artifact. No main merge or automatic deployment.
