@@ -276,3 +276,5 @@ Prior finalization run 48744288783 all five jobs passed. New hosted hybrid defau
 - Default build qualification passed all five gates in [run 48768208064](https://github.com/sangambaral17/JanataOS/actions/runs/48768208064). Local synthetic configuration checks passed for the frame policy, script hashes, lazy creation and removal on close. No production deployment or live Google validation.
 
 - In-app Google Maps now offers a bilingual selector of public Kirtipur places. Simulated interaction verified the default locality, encoded place names and frame cleanup. [CI run 48795872382](https://github.com/sangambaral17/JanataOS/actions/runs/48795872382) passed all five gates on rerun. The first attempt failed the Firefox image-mirroring check and skipped hosted acceptance. The restricted key and live deployment are still pending.
+
+- Google Maps selection survives bilingual rerenders in memory; reset clears it and rerenders leave the frame closed. Simulated interaction and [release CI](https://github.com/sangambaral17/JanataOS/actions/runs/48807264990) passed. Live activation remains pending.
