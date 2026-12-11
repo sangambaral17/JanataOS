@@ -59,3 +59,7 @@ Search qualified at 5e99619 / run 48703589179 / artifact 16482650628. Visit plan
 
 ## Release qualification and blocker update — 2026-12-11
 Full workflow 48706686020 at a2af26a passed Chromium, Firefox, Linux WebKit, hosted Chromium offline reload and package integrity. Standalone artifact 16483993799 (984,386 bytes); hosted PWA artifact 16483784088 (986,925 bytes). This closes prior hosted build failure, PDF operations, evidence export and guided assistance automated gates. Both are synthetic preview packages only. Current increment adds three historical charter pending entries; verification remains false. Actual physical devices, legal/translation review, full 104-page inventory, feed publication safety and Sites deployment remain open. No authorized Sites publishing action exposed in session; no substitution, purchase or main merge.
+
+
+## 2026-12-11 latest verified release
+Run 48707788399 at ee30693 fully passed: 202 in-page cases across three engines plus actual downloads and hosted offline reload. Standalone artifact 16485145703 (984,909 bytes), hosted artifact 16485215791 (987,437 bytes). New contextual fee-link and structured review packet work pending CI. Historical inventory remains incomplete; no new rate transcriptions or current legal assertions, no public deployment.

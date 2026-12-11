@@ -265,6 +265,8 @@ jobs:
           /tmp/janata-build-env/bin/python -m pip install --disable-pip-version-check -r preview/requirements-build.txt
           /tmp/janata-build-env/bin/python preview/build_sites.py --optimized
           python3 preview/tests/validate_locality_pack.py
+          python3 preview/tests/validate_review_packet.py
+          python3 preview/build_review_packet.py
           python3 preview/tests/validate_usgs_candidate.py
           python3 preview/tests/validate_release_manifest.py
           python3 preview/release_manifest.py \
@@ -280,5 +282,12 @@ jobs:
             preview/dist/index.html
             preview/dist/SHA256SUMS.txt
             preview/dist/release.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: JanataOS-municipal-review-packet
+          path: preview/dist/review/
           if-no-files-found: error
           retention-days: 14
