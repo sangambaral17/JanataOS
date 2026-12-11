@@ -214,3 +214,7 @@ Prior finalization run 48744288783 all five jobs passed. New hosted hybrid defau
 ## 2026-12-11 — J5 Preeti/Unicode conversion
 - Latest release reconciliation `76ab8bd` [48754557527](https://github.com/sangambaral17/JanataOS/actions/runs/48754557527) passed all five jobs including mandatory hosted payload gate. Nearby map feature qualified.
 - Implemented bounded local bidirectional Preeti/Unicode pasted-text conversion using pinned MIT module, copyright/permission notice included in script, source linked, no font redistribution. Added known word, conjunct, digit, direction, locale and size-limit browser regression, plus mobile route. Best-effort conversion, not mixed-font documents or official certification. Latest CI pending.
+
+## 2026-12-11 — J4 location-first prerequisite
+- Preeti/Unicode checkpoint 3eb0b12 [48755420347](https://github.com/sangambaral17/JanataOS/actions/runs/48755420347) passed all five jobs.
+- Added optional homepage location action, secure hosted same-origin browser GPS watch with accuracy and error states, stop/recenter, local nearby results and explicit origin/destination handoff; separate map tile consent, no storage, location watch cleanup. Standalone retains manual pins. Synthetic hosted geolocation acceptance added. CI pending; real physical device/HTTPS acceptance and authoritative map/route data remain open.

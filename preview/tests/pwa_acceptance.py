@@ -154,6 +154,28 @@ with sync_playwright() as p:
     page.locator("#ktMapOnline").click()
     assert page.locator("#ktMapTiles img").count()==0
     page.evaluate("go('home')")
+    # Real browser geolocation API, synthetic coordinates only. No tile load or location request until explicit action.
+    context.grant_permissions(["geolocation"])
+    context.set_geolocation({"latitude":27.6705,"longitude":85.280,"accuracy":18})
+    before=(len(tile_requests),len(imagery_requests))
+    page.locator('[data-location-start="1"]').click()
+    expect(page.locator("#ktGpsStatus")).to_contain_text("Location received",timeout=20000)
+    assert page.locator("#ktManualMarker").get_attribute("aria-label")=="Current device location"
+    assert page.locator("#ktNearestRows [data-nearest-id]").count()==5
+    assert page.locator("#ktMapTiles img").count()==0 and before==(len(tile_requests),len(imagery_requests))
+    page.locator("#ktManualDestination").select_option("municipality")
+    assert "origin=27.6705,85.28" in page.locator("#ktManualRoute a").get_attribute("href")
+    context.set_geolocation({"latitude":27.671,"longitude":85.281,"accuracy":12})
+    expect(page.locator("#ktManualStatus")).to_contain_text("27.671000, 85.281000",timeout=20000)
+    page.locator("#ktGpsStop").click()
+    assert page.locator("#ktManualMarker").count()==0
+    assert page.locator("#ktGpsStop").is_disabled()
+    assert page.evaluate("ktGpsWatch===null && ktGpsAccuracy===null && ktManualPin===null")
+    context.set_geolocation({"latitude":0,"longitude":0,"accuracy":10})
+    page.locator("#ktGpsStart").click()
+    expect(page.locator("#ktGpsStatus")).to_contain_text("outside the Kirtipur pilot area",timeout=20000)
+    assert page.locator("#ktManualMarker").count()==0
+    page.evaluate("go('home')")
     assert page.evaluate("localStorage.length===0 && sessionStorage.length===0")
     context.close()
     browser.close()
