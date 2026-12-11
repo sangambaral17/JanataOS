@@ -218,3 +218,6 @@ Prior finalization run 48744288783 all five jobs passed. New hosted hybrid defau
 ## 2026-12-11 — J4 location-first prerequisite
 - Preeti/Unicode checkpoint 3eb0b12 [48755420347](https://github.com/sangambaral17/JanataOS/actions/runs/48755420347) passed all five jobs.
 - Added optional homepage location action, secure hosted same-origin browser GPS watch with accuracy and error states, stop/recenter, local nearby results and explicit origin/destination handoff; separate map tile consent, no storage, location watch cleanup. Standalone retains manual pins. Synthetic hosted geolocation acceptance added. CI pending; real physical device/HTTPS acceptance and authoritative map/route data remain open.
+
+## 2026-12-11 — GPS visualization and follow mode
+- Added estimated horizontal-accuracy ring and opt-in movement-follow, with minimum 100 m displacement and 10 s automatic recenter interval; manual recenter remains immediate. Explicitly distinguishes supported map extent from legal municipality boundaries. Follow and accuracy clear on stop. New synthetic tests added; full CI pending.

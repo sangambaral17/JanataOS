@@ -161,6 +161,11 @@ with sync_playwright() as p:
     page.locator('[data-location-start="1"]').click()
     expect(page.locator("#ktGpsStatus")).to_contain_text("Location received",timeout=20000)
     assert page.locator("#ktManualMarker").get_attribute("aria-label")=="Current device location"
+    assert page.locator("#ktGpsAccuracyRing").count()==1
+    assert not page.locator("#ktGpsFollow").is_disabled()
+    page.locator("#ktGpsFollow").check()
+    assert page.evaluate("ktGpsFollow")
+    page.locator("#ktGpsFollow").uncheck()
     assert page.locator("#ktNearestRows [data-nearest-id]").count()==5
     assert page.locator("#ktMapTiles img").count()==0 and before==(len(tile_requests),len(imagery_requests))
     page.locator("#ktManualDestination").select_option("municipality")
@@ -170,10 +175,12 @@ with sync_playwright() as p:
     page.locator("#ktGpsStop").click()
     assert page.locator("#ktManualMarker").count()==0
     assert page.locator("#ktGpsStop").is_disabled()
-    assert page.evaluate("ktGpsWatch===null && ktGpsAccuracy===null && ktManualPin===null")
+    assert page.evaluate("ktGpsWatch===null && ktGpsAccuracy===null && ktManualPin===null && !ktGpsFollow")
+    assert page.locator("#ktGpsAccuracyRing").count()==0
+    assert page.locator("#ktGpsFollow").is_disabled()
     context.set_geolocation({"latitude":0,"longitude":0,"accuracy":10})
     page.locator("#ktGpsStart").click()
-    expect(page.locator("#ktGpsStatus")).to_contain_text("outside the Kirtipur pilot area",timeout=20000)
+    expect(page.locator("#ktGpsStatus")).to_contain_text("outside the supported Kirtipur map extent",timeout=20000)
     assert page.locator("#ktManualMarker").count()==0
     page.evaluate("go('home')")
     assert page.evaluate("localStorage.length===0 && sessionStorage.length===0")
