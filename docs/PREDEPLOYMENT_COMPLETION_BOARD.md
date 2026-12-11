@@ -268,3 +268,8 @@ Prior finalization run 48744288783 all five jobs passed. New hosted hybrid defau
 
 - Added a bilingual one-tap link to open Kirtipur in Google Maps alongside the existing place search and directions links. It uses Google's documented keyless Maps URLs and carries a fixed locality query. Loading JanataOS does not initiate this Google request. Embedded Google maps require separate Cloud configuration.
 - Qualified candidate `bd5b0b6`: [run 48767426904](https://github.com/sangambaral17/JanataOS/actions/runs/48767426904) passed all five gates, including the visible keyless handoff and no Google request on map load. Production was not updated.
+
+## In-app Google Maps candidate
+
+- Hosted build supports `JANATAOS_GOOGLE_MAPS_EMBED_KEY`. Configure the public browser key in the release build environment and restrict it to Maps Embed API and the intended HTTPS host before building. Google requires a billing-enabled Cloud project. The build enables Google frame access only when configured.
+- A bilingual in-app panel loads Google Maps only on opening, using a fixed Kirtipur query. Closing the panel removes its frame. The default build has no embedded Google frame. Live Google rendering requires the real restricted key and a check on its authorized hostname.

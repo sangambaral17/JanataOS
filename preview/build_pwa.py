@@ -4,6 +4,7 @@ from pathlib import Path
 import base64
 import hashlib
 import json
+import os
 import re
 
 ROOT = Path(__file__).resolve().parent
@@ -88,6 +89,12 @@ def main():
     html = once(html, "Local-file support varies by device. This is not an installed PWA.", "Hosted preview: supported browsers can install this app; the standalone file remains a separate option.")
     html = once(html, "स्थानीय फाइल खोल्ने क्षमता मोबाइल प्रणाली अनुसार फरक हुन सक्छ। यो स्थापित PWA होइन।", "होस्ट गरिएको परीक्षण: समर्थित ब्राउजरमा एप स्थापना गर्न सकिन्छ; स्थानीय HTML पनि छुट्टै उपलब्ध छ।")
     html = once(html, "const ktMapOnlineAvailable=false;", "const ktMapOnlineAvailable=true;")
+    google_key = os.environ.get("JANATAOS_GOOGLE_MAPS_EMBED_KEY", "")
+    if google_key:
+        if not re.fullmatch(r"[A-Za-z0-9_-]{20,128}", google_key):
+            raise ValueError("Invalid Google Maps Embed browser key")
+        html = once(html, "const ktGoogleEmbedKey='';", "const ktGoogleEmbedKey=" + json.dumps(google_key) + ";")
+        html = once(html, "connect-src 'self';", "connect-src 'self'; frame-src https://www.google.com;")
     # Public pilot: leave restricted imagery disabled until usage rights are confirmed.
     if html.count("const ktMapImageryAvailable=false;") != 1:
         raise ValueError("Missing public imagery gate")
