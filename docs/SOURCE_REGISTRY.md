@@ -74,3 +74,10 @@ Founder direction: move beyond external referrals to accessible in-app municipal
 
 ## Economic Act source acquisition — 2026-12-11
 Official index https://www.kirtipurmun.gov.np/information-center?lang=en&type=17 now exposed the original 38-page PDF: https://kirtipurmun.gov.np/storage/01M0RZM43TFRHE0WMHW138SF0N.pdf?lang=en. Inspected rendered cover and pp.31, 32, 34. Selected fixed charges from Schedule 10, section 12 appear in the local fee reference; each has an original page link, row context and unit where applicable. Not a complete current fee database: amendment, applicability, exemption, translation and independent review remain open. No PDF redistributed. No automatic calculations or payments.
+
+
+## Charter acquisition checkpoint — 2026-12-11
+Original official index https://www.kirtipurmun.gov.np/information-center?lang=en&type=8 now exposes both actual PDFs:
+- Municipal executive service charter (43 pages): https://kirtipurmun.gov.np/storage/01K56BJHJPQ3MJ0N896PS7WZKV.pdf?lang=en
+- Ward service charter (23 pages): https://kirtipurmun.gov.np/storage/01K56BJS3419K92GDGB7J5G23G.pdf?lang=en
+Both listed 1 October 2024; first rendered pages of both explicitly identify 2076 BS. Acquired through browser retrieval 11 Dec 2026; cover and first-page table visual checks successful. These are historical sources, not the 2083 charter or current fee/time schedules. Full row-level extraction, reconciliation with 41 existing guides, duplicate/variant handling and human translation/current authority review remain open. Do not count 66 PDF pages as 66 services. No source document bytes redistributed and no new guide or requirement inferred in this documentation-only checkpoint.
