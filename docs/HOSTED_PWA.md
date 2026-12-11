@@ -7,3 +7,6 @@ Manifest references the existing BR-001 vector reconstruction. Hosted-only CSP p
 Chromium actual offline reload acceptance added as a separate CI job and hosted artifact; existing three-engine standalone package gate remains unchanged. Hosted browser install UI, iOS/Android real-device behavior, final icon acceptance, HTTPS hosting header/MIME/cache policy and hosted acceptance still pending. This is not a live deployment or a claim of universal installability.
 
 First hosted build run 48706378989 failed closed at a nonunique HTML title terminator (SVG title exists). Standalone three-engine gate and packaging passed separately. Corrected exact document title marker; worker cache version now includes worker-template digest. Hosted job requires three-engine standalone acceptance and rebuild digest match before deriving the hosted variant. New hosted acceptance still pending.
+
+
+Qualification resolved: run 48706686020 at a2af26a passed all jobs including actual Chromium offline reload and hosted asset integrity, artifact 16483784088. Standalone artifact 16483993799. Real installed-app and iOS/Android physical device acceptance, production HTTPS deployment and cache/header review still open.

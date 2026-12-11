@@ -1,7 +1,7 @@
 {
   "schema": "janataos.locality.v1",
   "locality_id": "np-kirtipur",
-  "revision": "2026-12-10.8",
+  "revision": "2026-12-11.4",
   "identified": "2026-12-10",
   "current_verified": false,
   "guides": [
@@ -2142,7 +2142,50 @@
       "descEn": "Office and preparation guidance."
     }
   ],
-  "pending": [],
+  "pending": [
+    {
+      "id": "kt-property-transfer",
+      "ne": "घर जग्गा नामसारी सिफारिस",
+      "en": "Property transfer recommendation",
+      "category": "property",
+      "keywords": "property transfer inheritance namasari घर जग्गा नामसारी",
+      "url": "https://kirtipurmun.gov.np/storage/01K56BJS3419K92GDGB7J5G23G.pdf",
+      "evidence": "historical_listing",
+      "scope": "kirtipur",
+      "dest": "kirtipur:kt-property-transfer",
+      "icon": "☷",
+      "descNe": "२०७६ को वडा बडापत्र, पृष्ठ 1, क्रम 1। हालको प्रक्रिया पुष्टि बाँकी।",
+      "descEn": "Ward charter 2076, page 1, item 1. Current procedure unconfirmed."
+    },
+    {
+      "id": "kt-tenancy-termination",
+      "ne": "मोही लगत कट्टा सिफारिस",
+      "en": "Tenancy record removal recommendation",
+      "category": "property",
+      "keywords": "tenant tenancy record removal mohi lagat katta मोही लगत कट्टा",
+      "url": "https://kirtipurmun.gov.np/storage/01K56BJS3419K92GDGB7J5G23G.pdf",
+      "evidence": "historical_listing",
+      "scope": "kirtipur",
+      "dest": "kirtipur:kt-tenancy-termination",
+      "icon": "☷",
+      "descNe": "२०७६ को वडा बडापत्र, पृष्ठ 1, क्रम 2। हालको प्रक्रिया पुष्टि बाँकी।",
+      "descEn": "Ward charter 2076, page 1, item 2. Current procedure unconfirmed."
+    },
+    {
+      "id": "kt-disability-recommendation",
+      "ne": "अपाङ्गता सिफारिस",
+      "en": "Disability recommendation",
+      "category": "support",
+      "keywords": "disability recommendation apangata sifaris अपाङ्गता सिफारिस",
+      "url": "https://kirtipurmun.gov.np/storage/01K56BJS3419K92GDGB7J5G23G.pdf",
+      "evidence": "historical_listing",
+      "scope": "kirtipur",
+      "dest": "kirtipur:kt-disability-recommendation",
+      "icon": "☷",
+      "descNe": "२०७६ को वडा बडापत्र, पृष्ठ 3, क्रम 6। हालको प्रक्रिया पुष्टि बाँकी।",
+      "descEn": "Ward charter 2076, page 3, item 6. Current procedure unconfirmed."
+    }
+  ],
   "groups": [
     [
       "family",

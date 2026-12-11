@@ -22,3 +22,7 @@ Default status-only command makes no network requests. Private directory permiss
 
 ## Remaining qualification
 Run a supervised actual fetch with current timestamps, verify schema and coverage against NEMRC, review contributor rights and terms, independent hazard reviewer approval, retention and rate/cost policy, UI freshness and failure-state acceptance, explicit founder authorization. Never present missing data as zero, no risk as inferred from an empty feed, or make JanataOS an emergency warning system. Other four Nepal Live feed adapters remain pending. Citizen preview stays referral-only.
+
+
+## Rights recheck — 2026-12-11
+Rechecked official USGS GeoJSON summary usage (https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php) and copyright/data licensing (https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits and https://www.usgs.gov/data-management/data-licensing). Automated use of summary format is intended; USGS-produced material is generally public domain, while third-party and collaborator restrictions may apply. Do not treat this as universal redistribution authorization; keep publication_allowed=false pending contributor-specific and hazard review. No current readings, schedules or public feed enabled.

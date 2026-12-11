@@ -43,7 +43,7 @@ def load_pack(path):
         seen.add(g["id"]);require(g["dest"]=="kirtipur:"+g["id"] and g["category"] in cats and official(g["url"]),"route/category/source")
         require(all(isinstance(g[k],str) and 0<len(g[k])<=500 and "<" not in g[k] and ">" not in g[k] for k in ("ne","en","keywords","icon","descNe","descEn")),"text")
         if g in p["pending"]:
-            require(set(g)==base and g["evidence"]=="department_listing" and g["scope"]=="kirtipur","pending records must not contain unqualified claims")
+            require(set(g)==base and g["evidence"] in {"department_listing","historical_listing"} and g["scope"]=="kirtipur","pending records must not contain unqualified claims")
         else:
             require(set(g)==base|{"docs","who","office","fee","time","note"} and g["evidence"] in {"national_faq","municipal_page","municipal_ebps","district_guidance","historical_municipal"} and g["scope"] in {"national","kirtipur","district"},"guide shape")
             require((g["evidence"],g["scope"]) in {("national_faq","national"),("municipal_page","kirtipur"),("municipal_ebps","kirtipur"),("district_guidance","district"),("historical_municipal","kirtipur")},"evidence scope mismatch")

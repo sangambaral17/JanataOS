@@ -9,9 +9,11 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from locality_pack import load_pack
 
 p=load_pack(Path(__file__).resolve().parents[1]/"localities"/"np-kirtipur.json")
-assert len(p["guides"])==41 and len(p["journeys"])==6
+assert len(p["guides"])==41 and len(p["pending"])==3 and len(p["journeys"])==6
 cases=[
 lambda d:d.update(current_verified=True),
+lambda d:d["pending"][0].update(fee=["अनिश्चित","Unverified"]),
+lambda d:d["pending"][0].update(evidence="historical_municipal"),
 lambda d:d.update(unexpected="extra"),
 lambda d:d["guides"].append(copy.deepcopy(d["guides"][0])),
 lambda d:d["guides"][0].update(url="https://example.invalid/"),
@@ -36,4 +38,4 @@ with TemporaryDirectory() as tmp:
         try:load_pack(file)
         except ValueError:pass
         else:raise AssertionError("invalid JSON accepted")
-print("PASS: Locality schema rejects 14 malformed or unqualified fixtures")
+print("PASS: Locality schema rejects 16 malformed or unqualified fixtures")
