@@ -252,3 +252,7 @@ Prior finalization run 48744288783 all five jobs passed. New hosted hybrid defau
 - Cloudflare returns `noindex, nofollow` for the SVG icon. The verifier now applies indexability checks to canonical HTML pages while retaining byte and security header checks for all public assets. The local Pages-like fixture reproduces the icon header and the verifier still rejects a tampered digest.
 - First GPS increment CI run 48764133964 caught a scope regression in the separate two-place distance calculator. Restored its existing formatter and queued the three-engine and hosted gates again.
 - Qualified candidate `8985ea4`: [run 48764647402](https://github.com/sangambaral17/JanataOS/actions/runs/48764647402) passed Chromium, Firefox, Linux WebKit, package and hosted PWA gates. Production was not updated.
+
+## Kirtipur nearby selection accessibility
+
+- Selecting a nearby place by keyboard or pointer now moves focus to the populated destination selector, next to the distance, directions and service actions. A hosted browser case exercises keyboard selection, focus and the continued absence of map tile requests.

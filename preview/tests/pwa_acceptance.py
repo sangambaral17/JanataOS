@@ -143,6 +143,13 @@ with sync_playwright() as p:
     expect(page.locator("#ktNearestAccuracy")).to_contain_text("Ranges reflect device accuracy only")
     assert " – " in page.locator("#ktNearestRows [data-nearest-id]").first.inner_text()
     assert page.locator("#ktMapTiles img").count()==0 and before==(len(tile_requests),len(imagery_requests))
+    nearby = page.locator("#ktNearestRows [data-nearest-id]").first
+    selected = nearby.get_attribute("data-nearest-id")
+    nearby.press("Enter")
+    expect(page.locator("#ktManualDestination")).to_have_value(selected)
+    expect(page.locator("#ktManualDestination")).to_be_focused()
+    expect(page.locator('#ktManualRoute a[href*="origin="]')).to_be_visible()
+    assert before==(len(tile_requests),len(imagery_requests))
     page.locator("#ktManualDestination").select_option("municipality")
     assert "origin=27.6705,85.28" in page.locator('#ktManualRoute a[href*="origin="]').get_attribute("href")
     expect(page.locator("#ktManualDistance")).to_contain_text(" – ")
