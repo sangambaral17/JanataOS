@@ -36,3 +36,6 @@ Explicit homepage location action opens map and requests browser permission usin
 
 ### GPS map refinement
 Optional movement-follow mode recentres at most once per 10 seconds and only after a displacement of at least 100 metres (except explicit recenter). This limits repeated basemap requests; device marker and estimated accuracy ring continue to update on browser fixes. The pilot extent is only a rectangular display bound, not administrative jurisdiction. Follow and accuracy clear with tracking. Hosted synthetic tests extended; physical movement and battery acceptance pending.
+
+## Indicative boundary candidate
+Open Knowledge Nepal LocalBoundaries (CC BY 4.0, pinned 54f496a289670ab4fd781d8191c12a0f4cad7c15) Kirtipur polygon decoded from Bagmati TopoJSON; 67 closed ring positions, visible attribution, toggleable dashed overlay, local point-in-polygon classification. Approximate edge distance uses local equirectangular segment distances with at least 100 m uncertainty, or reported GPS accuracy if larger. Not official legal boundaries or ward assignment, no external lookup or automatic eligibility. Source/field review pending. No invented geometry.

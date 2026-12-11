@@ -224,3 +224,7 @@ Prior finalization run 48744288783 all five jobs passed. New hosted hybrid defau
 
 ## GPS recovery correction
 - Initial GPS run 48756649834: three standalone suites and package passed; hosted test acquired initial fix, then lost it on simulated position change. Hosted qualification failed; no release promoted. Transient geolocation errors now invalidate the displayed fix, turn tiles off, retain the watch awaiting a fresh fix, and allow explicit stop/manual fallback. Permission denial still terminates the watch. Movement test records GPS error state if unsuccessful. No claim of verified movement yet.
+
+## 2026-12-11 — indicative municipality geometry
+- GPS correction `bdf85ba` [48757310614](https://github.com/sangambaral17/JanataOS/actions/runs/48757310614) passed all five jobs, including synthetic hosted GPS movement, accuracy and clearing. Initial shell 507,613/512,000 compressed bytes.
+- Added openly licensed Kirtipur candidate polygon with attribution, toggleable map overlay and local inside/outside/uncertain-boundary hint for manual or GPS pins. Source is generalized non-official data; no ward or legal jurisdiction inference. New browser regression added. CI pending; independent geographic verification remains open.
