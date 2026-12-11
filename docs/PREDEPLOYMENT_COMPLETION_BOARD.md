@@ -123,3 +123,6 @@ Development branch development/j2-citizen-shell; draft PR https://github.com/san
 | J11/J12 | External dependency / planned | Municipal review and authorized pilot before expansion |
 
 No deployment, merge, repository visibility change, new external account or paid dependency in this increment.
+
+### J4/J8 revised checkpoint — browser and standalone gate evidence
+Run 48741542304: Chromium 92/92, Firefox 92/92, Linux WebKit 81/81 in-page tests, actual report downloads and existing document outputs passed. Standalone package job passed; hosted-PWA gate not yet observed complete. Identical tested standalone digest `815d17228ae882e0d4aa0a8de8805fed2ccbccf60d12c98bc1f6c0a9a2c8a575`; size 1,749,227 bytes, below 1,900,000 raw-byte limit. Worker representation 542,338 bytes vs 705,128 base64 bytes (162,790 bytes saved). This raw-file budget is not the charter's compressed first-load app-shell target, which still requires separate measurement. No claim of current municipal verification, completed full charter or production deployment.
