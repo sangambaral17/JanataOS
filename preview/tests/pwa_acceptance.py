@@ -100,7 +100,14 @@ with sync_playwright() as p:
         tile_requests.append(route.request.url)
         route.fulfill(status=200,content_type="image/png",body=pixel)
     context.route("https://tile.openstreetmap.org/**",tile)
+    google_requests = []
+    context.route("https://www.google.com/maps/**", lambda route: (google_requests.append(route.request.url), route.abort()))
     page.evaluate("go('kirtipur:map')")
+    google = page.locator('a[href*="query=Kirtipur%2C%20Nepal"]')
+    expect(google).to_be_visible()
+    expect(google).to_have_attribute("href", "https://www.google.com/maps/search/?api=1&query=Kirtipur%2C%20Nepal")
+    expect(google).to_have_attribute("rel", "noopener noreferrer")
+    assert not google_requests
     assert page.locator("#ktMapTiles img").count()==0
     assert not tile_requests
     # Public pilot deliberately disables unqualified imagery; street tiles remain opt-in.
