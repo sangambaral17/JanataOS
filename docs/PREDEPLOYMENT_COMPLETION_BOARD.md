@@ -77,3 +77,6 @@ Founder requests janata.urjaos.com. Prior b9c105b workflow: all three core engin
 
 
 Public-release checkpoint ba17ab1 fully qualified, Cloudflare artifact 16488518444, run 48717807280. Next increment adds former-ward converter, official map/heritage/waste/disaster referrals and expanded mobile audit. Candidate awaits CI. No actual live URL verified; user will manually deploy. Verified current municipal data, schedules, GIS, independent security/accessibility, physical-device and partnership approvals remain unresolved. Limit 1.90 MB optimized artifact. No main merge or automatic deployment.
+
+
+Baseline 7757302 qualified in 48722318342; deployment held per founder. New local municipal review workbench and searchable notices added; no public verification state changes, official approvals, authentication or automated collection. New candidate awaits CI. External sources and full official municipal review remain open.
