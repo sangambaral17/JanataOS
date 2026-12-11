@@ -53,5 +53,41 @@ with sync_playwright() as p:
                     assert not findings, (device,language,zoom,route,findings)
         assert all(method in ("GET","HEAD") and url.startswith(("http://127.0.0.1:8765/preview/dist/", "blob:", "data:")) for method,url in requests), requests
         context.close()
-        print("PASS: "+device+" emulation; 140 route/language/zoom combinations, labels, landmarks, overflow, links and storage")
+        print("PASS: "+device+" emulation; "+str(len(ROUTES)*4)+" route/language/zoom combinations, labels, landmarks, overflow, links and storage")
+    # Responsive viewport qualification is separate from device emulation.
+    context=browser.new_context(viewport={"width":1366,"height":768})
+    page=context.new_page()
+    page.goto(BASE,wait_until="load")
+    page.evaluate("document.fonts.ready")
+    core=("home","kirtipur","kirtipur:kt-birth","kirtipur:map","tools","benefits","opportunities","ask","kirtipur:local")
+    widths=(320,360,390,768,1024,1366,1920)
+    for width in widths:
+        page.set_viewport_size({"width":width,"height":768 if width<1920 else 1080})
+        for language in ("ne","en"):
+            if page.locator("html").get_attribute("lang")!=language:
+                page.locator("#language").click()
+            for zoom in ("100%","200%"):
+                page.evaluate("(zoom) => document.documentElement.style.fontSize=zoom",zoom)
+                for route in core:
+                    page.evaluate("(route) => go(route,true)",route)
+                    findings=page.evaluate(CHECK)
+                    assert not findings,(width,language,zoom,route,findings)
+    # Actual keyboard interaction with mobile More; no synthetic click or forced focus.
+    page.set_viewport_size({"width":390,"height":844})
+    page.evaluate("document.documentElement.style.fontSize='100%'")
+    page.reload(wait_until="load")
+    page.keyboard.press("Tab")
+    assert page.evaluate("document.activeElement.classList.contains('skip')")
+    page.keyboard.press("Enter")
+    assert page.evaluate("document.activeElement.id==='main'")
+    more=page.locator("#shellMore")
+    more.focus()
+    page.keyboard.press("Enter")
+    assert more.get_attribute("aria-expanded")=="true"
+    page.keyboard.press("Tab")
+    assert page.evaluate("document.activeElement.closest('#shellExtra')!==null")
+    page.keyboard.press("Escape")
+    assert more.get_attribute("aria-expanded")=="false" and more.evaluate("(el) => el===document.activeElement")
+    context.close()
+    print("PASS: "+str(len(widths)*len(core)*4)+" responsive core-route checks and mobile More keyboard navigation")
     browser.close()
