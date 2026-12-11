@@ -210,3 +210,7 @@ Prior finalization run 48744288783 all five jobs passed. New hosted hybrid defau
 ## 2026-12-11 — release gate reconciliation
 - Reconciled README and status against the verified Kirtipur candidate (run 48753535352). Replaced stale status pointers with qualified artifact links; retained historic status for provenance.
 - Made 500 KiB unique compressed initial hosted shell budget a blocking CI check rather than merely a diagnostic. No budget relaxation; full optional PDF offline payload excluded as before. No actual CDN/field performance claim. Remaining independent review and nationwide scope listed in STATUS.md. No production release.
+
+## 2026-12-11 — J5 Preeti/Unicode conversion
+- Latest release reconciliation `76ab8bd` [48754557527](https://github.com/sangambaral17/JanataOS/actions/runs/48754557527) passed all five jobs including mandatory hosted payload gate. Nearby map feature qualified.
+- Implemented bounded local bidirectional Preeti/Unicode pasted-text conversion using pinned MIT module, copyright/permission notice included in script, source linked, no font redistribution. Added known word, conjunct, digit, direction, locale and size-limit browser regression, plus mobile route. Best-effort conversion, not mixed-font documents or official certification. Latest CI pending.

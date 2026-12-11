@@ -113,6 +113,7 @@ const tools=[
 
 {id:'tax',icon:'रु',ne:'कर रकम गणक',en:'Tax amount calculator',descNe:'आफूले दिएको दरबाट कर सहित वा बाहेक रकम निकाल्नुहोस्।',descEn:'Calculate tax-inclusive and tax-exclusive amounts at your entered rate.',keywords:'vat tax gst bill invoice कर भ्याट कर रकम'},
 {id:'split',icon:'रु',ne:'बिल बाँड्ने गणक',en:'Split bill calculator',descNe:'बिल बराबर बाँड्नुहोस् र पैसाको गोलाइ मिलाउनुहोस्।',descEn:'Split a bill equally with exact paisa reconciliation.',keywords:'split bill share equal divide restaurant bill हिसाब बिल बाँड्ने'},
+{id:'preeti',icon:'अ',ne:'प्रीति र युनिकोड रूपान्तरण',en:'Preeti and Unicode converter',descNe:'पुरानो प्रीति पाठ र नेपाली युनिकोडबीच रूपान्तरण।',descEn:'Convert pasted legacy Preeti text and Nepali Unicode locally.',keywords:'preeti unicode nepali font converter legacy प्रीति युनिकोड नेपाली फन्ट'},
 {id:'cleanup',icon:'Aa',ne:'पाठ सफा गर्ने',en:'Text cleanup',descNe:'अनावश्यक खाली ठाउँ हटाउनुहोस् र लाइन मिलाउनुहोस्।',descEn:'Remove excess spaces and normalize line breaks locally.',keywords:'clean text whitespace normalize format paragraph पाठ खाली ठाउँ सफा'},
 {id:'loan',icon:'रु',ne:'ऋण किस्ता गणक',en:'Loan instalment calculator',descNe:'घट्दो मौज्दातमा आधारित मासिक किस्ता अनुमान।',descEn:'Estimate fixed-rate reducing-balance monthly instalments.',keywords:'emi loan installment interest rin kista ऋण किस्ता ब्याज'},
 {id:'savings',icon:'रु',ne:'बचत गणक',en:'Savings calculator',descNe:'मासिक बचत र वार्षिक ब्याजको अनुमान।',descEn:'Estimate savings with monthly contributions and compounding.',keywords:'saving deposit compound interest bachat बचत निक्षेप ब्याज'},
@@ -196,9 +197,9 @@ function bindResultPager(key,gridId){
 }
 
 function searchPage(){let q=query.normalize('NFC').trim().toLowerCase();let all=[...entries.map(e=>({...e,isTool:false})),...tools.map(e=>({...e,isTool:true})),...serviceRecords,...benefitRecords,opportunityEntry,exploreEntry,...sectors,...sectorRecords,liveEntry,askEntry,...liveRecords,impactEntry,governanceEntry,offlineEntry,kirtipurEntry,...kirtipurRecords,...ktResourceEntries];let matches=q?citizenSearchRank(all,q):all;return heading('खोज नतिजा','Search results','उपकरण र सेवा खोज्नुहोस्।','Search the available preview tools and service sections.')+searchBox()+'<p role="status">'+matches.length+' '+tr('नतिजा','results')+'</p>'+(matches.length?'<div class="grid" id="searchResults">'+matches.map(e=>card(e,e.isTool)).join('')+'</div>'+resultPager('search'):'<div class="notice">'+tr('नतिजा भेटिएन। अर्को शब्द प्रयोग गर्नुहोस्।','No results. Try another word.')+'</div>')}
-function toolsPage(){const groups=[['कागजात र PDF','Documents and PDF',['pdf']],['तस्बिर','Images',['image','image-edit']],['पाठ','Text',['text','cleanup','digits']],['आर्थिक गणक','Financial calculators',['budget','percent','loan','savings','discount','tax','split']],['मापन र मिति','Measurement and dates',['land','units','age','sambat']]];return heading('निःशुल्क उपकरण','Free Tools Studio','सबै गणना र तस्बिर प्रशोधन यही ब्राउजरमा हुन्छ।','All calculations and image processing happen in this browser.')+'<div class="notice">'+tr('JanataOS ले फाइल सर्भरमा पठाउँदैन। परीक्षणका लागि गैरसंवेदनशील फाइल र उदाहरण रकम प्रयोग गर्नुहोस्।','No files are uploaded by JanataOS. Use non-sensitive sample files and example amounts for testing.')+'</div>'+groups.map(([n,e,ids])=>'<section class="shell-tools-group"><h2>'+tr(n,e)+'</h2><div class="grid">'+ids.map(id=>tools.find(t=>t.id===id)).filter(Boolean).map(t=>card(t,true)).join('')+'</div></section>').join('')+'<p class="muted">'+tr('तस्बिरबाट PDF बनाउने सुविधा तस्बिर उपकरणमा छ।','Image-to-PDF is available in the image tool.')+'</p>'}
+function toolsPage(){const groups=[['कागजात र PDF','Documents and PDF',['pdf']],['तस्बिर','Images',['image','image-edit']],['पाठ','Text',['text','cleanup','digits','preeti']],['आर्थिक गणक','Financial calculators',['budget','percent','loan','savings','discount','tax','split']],['मापन र मिति','Measurement and dates',['land','units','age','sambat']]];return heading('निःशुल्क उपकरण','Free Tools Studio','सबै गणना र तस्बिर प्रशोधन यही ब्राउजरमा हुन्छ।','All calculations and image processing happen in this browser.')+'<div class="notice">'+tr('JanataOS ले फाइल सर्भरमा पठाउँदैन। परीक्षणका लागि गैरसंवेदनशील फाइल र उदाहरण रकम प्रयोग गर्नुहोस्।','No files are uploaded by JanataOS. Use non-sensitive sample files and example amounts for testing.')+'</div>'+groups.map(([n,e,ids])=>'<section class="shell-tools-group"><h2>'+tr(n,e)+'</h2><div class="grid">'+ids.map(id=>tools.find(t=>t.id===id)).filter(Boolean).map(t=>card(t,true)).join('')+'</div></section>').join('')+'<p class="muted">'+tr('तस्बिरबाट PDF बनाउने सुविधा तस्बिर उपकरणमा छ।','Image-to-PDF is available in the image tool.')+'</p>'}
 function numericHint(){return '<p id="numericHint" class="muted">'+tr('०–९ वा 0–9 अंक प्रयोग गर्नुहोस्। दशमलवका लागि बिन्दु (.) प्रयोग गर्नुहोस्। अल्पविराम नराख्नुहोस्।','Use digits 0–9 or ०–९ and a decimal point (.). Do not include commas.')+'</p>'}
-function toolPage(){let e=tools.find(x=>x.id===tool);if(!e)return toolsPage();let body='';if(financeFields[tool])body=financeControls(tool);if(tool==='pdf')body=pdfControls();if(tool==='image-edit')body=imageEditControls();if(measurementTools.includes(tool))body=measurementControls(tool);if(tool==='image'){body='<label for="file">'+tr('तस्बिर छान्नुहोस्','Select an image')+'</label><input type="file" id="file" accept="image/jpeg,image/png,image/webp"><label for="width">'+tr('अधिकतम चौडाइ वा उचाइ (px)','Maximum width or height (px)')+'</label><select id="width"><option>800</option><option selected>1200</option><option>1600</option></select><label for="quality">'+tr('गुणस्तर','Quality')+' <span id="ql">75%</span></label><input type="range" id="quality" min="20" max="95" value="75"><label for="imageTarget">'+tr('अधिकतम JPEG आकार (KiB, वैकल्पिक)','Maximum JPEG size (KiB, optional)')+'</label><input id="imageTarget" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="100"><p class="muted">'+tr('२०–२००० KiB; खाली छोड्दा सामान्य आकार/गुणस्तर। लक्ष्यका लागि रिजोलुसन पनि घट्न सक्छ। PDF मा यो सीमा लागू हुँदैन।','20–2000 KiB; leave empty for ordinary resizing. Target mode may reduce resolution. This limit does not apply to the PDF.')+'</p><div class="row"><button class="btn" id="compress">'+tr('तस्बिर तयार गर्नुहोस्','Compress image')+'</button><a id="saveimg" class="btn secondary" download="janataos-image.jpg" hidden>'+tr('डाउनलोड','Download JPEG')+'</a><a id="savepdf" class="btn secondary" download="janataos-image.pdf" hidden>'+tr('PDF डाउनलोड','Download PDF')+'</a></div><p class="muted">'+tr('JPEG र एक पृष्ठको A4 PDF; पारदर्शी भाग सेतो हुन्छ। PDF मा पाठ खोज्न मिल्दैन। ८ MB, २४ मेगापिक्सेल र प्रत्येक किनारा १६३८४ px सम्म।','JPEG and single-page A4 PDF output; transparency becomes white. Maximum 8 MB, 24 megapixels and 16,384 pixels per side. PDF is image-only, not searchable text.')+'</p><img id="imgpreview" class="previewimg" alt="'+tr('नतिजा तस्बिर','Processed image preview')+'" hidden>'}
+function toolPage(){let e=tools.find(x=>x.id===tool);if(!e)return toolsPage();let body='';if(financeFields[tool])body=financeControls(tool);if(tool==='pdf')body=pdfControls();if(tool==='preeti')body=preetiControls();if(tool==='image-edit')body=imageEditControls();if(measurementTools.includes(tool))body=measurementControls(tool);if(tool==='image'){body='<label for="file">'+tr('तस्बिर छान्नुहोस्','Select an image')+'</label><input type="file" id="file" accept="image/jpeg,image/png,image/webp"><label for="width">'+tr('अधिकतम चौडाइ वा उचाइ (px)','Maximum width or height (px)')+'</label><select id="width"><option>800</option><option selected>1200</option><option>1600</option></select><label for="quality">'+tr('गुणस्तर','Quality')+' <span id="ql">75%</span></label><input type="range" id="quality" min="20" max="95" value="75"><label for="imageTarget">'+tr('अधिकतम JPEG आकार (KiB, वैकल्पिक)','Maximum JPEG size (KiB, optional)')+'</label><input id="imageTarget" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="100"><p class="muted">'+tr('२०–२००० KiB; खाली छोड्दा सामान्य आकार/गुणस्तर। लक्ष्यका लागि रिजोलुसन पनि घट्न सक्छ। PDF मा यो सीमा लागू हुँदैन।','20–2000 KiB; leave empty for ordinary resizing. Target mode may reduce resolution. This limit does not apply to the PDF.')+'</p><div class="row"><button class="btn" id="compress">'+tr('तस्बिर तयार गर्नुहोस्','Compress image')+'</button><a id="saveimg" class="btn secondary" download="janataos-image.jpg" hidden>'+tr('डाउनलोड','Download JPEG')+'</a><a id="savepdf" class="btn secondary" download="janataos-image.pdf" hidden>'+tr('PDF डाउनलोड','Download PDF')+'</a></div><p class="muted">'+tr('JPEG र एक पृष्ठको A4 PDF; पारदर्शी भाग सेतो हुन्छ। PDF मा पाठ खोज्न मिल्दैन। ८ MB, २४ मेगापिक्सेल र प्रत्येक किनारा १६३८४ px सम्म।','JPEG and single-page A4 PDF output; transparency becomes white. Maximum 8 MB, 24 megapixels and 16,384 pixels per side. PDF is image-only, not searchable text.')+'</p><img id="imgpreview" class="previewimg" alt="'+tr('नतिजा तस्बिर','Processed image preview')+'" hidden>'}
 if(tool==='cleanup'){body='<label for="cleanupText">'+tr('पाठ लेख्नुहोस् वा टाँस्नुहोस्','Paste text')+'</label><textarea id="cleanupText" maxlength="100000" rows="6" autocomplete="off"></textarea><p class="muted">'+tr('लाइनको सुरु/अन्त्य र दोहोरिएका साधारण खाली ठाउँ मिलाइन्छन्। अक्षर, चिन्ह र लाइन क्रम जस्ताको तस्तै रहन्छ।','Trims line edges and collapses repeated ordinary spaces. Preserves letters, punctuation and line order.')+'</p><label for="cleanupOutput">'+tr('सफा पाठ','Cleaned text')+'</label><textarea id="cleanupOutput" rows="6" readonly></textarea><button class="btn secondary" id="cleanupSave" type="button" disabled>'+tr('TXT डाउनलोड','Download TXT')+'</button>'}
 if(tool==='text'){body='<label for="text">'+tr('पाठ लेख्नुहोस् वा टाँस्नुहोस्','Type or paste text')+'</label><textarea id="text" rows="7" autocomplete="off" maxlength="100000"></textarea><p class="muted">'+tr('शब्द खाली ठाउँका आधारमा गनिन्छन्। अक्षर Unicode code point का आधारमा गनिन्छन्।','Words are whitespace-delimited. Characters count Unicode code points, not grapheme clusters.')+'</p>'}
 if(tool==='budget'){body='<div class="formgrid"><div><label for="income">'+tr('मासिक आम्दानी (रु)','Monthly income (NPR)')+'</label><input id="income" type="text" inputmode="decimal" maxlength="24" autocomplete="off" spellcheck="false" aria-describedby="numericHint result" value="0"></div><div><label for="expenses">'+tr('मासिक खर्च (रु)','Monthly expenses (NPR)')+'</label><input id="expenses" type="text" inputmode="decimal" maxlength="24" autocomplete="off" spellcheck="false" aria-describedby="numericHint result" value="0"></div></div>'}
@@ -751,7 +752,261 @@ function setupImageEdit(){
  const mode=$('editCrop').value,anchor=$('editAnchor').value,rotation=Number($('editRotation').value),mirror=$('editMirror').value,tone=$('editTone').value,max=Number($('editMax').value),format=$('editFormat').value,quality=Number($('editQuality').value)/100;button.disabled=true;let bitmap;try{imageDimensions(await f.arrayBuffer(),f.type);if(!alive())return;bitmap=await decodeImage(f);if(!alive())return;if(bitmap.width<1||bitmap.height<1||bitmap.width>16384||bitmap.height>16384||bitmap.width*bitmap.height>24e6)throw Error('pixel limit');if(![0,90,180,270].includes(rotation)||!['none','horizontal','vertical'].includes(mirror)||!['original','gray'].includes(tone)||!['center','top','bottom','left','right'].includes(anchor)||![400,800,1200,1600].includes(max))throw Error('invalid edit settings');const g=imageCropGeometry(bitmap.width,bitmap.height,mode,max,anchor),c=document.createElement('canvas');const quarter=rotation===90||rotation===270;c.width=quarter?g.h:g.w;c.height=quarter?g.w:g.h;const ctx=c.getContext('2d');if(!ctx)throw Error('canvas unavailable');if(format==='image/jpeg'){ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height)}ctx.save();ctx.translate(c.width/2,c.height/2);ctx.scale(mirror==='horizontal'?-1:1,mirror==='vertical'?-1:1);ctx.rotate(rotation*Math.PI/180);ctx.drawImage(bitmap.source,g.x,g.y,g.cw,g.ch,-g.w/2,-g.h/2,g.w,g.h);ctx.restore();if(tone==='gray'){const pixels=ctx.getImageData(0,0,c.width,c.height),p=pixels.data;for(let i=0;i<p.length;i+=4){const y=Math.round(.2126*p[i]+.7152*p[i+1]+.0722*p[i+2]);p[i]=p[i+1]=p[i+2]=y}ctx.putImageData(pixels,0,0)}const blob=await new Promise(resolve=>c.toBlob(resolve,format,quality));if(!alive())return;if(!blob||blob.type!==format)throw Error('unsupported encoder');imageUrl=URL.createObjectURL(blob);$('editSave').href=imageUrl;$('editSave').download='janataos-edited.'+({'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[format]);$('editSave').hidden=false;$('editPreview').src=imageUrl;$('editPreview').hidden=false;setResult(c.width+' × '+c.height+' px · '+(blob.size/1024).toFixed(1)+' KiB · '+format)}catch(e){if(alive())setResult(tr('तस्बिर प्रशोधन वा छानिएको फाइल प्रकार समर्थित छैन।','Image processing failed or the selected output encoder is unsupported.'),true)}finally{if(bitmap)bitmap.close();if(alive())button.disabled=false}})
 }
 
-function setupTool(){if(tool==='image-edit'){setupImageEdit();return}if(measurementTools.includes(tool)){setupMeasurement(tool);return}if(tool==='cleanup'){const draw=()=>{const raw=$('cleanupText').value,out=raw.replace(/\r\n?/g,'\n').split('\n').map(line=>line.replace(/[ \t]+/g,' ').replace(/^ +| +$/g,'')).join('\n');$('cleanupOutput').value=out;$('cleanupSave').disabled=!out;setResult(tr('पाठ तयार भयो।','Text prepared.')+' · '+[...out].length+' Unicode code points')};$('cleanupText').addEventListener('input',draw);$('cleanupSave').addEventListener('click',()=>{if($('cleanupOutput').value)downloadText($('cleanupOutput').value,'janataos-clean-text.txt')});draw();return}if(financeFields[tool]){setupFinance(tool);return}if(tool==='pdf'){setupPdfEditor();return}if(tool==='text'){bindInputs(['text'],()=>{const s=$('text').value;setResult(tr('शब्द: ','Words: ')+(s.trim()?s.trim().split(/\s+/u).length:0)+'\n'+tr('Unicode code points: ','Unicode code points: ')+[...s].length+'\n'+tr('लाइन: ','Lines: ')+(s?s.split(/\r?\n/).length:0))})}
+/* Pinned upstream: iammanoj807/nepali-unicode-tools, 3f12807b3bb8ddacdba7a561a64805e8c20b1c25
+MIT License
+
+Copyright (c) 2026 Manoj Kumar Thapa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Adaptation: ES module export declarations removed; wrapped in isolated namespace.
+*/
+const legacyNepali=(()=>{
+// Preeti <-> Unicode converter for Nepali.
+//
+// Preeti is a legacy font: it draws Devanagari shapes on top of ordinary ASCII
+// keys, so text typed in Preeti is really "g]kfn" underneath. That text breaks
+// as soon as the font is missing (on phones, the web, Google Docs...). Unicode
+// is the real Nepali script and works everywhere.
+//
+// Two things make the conversion more than a lookup table:
+//   1. Preeti stores glyphs in visual order. The short-i sign (ि, key "l") is
+//      typed BEFORE its consonant cluster, and the reph (र्, key "{") is typed
+//      AFTER its syllable. Unicode stores both in spoken order.
+//   2. Some letters are built from two keys: प + m = फ, भ + m = झ, उ + m = ऊ,
+//      a half letter + "f" (the ा stroke) = the full letter, and so on.
+
+// Preeti key -> Unicode, from the Preeti font layout.
+const PREETI_MAP = {
+  // lower case
+  a: 'ब', b: 'द', c: 'अ', d: 'म', e: 'भ', f: 'ा', g: 'न', h: 'ज', i: 'ष्', j: 'व',
+  k: 'प', l: 'ि', m: 'm', n: 'ल', o: 'य', p: 'उ', q: 'त्र', r: 'च', s: 'क', t: 'त',
+  u: 'ग', v: 'ख', w: 'ध', x: 'ह', y: 'थ', z: 'श',
+  // upper case
+  A: 'ब्', B: 'द्य', C: 'ऋ', D: 'म्', E: 'भ्', F: 'ँ', G: 'न्', H: 'ज्', I: 'क्ष्', J: 'व्',
+  K: 'प्', L: 'ी', M: 'ः', N: 'ल्', O: 'इ', P: 'ए', Q: 'त्त', R: 'च्', S: 'क्', T: 'त्',
+  U: 'ग्', V: 'ख्', W: 'ध्', X: 'ह्', Y: 'थ्', Z: 'श्',
+  // digits row
+  1: 'ज्ञ', 2: 'द्द', 3: 'घ', 4: 'द्ध', 5: 'छ', 6: 'ट', 7: 'ठ', 8: 'ड', 9: 'ढ', 0: 'ण्',
+  '!': '१', '@': '२', '#': '३', $: '४', '%': '५', '^': '६', '&': '७', '*': '८', '(': '९', ')': '०',
+  // punctuation keys
+  '-': '(', _: ')', '+': 'ं', '=': '.', '[': 'ृ', ']': 'े', '{': '{', '}': 'ै',
+  '\\': '्', '|': '्र', ';': 'स', ':': 'स्', "'": 'ु', '"': 'ू', ',': ',', '<': '?',
+  '.': '।', '>': 'श्र', '/': 'र', '?': 'रु', '`': 'ञ', '~': 'ञ्',
+  // extended (Alt) characters in the Preeti font
+  '¥': 'र्‍', '‘': 'ॅ', '«': '्र', 'ª': 'ङ', '¿': 'रू', 'Í': 'ङ्क', 'Ë': 'ङ्ग', 'Î': 'ङ्ख',
+  '‹': 'ङ्घ', '°': 'ङ्ढ', '§': 'ट्ट', '¶': 'ठ्ठ', 'Ý': 'ट्ठ', '•': 'ड्ड', 'ç': 'ॐ', 'å': 'द्व',
+  'ß': 'द्म', '›': 'द्र', '¢': 'द्घ', 'Å': 'हृ', 'Ì': 'न्न', 'ˆ': 'फ्', '‰': 'झ्', '´': 'झ',
+  '¤': 'झ्', '„': 'ध्र', 'Ø': '्य', 'Ù': ';', 'Ú': '’', 'Û': '!', 'Ü': '%', 'æ': '“', 'Æ': '”',
+  '˜': 'ऽ', '÷': '/', '×': '×', '±': '+', 'Ö': '=', '…': '‘', '£': 'घ्', '¡': 'ज्ञ्', '©': 'र',
+};
+
+const MATRA = 'ािीुूृेैोौ';
+const MODS = 'ंँः';
+const CONS = '[\\u0915-\\u0939\\u0958-\\u095F]'; // consonants, incl. nukta forms
+
+/** Convert Preeti-encoded text (as typed with the Preeti font) to Unicode. */
+function preetiToUnicode(input) {
+  let s = '';
+  for (const ch of input) s += PREETI_MAP[ch] ?? ch;
+
+  // 1. "m" changes the nearest letter before it (it may come after signs).
+  s = s.replace(new RegExp(`(त्र|त्त|उ|भ|प)((?:[${MATRA}${MODS}]|्र|्)*)m`, 'g'), (all, base, mid) => {
+    const to = { 'त्र': 'क्र', 'त्त': 'क्त', 'उ': 'ऊ', 'भ': 'झ', 'प': 'फ' }[base];
+    return to + mid;
+  });
+  s = s.replace(/m/g, ''); // a stray m with nothing to modify
+
+  // 2. A half letter plus the ा stroke is just the full letter.
+  s = s.replace(/्ा/g, '');
+
+  // 2b. A vowel sign typed before a joining halant (e.g. े then ्र) goes after it.
+  //     A vowel sign can never be followed by ् in real Unicode, so this is safe.
+  s = s.replace(new RegExp(`([${MATRA}${MODS}]+)(्${CONS})`, 'g'), '$2$1');
+
+  // 3. इ + reph mark draws ई.
+  s = s.replace(/इ\{/g, 'ई');
+
+  // 4. Short i: move ि after the whole consonant cluster that follows it.
+  s = s.replace(new RegExp(`ि((?:${CONS}्)*${CONS}(?:्र|्य)?)`, 'g'), '$1ि');
+
+  // 5. Reph: "{" comes after its syllable; put र् before that syllable's cluster.
+  s = placeReph(s);
+
+  // 6. Nasal signs typed before a vowel sign go after it.
+  s = s.replace(new RegExp(`([ंँ])([${MATRA}ः]+)`, 'g'), '$2$1');
+
+  // 7. Combine split vowel signs.
+  s = s
+    .replace(/ेा/g, 'ो').replace(/ैा/g, 'ौ')
+    .replace(/ाे/g, 'ो').replace(/ाै/g, 'ौ')
+    .replace(/अो/g, 'ओ').replace(/अौ/g, 'औ').replace(/अा/g, 'आ').replace(/एे/g, 'ऐ')
+    .replace(/([ािीुूृेैोौंँ])\1/g, '$1');
+
+  return s;
+}
+
+function isCons(c) {
+  return c !== undefined && /[\u0915-\u0939\u0958-\u095F]/.test(c);
+}
+
+function placeReph(s) {
+  const chars = [...s];
+  for (let i = 0; i < chars.length; i++) {
+    if (chars[i] !== '{') continue;
+    let j = i - 1;
+    while (j >= 0 && (MATRA.includes(chars[j]) || MODS.includes(chars[j]))) j--;
+    if (j < 0 || !isCons(chars[j])) { chars[i] = 'र्'; continue; }
+    // include "C्" pairs before the main consonant, and a following ्र / ्य
+    let start = j;
+    while (start >= 2 && chars[start - 1] === '्' && isCons(chars[start - 2])) start -= 2;
+    chars.splice(i, 1);
+    chars.splice(start, 0, 'र', '्');
+    i++;
+  }
+  return chars.join('');
+}
+
+// ---------------------------------------------------------------------------
+// Unicode -> Preeti
+
+const FULL = {
+  'क': 's', 'ख': 'v', 'ग': 'u', 'घ': '3', 'ङ': 'ª', 'च': 'r', 'छ': '5', 'ज': 'h', 'झ': 'em',
+  'ञ': '`', 'ट': '6', 'ठ': '7', 'ड': '8', 'ढ': '9', 'ण': '0f', 'त': 't', 'थ': 'y', 'द': 'b',
+  'ध': 'w', 'न': 'g', 'प': 'k', 'फ': 'km', 'ब': 'a', 'भ': 'e', 'म': 'd', 'य': 'o', 'र': '/',
+  'ल': 'n', 'व': 'j', 'श': 'z', 'ष': 'if', 'स': ';', 'ह': 'x',
+};
+const HALF = {
+  'क': 'S', 'ख': 'V', 'ग': 'U', 'घ': '£', 'च': 'R', 'ज': 'H', 'झ': '‰', 'ञ': '~', 'ण': '0',
+  'त': 'T', 'थ': 'Y', 'ध': 'W', 'न': 'G', 'प': 'K', 'फ': 'ˆ', 'ब': 'A', 'भ': 'E', 'म': 'D',
+  'ल': 'N', 'व': 'J', 'श': 'Z', 'ष': 'i', 'स': ':', 'ह': 'X',
+};
+// Ligatures with their own key. Checked longest first.
+const LIGATURES = [
+  ['क्ष्', 'I'], ['क्ष', 'If'], ['ज्ञ्', '¡'], ['ज्ञ', '1'], ['श्र', '>'],
+  ['त्र', 'q'], ['त्त', 'Q'], ['क्र', 'qm'], ['क्त', 'Qm'],
+  ['द्ध', '4'], ['द्द', '2'], ['द्य', 'B'], ['द्व', 'å'], ['द्म', 'ß'], ['द्र', '›'], ['द्घ', '¢'],
+  ['ट्ट', '§'], ['ठ्ठ', '¶'], ['ट्ठ', 'Ý'], ['ड्ड', '•'], ['न्न', 'Ì'],
+  ['ङ्क', 'Í'], ['ङ्ग', 'Ë'], ['ङ्ख', 'Î'], ['ङ्घ', '‹'],
+];
+const VOWEL_KEYS = {
+  'अ': 'c', 'आ': 'cf', 'इ': 'O', 'ई': 'O{', 'उ': 'p', 'ऊ': 'pm', 'ऋ': 'C', 'ए': 'P', 'ऐ': 'P]',
+  'ओ': 'cf]', 'औ': 'cf}',
+};
+const MATRA_KEYS = {
+  'ा': 'f', 'ी': 'L', 'ु': "'", 'ू': '"', 'ृ': '[', 'े': ']', 'ै': '}', 'ो': 'f]', 'ौ': 'f}',
+};
+const OTHER_KEYS = {
+  'ं': '+', 'ँ': 'F', 'ः': 'M', '्': '\\', '।': '.', '॥': '..', 'ॐ': 'ç', 'ऽ': '˜',
+  '०': ')', '१': '!', '२': '@', '३': '#', '४': '$', '५': '%', '६': '^', '७': '&', '८': '*', '९': '(',
+  '(': '-', ')': '_', '.': '=', '?': '<', '/': '÷', '+': '±', '=': 'Ö', '!': 'Û', '%': 'Ü',
+  ';': 'Ù', '’': 'Ú', '“': 'æ', '”': 'Æ', '‘': '…',
+};
+
+/** Convert a run of consonants joined by halants, e.g. "स्त", to Preeti keys. */
+function consonantsToPreeti(cluster) {
+  let out = '';
+  let i = 0;
+  while (i < cluster.length) {
+    let done = false;
+    for (const [u, p] of LIGATURES) {
+      if (cluster.startsWith(u, i)) {
+        // A ligature that is not last needs its half form.
+        const rest = cluster.slice(i + u.length);
+        if (rest.startsWith('्') && !u.endsWith('्')) {
+          out += p.endsWith('f') ? p.slice(0, -1) : p + '\\';
+          i += u.length + 1;
+        } else {
+          out += p;
+          i += u.length;
+        }
+        done = true;
+        break;
+      }
+    }
+    if (done) continue;
+    const c = cluster[i];
+    const halfNext = cluster[i + 1] === '्';
+    if (halfNext && cluster[i + 2] === 'र' && i + 3 === cluster.length) {
+      // C + ्र at the end of the cluster = rakar
+      out += (FULL[c] ?? c);
+      if (out.endsWith('km')) out = out.slice(0, -2) + 'k|m';
+      else out += '|';
+      i += 3;
+      continue;
+    }
+    if (halfNext && i + 2 < cluster.length) {
+      out += HALF[c] ?? (FULL[c] ?? c) + '\\';
+      i += 2;
+    } else if (halfNext) {
+      out += HALF[c] ?? (FULL[c] ?? c) + '\\';
+      i += 2;
+    } else {
+      out += FULL[c] ?? c;
+      i += 1;
+    }
+  }
+  return out;
+}
+
+/** Convert Unicode Nepali text to Preeti keys (to paste into a Preeti document). */
+function unicodeToPreeti(input) {
+  const s = input.normalize('NFC');
+  let out = '';
+  // syllable = [र्](C्)*C[्र][matra][mods] | vowel[mods] | anything else
+  const re = new RegExp(
+    `(र्(?=${CONS}))?((?:${CONS}्)*${CONS}(?:्(?![\\u0915-\\u0939]))?)([${MATRA}]?)([${MODS}]*)|([अ-औ])([${MODS}]*)|([\\s\\S])`,
+    'gu',
+  );
+  for (const m of s.matchAll(re)) {
+    const [, reph, cluster, matra, mods, vowel, vmods, other] = m;
+    if (cluster) {
+      const special = cluster === 'र' && (matra === 'ु' || matra === 'ू');
+      if (special) { // रु / रू have their own keys
+        out += (matra === 'ु' ? '?' : '¿') + (reph ? '{' : '') + [...mods].map((c) => OTHER_KEYS[c]).join('');
+        continue;
+      }
+      let body = consonantsToPreeti(cluster.endsWith('्') ? cluster.slice(0, -1) : cluster);
+      if (cluster.endsWith('्')) {
+        const last = cluster.slice(-2, -1);
+        body = body.slice(0, body.length - (FULL[last] ?? last).length) + (HALF[last] ?? (FULL[last] ?? last) + '\\');
+      }
+      let piece = '';
+      if (matra === 'ि') piece = 'l' + body;
+      else piece = body + (matra ? MATRA_KEYS[matra] : '');
+      if (reph) piece += '{';
+      piece += [...mods].map((c) => OTHER_KEYS[c]).join('');
+      out += piece;
+    } else if (vowel) {
+      out += (VOWEL_KEYS[vowel] ?? vowel) + [...vmods].map((c) => OTHER_KEYS[c]).join('');
+    } else {
+      out += OTHER_KEYS[other] ?? other;
+    }
+  }
+  return out;
+}
+
+return Object.freeze({preetiToUnicode,unicodeToPreeti});
+})();
+function preetiControls(){return '<p class="notice">'+tr('प्रीति फन्टमा लेखिएको पाठ मात्र प्रयोग गर्नुहोस्। मिश्रित अंग्रेजी पाठ बदलिन सक्छ। नाम, अंक र संयुक्त अक्षर मूलसँग जाँच्नुहोस्; सरकारी प्रमाणित रूपान्तरण होइन।','Use only known Preeti-encoded or Nepali Unicode text. Mixed English may be altered. Check names, numbers and conjuncts against the original; not certified conversion.')+'</p><label for="preetiMode">'+tr('दिशा','Direction')+'</label><select id="preetiMode"><option value="toUnicode">Preeti → Unicode</option><option value="toPreeti">Unicode → Preeti</option></select><label for="preetiInput">'+tr('पाठ (अधिकतम ४००० अक्षर)','Text (maximum 4,000 code units)')+'</label><textarea id="preetiInput" rows="5" maxlength="4000" autocomplete="off" spellcheck="false"></textarea><label for="preetiOutput">'+tr('रूपान्तरित पाठ','Converted text')+'</label><textarea id="preetiOutput" rows="5" readonly spellcheck="false"></textarea><div class="row"><button type="button" class="btn" id="preetiSave" disabled>'+tr('पाठ डाउनलोड','Download text')+'</button></div><p class="muted">'+tr('प्रीति नतिजा ASCII कुञ्जीको रूपमा देखिन्छ; हेर्न प्रीति फन्ट आवश्यक हुन्छ।','Preeti output appears as ASCII keys; viewing the original glyphs requires the Preeti font.')+'</p>'+link('https://github.com/iammanoj807/nepali-unicode-tools/tree/3f12807b3bb8ddacdba7a561a64805e8c20b1c25','MIT · Manoj Kumar Thapa')}
+function setupPreeti(){const input=$('preetiInput'),output=$('preetiOutput'),mode=$('preetiMode'),save=$('preetiSave');const draw=()=>{output.value='';save.disabled=true;const value=input.value;input.setAttribute('aria-invalid',String(value.length>4000));if(value.length>4000){setResult(tr('४००० अक्षरभन्दा धेरै भयो।','Input exceeds 4,000 code units.'),true);return}if(!value){setResult(tr('पाठ लेख्नुहोस्।','Enter text.'));return}try{output.value=mode.value==='toPreeti'?legacyNepali.unicodeToPreeti(value):legacyNepali.preetiToUnicode(value);save.disabled=!output.value;setResult(tr('रूपान्तरण मस्यौदा तयार; मूलसँग जाँच्नुहोस्।','Conversion draft ready; check against the original.'))}catch{setResult(tr('रूपान्तरण भएन।','Conversion failed.'),true)}};input.addEventListener('input',draw);mode.addEventListener('input',draw);mode.addEventListener('change',draw);save.addEventListener('click',()=>{if(!save.disabled)downloadText(output.value,mode.value==='toPreeti'?'janataos-preeti.txt':'janataos-unicode.txt')});draw()}
+function setupTool(){if(tool==='preeti'){setupPreeti();return}if(tool==='image-edit'){setupImageEdit();return}if(measurementTools.includes(tool)){setupMeasurement(tool);return}if(tool==='cleanup'){const draw=()=>{const raw=$('cleanupText').value,out=raw.replace(/\r\n?/g,'\n').split('\n').map(line=>line.replace(/[ \t]+/g,' ').replace(/^ +| +$/g,'')).join('\n');$('cleanupOutput').value=out;$('cleanupSave').disabled=!out;setResult(tr('पाठ तयार भयो।','Text prepared.')+' · '+[...out].length+' Unicode code points')};$('cleanupText').addEventListener('input',draw);$('cleanupSave').addEventListener('click',()=>{if($('cleanupOutput').value)downloadText($('cleanupOutput').value,'janataos-clean-text.txt')});draw();return}if(financeFields[tool]){setupFinance(tool);return}if(tool==='pdf'){setupPdfEditor();return}if(tool==='text'){bindInputs(['text'],()=>{const s=$('text').value;setResult(tr('शब्द: ','Words: ')+(s.trim()?s.trim().split(/\s+/u).length:0)+'\n'+tr('Unicode code points: ','Unicode code points: ')+[...s].length+'\n'+tr('लाइन: ','Lines: ')+(s?s.split(/\r?\n/).length:0))})}
 if(tool==='budget'){bindInputs(['income','expenses'],()=>{let a=val('income'),b=val('expenses');numericStatus('income',a);numericStatus('expenses',b);if(!valid(a,b))return setResult(tr('मान्य गैरऋणात्मक रकम लेख्नुहोस्।','Enter valid nonnegative amounts.'),true);setResult(tr('मासिक बाँकी: रु ','Monthly balance: NPR ')+money(a-b)+'\n'+(a-b<0?tr('खर्च आम्दानीभन्दा बढी छ।','Expenses exceed income.'):tr('आम्दानीबाट खर्च घटाइएको हो।','Income minus expenses.')))})}
 if(tool==='percent'){bindInputs(['amount','rate'],()=>{let a=val('amount'),b=val('rate');numericStatus('amount',a);numericStatus('rate',b,1e6);if(!valid(a,b)||b>1e6)return setResult(tr('मान्य रकम र प्रतिशत लेख्नुहोस्।','Enter a valid amount and percentage.'),true);setResult(tr('नतिजा: ','Result: ')+money(a*b/100))})}
 if(tool==='image'){const changed=()=>{clearImage();$('compress').disabled=false;$('saveimg').hidden=true;$('savepdf').hidden=true;$('imgpreview').hidden=true;setResult(tr('सेटिङ बदलियो। तस्बिर फेरि तयार गर्नुहोस्।','Settings changed. Compress the image again.'))};$('quality').addEventListener('input',()=>{$('ql').textContent=$('quality').value+'%';changed()});$('width').addEventListener('change',changed);$('imageTarget').addEventListener('input',changed);$('compress').addEventListener('click',compress);$('file').addEventListener('change',()=>{clearImage();$('compress').disabled=false;$('saveimg').hidden=true;$('savepdf').hidden=true;$('imgpreview').hidden=true;setResult(tr('तस्बिर छानियो।','Image selected.'))})}}
@@ -829,5 +1084,5 @@ if(target&&blob.size>target*1024){
 }
 const pdf=await jpegToPdf(blob,c.width,c.height);if($('result')!==result||generation!==imageGeneration)return;imageUrl=URL.createObjectURL(blob);pdfUrl=URL.createObjectURL(pdf);$('savepdf').href=pdfUrl;$('savepdf').hidden=false;$('imgpreview').src=imageUrl;$('imgpreview').hidden=false;$('saveimg').href=imageUrl;$('saveimg').hidden=false;setResult(tr('मूल: ','Original: ')+(f.size/1024).toFixed(1)+' KB → '+tr('नतिजा: ','Output: ')+(blob.size/1024).toFixed(1)+' KB\n'+c.width+' × '+c.height+' px'+(target?'\n'+tr('JPEG लक्ष्य पूरा भयो: ','JPEG target met: ')+target+' KiB':'')+(blob.size>=f.size?'\n'+tr('नतिजा फाइल सानो छैन। कम गुणस्तर प्रयास गर्नुहोस्।','Output is not smaller. Try lower quality.'):''))}catch(e){if($('result')===result&&generation===imageGeneration)setResult(tr('तस्बिर मान्य छैन, आकार सीमा नाघेको छ वा प्रशोधन गर्न सकिएन। सानो JPEG, PNG वा WebP प्रयास गर्नुहोस्।','Invalid image, size limit exceeded, or decoding failed. Try a smaller JPEG, PNG or WebP.'),true)}finally{if(bitmap)bitmap.close();if(generation===imageGeneration)button.disabled=false}}
 function setupFeedback(){let prepared='';const reset=()=>{$('downloadFeedback').hidden=true;prepared='';setResult(tr('सुझाव तयार गरेर मात्र डाउनलोड गर्नुहोस्।','Prepare feedback before downloading.'))};$('clearFeedback').addEventListener('click',()=>{feedbackDraft={};$('rating').value='';$('feedbacktext').value='';reset();$('rating').focus()});$('rating').addEventListener('change',reset);$('feedbacktext').addEventListener('input',reset);$('prepare').addEventListener('click',()=>{let rating=$('rating').value,s=$('feedbacktext').value.trim();if(!['1','2','3','4','5'].includes(rating)||!s||s.length>1000){setResult(tr('रेटिङ र सुझाव दुवै दिनुहोस्।','Provide a rating and feedback.'),true);return}prepared='JanataOS citizen feedback preview\nEase: '+rating+'/5\nFeedback: '+s;setResult(prepared+'\n\n'+tr('अझै पठाइएको छैन।','Not submitted.'));$('downloadFeedback').hidden=false});$('downloadFeedback').addEventListener('click',()=>{if(!prepared)return;let u=URL.createObjectURL(new Blob([prepared],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='janataos-feedback.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)})}
-document.addEventListener('click',ev=>{const prep=ev.target.closest('[data-prep]'),print=ev.target.closest('[data-print]');if(prep){const [kind,id]=prep.dataset.prep.split(':');downloadText(checklistText(kind,id),'janataos-'+id+'-checklist.txt');return}if(print){const [kind,id]=print.dataset.print.split(':');printChecklist(kind,id);return}let b=ev.target.closest('[data-go]');if(b){ev.preventDefault();if(b.dataset.planAdd&&page==='kirtipur'&&sectionTarget===b.dataset.planAdd&&ktPlanAdd(sectionTarget)){const guide=kirtipurGuides.find(g=>g.id===sectionTarget);guide.docs.forEach((item,i)=>{if($('ktdoc-'+i)?.checked)ktPlanMarks.add(sectionTarget+':'+i)})}go(b.dataset.go,false,b.dataset.mapSelect||'')}});$('language').addEventListener('click',()=>{if(page==='feedback'&&$('rating'))feedbackDraft={rating:$('rating').value,text:$('feedbacktext').value};const ids=page==='pay'?['official','quoted']:page==='tool'?({'image-edit':['editCrop','editAnchor','editRotation','editMirror','editTone','editMax','editFormat','editQuality'],land:['landAmount','landUnit'],units:['unitGroup','unitAmount','unitFrom','unitTo'],age:['dateStart','dateEnd'],sambat:['sambatDirection','sambatDate'],digits:['digitText','digitMode'],text:['text'],cleanup:['cleanupText'],budget:['income','expenses'],percent:['amount','rate'],image:['width','quality','imageTarget']}[tool]||financeFields[tool]?.map(f=>f[0])||[]):[];const draft=ids.map(id=>[id,$(id)?.value]);if($('q'))query=$('q').value;const shellDraft=$('shellQ').value;lang=lang==='ne'?'en':'ne';render(true);$('shellQ').value=shellDraft;for(const [id,value] of draft){const el=$(id);if(el&&value!==undefined){el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}));}}if(page==='tool'&&['image','image-edit'].includes(tool))setResult(tr('भाषा बदलियो। तस्बिर फेरि छान्नुहोस्।','Language changed. Select the image again.'))});const initialRoute=routeFromHash();if(initialRoute&&initialRoute!=='home')go(initialRoute,true);else render();
+document.addEventListener('click',ev=>{const prep=ev.target.closest('[data-prep]'),print=ev.target.closest('[data-print]');if(prep){const [kind,id]=prep.dataset.prep.split(':');downloadText(checklistText(kind,id),'janataos-'+id+'-checklist.txt');return}if(print){const [kind,id]=print.dataset.print.split(':');printChecklist(kind,id);return}let b=ev.target.closest('[data-go]');if(b){ev.preventDefault();if(b.dataset.planAdd&&page==='kirtipur'&&sectionTarget===b.dataset.planAdd&&ktPlanAdd(sectionTarget)){const guide=kirtipurGuides.find(g=>g.id===sectionTarget);guide.docs.forEach((item,i)=>{if($('ktdoc-'+i)?.checked)ktPlanMarks.add(sectionTarget+':'+i)})}go(b.dataset.go,false,b.dataset.mapSelect||'')}});$('language').addEventListener('click',()=>{if(page==='feedback'&&$('rating'))feedbackDraft={rating:$('rating').value,text:$('feedbacktext').value};const ids=page==='pay'?['official','quoted']:page==='tool'?({'image-edit':['editCrop','editAnchor','editRotation','editMirror','editTone','editMax','editFormat','editQuality'],land:['landAmount','landUnit'],units:['unitGroup','unitAmount','unitFrom','unitTo'],age:['dateStart','dateEnd'],sambat:['sambatDirection','sambatDate'],digits:['digitText','digitMode'],text:['text'],cleanup:['cleanupText'],preeti:['preetiMode','preetiInput'],budget:['income','expenses'],percent:['amount','rate'],image:['width','quality','imageTarget']}[tool]||financeFields[tool]?.map(f=>f[0])||[]):[];const draft=ids.map(id=>[id,$(id)?.value]);if($('q'))query=$('q').value;const shellDraft=$('shellQ').value;lang=lang==='ne'?'en':'ne';render(true);$('shellQ').value=shellDraft;for(const [id,value] of draft){const el=$(id);if(el&&value!==undefined){el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}));}}if(page==='tool'&&['image','image-edit'].includes(tool))setResult(tr('भाषा बदलियो। तस्बिर फेरि छान्नुहोस्।','Language changed. Select the image again.'))});const initialRoute=routeFromHash();if(initialRoute&&initialRoute!=='home')go(initialRoute,true);else render();
 </script><script type="text/plain" id="pdfWorkerPayload">JANATAOS_PDF_WORKER_PAYLOAD</script><script type="text/plain" id="pdfLicenseNotices">JANATAOS_PDF_LICENSE_NOTICES</script></body></html>
