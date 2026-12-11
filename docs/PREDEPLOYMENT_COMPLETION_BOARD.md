@@ -191,3 +191,7 @@ Prior finalization run 48744288783 all five jobs passed. New hosted hybrid defau
 ## 2026-12-11 — J5 image editing extension
 - Previous calendar build `e8442c9` [48750469950](https://github.com/sangambaral17/JanataOS/actions/runs/48750469950) passed all five jobs. Primary calendar source review remains open.
 - Extended local image editor with directional crop alignment, clockwise 90/180/270-degree rotation, horizontal/vertical output mirroring and grayscale. Retains bounded decode, resize, original-format controls and stale output invalidation. Added actual output pixel and dimension assertions and bilingual settings regression. No official photo certification. New CI pending.
+
+## 2026-12-11 — J5 independent compressed-PDF acceptance
+- Calendar checkpoint measured initial shell 497,702 / 512,000 compressed bytes (pass).
+- Extended all three browser download gates to export compressed PDF with 30 alternating-color pages and independently render every page using Poppler, checking page count, order, dimensions and color. Existing PDF output gates preserved. This is synthetic structural-compression evidence, not qualification of every PDF or scanned-image compression. CI pending.

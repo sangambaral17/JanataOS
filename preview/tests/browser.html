@@ -60,13 +60,13 @@ function pdfFixture(colors,interactive=false){
 const red='1 0 0',green='0 1 0';
 function setEdit(mode,fixtures){go('tools');go('tool:pdf');$('pdfMode').value=mode;$('pdfMode').dispatchEvent(new w.Event('change'));const dt=new w.DataTransfer();fixtures.forEach((s,i)=>dt.items.add(new w.File([s],'sample-'+i+'.pdf',{type:'application/pdf'})));$('pdfFiles').files=dt.files;$('pdfFiles').dispatchEvent(new w.Event('change'))}
 window.prepareEditedPdf=async(mode)=>{
- const fixtures=mode==='merge'?[pdfFixture([red]),pdfFixture([green])]:[pdfFixture([red,green])];setEdit(mode,fixtures);
+ const fixtures=mode==='merge'?[pdfFixture([red]),pdfFixture([green])]:mode==='compress'?[pdfFixture(Array.from({length:30},(_,i)=>i%2?green:red))]:[pdfFixture([red,green])];setEdit(mode,fixtures);
  if(mode==='extract'){input('pdfStart','२');input('pdfEnd','2')}
  if(mode==='rotate')$('pdfAngle').value='90';if(mode==='reorder')input('pdfList','२, १');if(mode==='remove')input('pdfList','1');
  let output;const original=w.URL.createObjectURL;w.URL.createObjectURL=function(blob){if(blob.type==='application/pdf')output=blob;return original.call(w.URL,blob)};
  try{await w.runPdfEditor()}finally{w.URL.createObjectURL=original}
  assert(!$('pdfDownload').hidden,mode+' failed: '+result());assert(output&&output.size>100,'Missing output PDF');
- const s=new TextDecoder('latin1').decode(await output.arrayBuffer());assert(s.startsWith('%PDF-'));assert(s.includes('/Count '+(['extract','remove'].includes(mode)?1:2)),mode+' page count');
+ const s=new TextDecoder('latin1').decode(await output.arrayBuffer());assert(s.startsWith('%PDF-'));if(mode==='compress'){assert(output.size<fixtures[0].length,'Compression did not reduce fixture bytes');assert(result().includes('Output pages: 30'),'Compression page count')}else assert(s.includes('/Count '+(['extract','remove'].includes(mode)?1:2)),mode+' page count');
  if(mode==='rotate')assert((s.match(/\/Rotate 90/g)||[]).length===2,'Expected two rotated pages');
  return true;
 };
@@ -169,7 +169,7 @@ await check('Actual Kirtipur evidence export requested',async()=>{window.prepare
 await check('Actual combined visit plan download requested',async()=>{window.prepareVisitPlan();click('ktPlanDownload');await downloadPause()});
 await check('Actual Kirtipur checklist download requested',async()=>{window.prepareKirtipurChecklist();click('ktDownload');await downloadPause()});
 await check('Actual outcome, correction and catalogue download requested',async()=>{outcomeSample();click('impactDownload');await downloadPause();correctionSample();click('correctionDownload');await downloadPause();click('sourceExport');await downloadPause()});
-await check('Actual edited PDF downloads requested',async()=>{for(const mode of ['merge','extract','rotate','reorder','remove']){await window.prepareEditedPdf(mode);click('pdfDownload');await downloadPause()}});
+await check('Actual edited PDF downloads requested',async()=>{for(const mode of ['merge','extract','rotate','reorder','remove','compress']){await window.prepareEditedPdf(mode);click('pdfDownload');await downloadPause()}});
 await check('Real JPEG download requested',async()=>{go('tools');go('tool:image');const c=d.createElement('canvas');c.width=1600;c.height=800;const ctx=c.getContext('2d');ctx.fillStyle='#006b60';ctx.fillRect(0,0,c.width,c.height);const b=await new Promise(resolve=>c.toBlob(resolve,'image/png'));assert(b);const dt=new w.DataTransfer();dt.items.add(new w.File([b],'synthetic-download.png',{type:'image/png'}));$('file').files=dt.files;$('file').dispatchEvent(new w.Event('change',{bubbles:true}));await w.compress();assert(!$('saveimg').hidden&&!$('savepdf').hidden);click('saveimg');await downloadPause();click('savepdf');await downloadPause()});
 await check('Real preparation checklist download requested',async()=>{go('sewa');$('record-birth').closest('article').querySelector('details').open=true;$('prep-birth-0').checked=true;d.querySelector('[data-prep="sewa:birth"]').click();await downloadPause()});
 await check('Real anonymous feedback download requested',async()=>{click('feedbackNav');input('rating','5');input('feedbacktext','Synthetic download QA');click('prepare');assert(!$('downloadFeedback').hidden);click('downloadFeedback');await downloadPause()});

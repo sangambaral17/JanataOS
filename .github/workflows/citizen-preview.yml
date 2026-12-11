@@ -65,7 +65,7 @@ jobs:
             console.log(report.summary);
             if(report.status!=='passed')throw Error('Browser acceptance: '+report.status);
             const jpeg=join(downloads,'janataos-image.jpg'),feedback=join(downloads,'janataos-feedback.txt'),pdf=join(downloads,'janataos-image.pdf'),checklist=join(downloads,'janataos-birth-checklist.txt');
-            const edited=['merged','extracted','rotated','reordered','removed'].map(mode=>join(downloads,'janataos-'+mode+'.pdf'));
+            const edited=['merged','extracted','rotated','reordered','removed','compressed'].map(mode=>join(downloads,'janataos-'+mode+'.pdf'));
             const reports=['outcome','correction','sources'].map(name=>join(downloads,'janataos-'+name+'.json'));
             for(let i=0;i<40&&(!existsSync(jpeg)||!existsSync(feedback)||!existsSync(pdf)||!existsSync(checklist)||edited.some(f=>!existsSync(f))||reports.some(f=>!existsSync(f))||!existsSync(join(downloads,'janataos-kirtipur-birth.txt'))||!existsSync(join(downloads,'janataos-kirtipur-visit-plan.txt'))||!existsSync(join(downloads,'janataos-kirtipur-evidence.json'))||!existsSync(join(downloads,'janataos-application-preparation.txt'))||!existsSync(join(downloads,'janataos-kirtipur-review-draft.json'))||!existsSync(join(downloads,'janataos-kirtipur-issue-draft.txt')));i++)await delay(250);
             const image=readFileSync(jpeg),txt=readFileSync(feedback,'utf8');
@@ -169,7 +169,7 @@ jobs:
                   txt=Path(directory)/'janataos-feedback.txt'
                   pdf=Path(directory)/'janataos-image.pdf'
                   checklist=Path(directory)/'janataos-birth-checklist.txt'
-                  edited=[Path(directory)/f'janataos-{mode}.pdf' for mode in ('merged','extracted','rotated','reordered','removed')]
+                  edited=[Path(directory)/f'janataos-{mode}.pdf' for mode in ('merged','extracted','rotated','reordered','removed','compressed')]
                   reports=[Path(directory)/f'janataos-{name}.json' for name in ('outcome','correction','sources')]
                   for _ in range(40):
                       if jpeg.exists() and txt.exists() and pdf.exists() and checklist.exists() and all(f.exists() for f in edited+reports+[Path(directory)/'janataos-kirtipur-birth.txt',Path(directory)/'janataos-kirtipur-visit-plan.txt',Path(directory)/'janataos-kirtipur-evidence.json',Path(directory)/'janataos-application-preparation.txt',Path(directory)/'janataos-kirtipur-review-draft.json',Path(directory)/'janataos-kirtipur-issue-draft.txt']): break
