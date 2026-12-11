@@ -63,7 +63,7 @@ with sync_playwright() as p, TemporaryDirectory() as temp:
     download.value.save_as(feedback)
     assert "Ease: 5/5" in feedback.read_text() and "Synthetic WebKit QA" in feedback.read_text()
     print("PASS: WebKit actual anonymous feedback file")
-    for mode in ("merge", "extract", "rotate"):
+    for mode in ("merge", "extract", "rotate", "reorder", "remove"):
         page.evaluate("(mode) => window.prepareEditedPdf(mode)", mode)
         with page.expect_download() as download:
             citizen.locator("#pdfDownload").click()

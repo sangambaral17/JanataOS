@@ -26,7 +26,7 @@ const tools=[
 {id:'loan',icon:'रु',ne:'ऋण किस्ता गणक',en:'Loan instalment calculator',descNe:'घट्दो मौज्दातमा आधारित मासिक किस्ता अनुमान।',descEn:'Estimate fixed-rate reducing-balance monthly instalments.',keywords:'emi loan installment interest rin kista ऋण किस्ता ब्याज'},
 {id:'savings',icon:'रु',ne:'बचत गणक',en:'Savings calculator',descNe:'मासिक बचत र वार्षिक ब्याजको अनुमान।',descEn:'Estimate savings with monthly contributions and compounding.',keywords:'saving deposit compound interest bachat बचत निक्षेप ब्याज'},
 {id:'discount',icon:'%',ne:'छुट गणक',en:'Discount calculator',descNe:'छुट पछिको मूल्य र बचत गणना।',descEn:'Calculate a discounted price and savings.',keywords:'discount sale price chhut छुट मूल्य'},
-{id:'pdf',icon:'PDF',ne:'PDF सम्पादन',en:'PDF editor',descNe:'PDF जोड्ने, पृष्ठ छुट्याउने र घुमाउने।',descEn:'Merge PDF files, extract a page range or rotate pages locally.',keywords:'pdf merge split extract rotate pages पीडीएफ जोड्ने छुट्याउने घुमाउने'},
+{id:'pdf',icon:'PDF',ne:'PDF सम्पादन',en:'PDF editor',descNe:'PDF जोड्ने, पृष्ठ छुट्याउने र घुमाउने।',descEn:'Merge, extract, reorder, remove or rotate pages locally.',keywords:'pdf merge split extract rotate reorder delete remove pages पीडीएफ जोड्ने छुट्याउने घुमाउने हटाउने'},
 {id:'image',icon:'▧',ne:'तस्बिरको आकार घटाउने',en:'Image compressor',descNe:'JPEG मा रूपान्तरण, आकार घटाउने र PDF बनाउने।',descEn:'Resize an image to JPEG or export it as a single-page PDF.',keywords:'photo jpeg image compress resize passport photo tasbir photo size image pdf jpg to pdf तस्बिर फोटो आकार घटाउने पीडीएफ'},
 {id:'text',icon:'Aa',ne:'पाठ गणना',en:'Text counter',descNe:'शब्द, अक्षर र लाइन गन्नुहोस्।',descEn:'Count words, code points and lines.',keywords:'word character text count letter line sabda shabda अक्षर शब्द पाठ लाइन'},
 {id:'budget',icon:'रु',ne:'घरायसी बजेट',en:'Household budget',descNe:'आम्दानी, खर्च र बाँकी रकम गणना।',descEn:'Calculate income, expenses and remaining amount.',keywords:'money budget finance बजेट खर्च'},
@@ -140,7 +140,7 @@ function numericStatus(id,n,max=1e12){$(id).setAttribute('aria-invalid',String($
 function compare(){const a=val('official'),b=val('quoted');numericStatus('official',a);numericStatus('quoted',b);if(!valid(a,b))return setResult(tr('दुवै मान्य गैरऋणात्मक रकम लेख्नुहोस्।','Enter two valid nonnegative amounts.'),true);setResult(tr('मागिएको रकम र सन्दर्भ शुल्कको फरक: रु ','Quoted minus reference fee: NPR ')+money(b-a))}
 let pdfEditorWorker=null,pdfEditorURL=null,pdfEditorScriptURL=null,pdfEditorFinish=null,pdfEditorGeneration=0;
 function pdfControls(){
-return '<label for="pdfMode">'+tr('काम छान्नुहोस्','Choose operation')+'</label><select id="pdfMode"><option value="merge">'+tr('PDF जोड्ने','Merge PDFs')+'</option><option value="extract">'+tr('पृष्ठ दायरा छुट्याउने','Split / extract page range')+'</option><option value="rotate">'+tr('सबै पृष्ठ घुमाउने','Rotate all pages')+'</option></select><label for="pdfFiles">'+tr('नमुना PDF छान्नुहोस्','Select sample PDFs')+'</label><input id="pdfFiles" type="file" accept=".pdf,application/pdf" multiple><p class="muted" id="pdfFileSummary"></p><div id="pdfRange" hidden><label for="pdfStart">'+tr('पहिलो पृष्ठ','First page')+'</label><input id="pdfStart" inputmode="numeric" value="1" maxlength="3"><label for="pdfEnd">'+tr('अन्तिम पृष्ठ','Last page')+'</label><input id="pdfEnd" inputmode="numeric" value="1" maxlength="3"></div><div id="pdfAngleRow" hidden><label for="pdfAngle">'+tr('घुमाउने कोण (घडीको दिशा)','Clockwise rotation')+'</label><select id="pdfAngle"><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div><p class="notice">'+tr('अधिकतम ८ फाइल, जम्मा १२ MB र १०० पृष्ठ। नमुना मात्र प्रयोग गर्नुहोस्। पासवर्ड, फारम, हस्ताक्षर र टिप्पणी भएका PDF समर्थित छैनन्। आउटपुटमा बुकमार्क वा मेटाडाटा हराउन सक्छ।','Up to 8 files, 12 MB total, 100 source pages. Use synthetic files only. Passwords, forms, signatures and annotations are unsupported. Output may omit bookmarks and metadata.')+'</p><div class="row"><button type="button" class="btn" id="pdfProcess">'+tr('PDF तयार गर्नुहोस्','Process PDF')+'</button><button type="button" class="btn secondary" id="pdfCancel" disabled>'+tr('रोक्नुहोस्','Cancel')+'</button><a class="btn secondary" id="pdfDownload" download="janataos-edited.pdf" hidden>'+tr('PDF डाउनलोड','Download PDF')+'</a></div><details><summary>'+tr('तेस्रो पक्षका लाइसेन्स','Third-party licenses')+'</summary><button type="button" class="btn secondary" id="pdfLicenses">'+tr('लाइसेन्स डाउनलोड','Download license notices')+'</button></details>';
+return '<label for="pdfMode">'+tr('काम छान्नुहोस्','Choose operation')+'</label><select id="pdfMode"><option value="merge">'+tr('PDF जोड्ने','Merge PDFs')+'</option><option value="extract">'+tr('पृष्ठ दायरा छुट्याउने','Split / extract page range')+'</option><option value="rotate">'+tr('सबै पृष्ठ घुमाउने','Rotate all pages')+'</option><option value="reorder">'+tr('पृष्ठ छान्ने वा क्रम मिलाउने','Select / reorder pages')+'</option><option value="remove">'+tr('पृष्ठ हटाउने','Remove pages')+'</option></select><label for="pdfFiles">'+tr('नमुना PDF छान्नुहोस्','Select sample PDFs')+'</label><input id="pdfFiles" type="file" accept=".pdf,application/pdf" multiple><p class="muted" id="pdfFileSummary"></p><div id="pdfRange" hidden><label for="pdfStart">'+tr('पहिलो पृष्ठ','First page')+'</label><input id="pdfStart" inputmode="numeric" value="1" maxlength="3"><label for="pdfEnd">'+tr('अन्तिम पृष्ठ','Last page')+'</label><input id="pdfEnd" inputmode="numeric" value="1" maxlength="3"></div><div id="pdfListRow" hidden><label for="pdfList">'+tr('पृष्ठ नम्बर (अल्पविरामले छुट्याउनुहोस्)','Page numbers (comma-separated)')+'</label><input id="pdfList" type="text" inputmode="text" maxlength="399" autocomplete="off" placeholder="3,1,2"><p class="muted" id="pdfListHint"></p></div><div id="pdfAngleRow" hidden><label for="pdfAngle">'+tr('घुमाउने कोण (घडीको दिशा)','Clockwise rotation')+'</label><select id="pdfAngle"><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div><p class="notice">'+tr('अधिकतम ८ फाइल, जम्मा १२ MB र १०० पृष्ठ। नमुना मात्र प्रयोग गर्नुहोस्। पासवर्ड, फारम, हस्ताक्षर र टिप्पणी भएका PDF समर्थित छैनन्। आउटपुटमा बुकमार्क वा मेटाडाटा हराउन सक्छ।','Up to 8 files, 12 MB total, 100 source pages. Use synthetic files only. Passwords, forms, signatures and annotations are unsupported. Output may omit bookmarks and metadata.')+'</p><div class="row"><button type="button" class="btn" id="pdfProcess">'+tr('PDF तयार गर्नुहोस्','Process PDF')+'</button><button type="button" class="btn secondary" id="pdfCancel" disabled>'+tr('रोक्नुहोस्','Cancel')+'</button><a class="btn secondary" id="pdfDownload" download="janataos-edited.pdf" hidden>'+tr('PDF डाउनलोड','Download PDF')+'</a></div><details><summary>'+tr('तेस्रो पक्षका लाइसेन्स','Third-party licenses')+'</summary><button type="button" class="btn secondary" id="pdfLicenses">'+tr('लाइसेन्स डाउनलोड','Download license notices')+'</button></details>';
 }
 function clearPdfEditor(){
  pdfEditorGeneration++;
@@ -150,26 +150,28 @@ function clearPdfEditor(){
  if(pdfEditorURL){URL.revokeObjectURL(pdfEditorURL);pdfEditorURL=null}
 }
 function pdfError(code){const m={
- selection:['मिल्ने फाइल संख्या छान्नुहोस्।','Choose two to eight PDFs to merge, or exactly one to extract or rotate.'],
+ selection:['मिल्ने फाइल संख्या छान्नुहोस्।','Choose two to eight PDFs to merge, or exactly one for other operations.'],
  limit:['फाइल वा पृष्ठ सीमा नाघ्यो।','File, page or output size limit exceeded.'],
  format:['PDF पढ्न सकिएन।','Could not read this PDF. Try a different valid sample.'],
  encrypted:['पासवर्ड सुरक्षित PDF समर्थित छैन।','Encrypted PDFs are not supported.'],
  interactive:['फारम, टिप्पणी वा सक्रिय सामग्री भएका PDF समर्थित छैनन्।','PDFs containing forms, annotations or active content are not supported.'],
  range:['मान्य पृष्ठ दायरा लेख्नुहोस्।','Enter a valid inclusive page range.'],
  angle:['मान्य कोण छान्नुहोस्।','Choose a supported rotation.'],
+ list:['मान्य, फरक पृष्ठ नम्बर लेख्नुहोस्; कम्तीमा एउटा पृष्ठ बाँकी हुनुपर्छ।','Enter distinct valid page numbers; at least one output page must remain.'],
  complex:['यो PDF धेरै जटिल छ।','This PDF is too complex for the preview.'],
  timeout:['समय सीमा नाघ्यो। सानो PDF प्रयास गर्नुहोस्।','Processing timed out. Try a smaller PDF.'],
  unavailable:['तयार गरिएको वेबसाइट वा अर्को ब्राउजर प्रयोग गर्नुहोस्।','Use the packaged preview in a browser supporting Web Workers.'],
  cancelled:['काम रोकियो।','Processing cancelled.']
  };return tr(...(m[code]||m.format))}
 function setupPdfEditor(){
- const reset=()=>{clearPdfEditor();$('pdfDownload').hidden=true;$('pdfProcess').disabled=false;$('pdfCancel').disabled=true;const mode=$('pdfMode').value;$('pdfRange').hidden=mode!=='extract';$('pdfAngleRow').hidden=mode!=='rotate';const files=[...$('pdfFiles').files];$('pdfFileSummary').textContent=files.length?files.map((f,i)=>(i+1)+'. '+f.name).join(' · '):tr('फाइल छानिएको छैन।','No files selected.');setResult(tr('फाइल र काम छान्नुहोस्।','Choose files and operation.'))};
- for(const id of ['pdfMode','pdfFiles','pdfAngle'])$(id).addEventListener('change',reset);for(const id of ['pdfStart','pdfEnd'])$(id).addEventListener('input',reset);
+ const reset=()=>{clearPdfEditor();$('pdfDownload').hidden=true;$('pdfProcess').disabled=false;$('pdfCancel').disabled=true;const mode=$('pdfMode').value;$('pdfRange').hidden=mode!=='extract';$('pdfAngleRow').hidden=mode!=='rotate';$('pdfListRow').hidden=!['reorder','remove'].includes(mode);$('pdfListHint').textContent=mode==='remove'?tr('हटाउनुपर्ने पृष्ठ लेख्नुहोस्; अरू पृष्ठको क्रम उस्तै रहन्छ।','Enter pages to remove; remaining pages keep their original order.'):tr('आउटपुटमा चाहिने पृष्ठ इच्छित क्रममा लेख्नुहोस्; नलेखेका पृष्ठ समावेश हुँदैनन्।','Enter desired pages in output order; omitted pages are excluded.');const files=[...$('pdfFiles').files];$('pdfFileSummary').textContent=files.length?files.map((f,i)=>(i+1)+'. '+f.name).join(' · '):tr('फाइल छानिएको छैन।','No files selected.');setResult(tr('फाइल र काम छान्नुहोस्।','Choose files and operation.'))};
+ for(const id of ['pdfMode','pdfFiles','pdfAngle'])$(id).addEventListener('change',reset);for(const id of ['pdfStart','pdfEnd','pdfList'])$(id).addEventListener('input',reset);
  $('pdfProcess').addEventListener('click',runPdfEditor);
  $('pdfCancel').addEventListener('click',()=>{reset();setResult(pdfError('cancelled'))});
  $('pdfLicenses').addEventListener('click',()=>{const s=$('pdfLicenseNotices').textContent;if(!s.startsWith('JANATAOS_'))downloadText(s,'janataos-pdf-licenses.txt')});
  reset();
 }
+function pdfPageList(raw){const value=raw.trim().replace(/[०-९]/g,c=>String(c.charCodeAt(0)-2406));if(!/^\d{1,3}(?:\s*,\s*\d{1,3})*$/.test(value))return null;const list=value.split(',').map(Number);return list.length<=100&&list.every(n=>Number.isInteger(n)&&n>=1&&n<=100)&&new Set(list).size===list.length?list:null}
 async function runPdfEditor(){
  clearPdfEditor();const generation=pdfEditorGeneration,mode=$('pdfMode').value,files=[...$('pdfFiles').files],result=$('result');
  const alive=()=>generation===pdfEditorGeneration&&$('result')===result;
@@ -177,7 +179,7 @@ async function runPdfEditor(){
  if(files.length<1||files.length>8||(mode==='merge'?files.length<2:files.length!==1))return setResult(pdfError('selection'),true);
  if(files.some(f=>f.size<8||(f.type&&f.type!=='application/pdf'))||files.reduce((n,f)=>n+f.size,0)>12*1024*1024)return setResult(pdfError('limit'),true);
  const digits=id=>{const v=$(id).value.trim().replace(/[०-९]/g,c=>String(c.charCodeAt(0)-2406));return /^\d{1,3}$/.test(v)?Number(v):NaN};
- const start=digits('pdfStart'),end=digits('pdfEnd'),angle=Number($('pdfAngle').value);
+ const start=digits('pdfStart'),end=digits('pdfEnd'),angle=Number($('pdfAngle').value),list=pdfPageList($('pdfList').value);if(['reorder','remove'].includes(mode)&&!list)return setResult(pdfError('list'),true);
  if(mode==='extract'&&(!Number.isInteger(start)||!Number.isInteger(end)||start<1||end<start||end>100))return setResult(pdfError('range'),true);
  $('pdfProcess').disabled=true;$('pdfCancel').disabled=false;setResult(tr('PDF प्रशोधन हुँदैछ…','Processing PDF…'));
  try{
@@ -192,12 +194,12 @@ async function runPdfEditor(){
     let timer;const finish=value=>{clearTimeout(timer);worker.terminate();URL.revokeObjectURL(url);if(pdfEditorScriptURL===url)pdfEditorScriptURL=null;if(pdfEditorWorker===worker)pdfEditorWorker=null;if(pdfEditorFinish===finish)pdfEditorFinish=null;resolve(value)};
     pdfEditorFinish=finish;timer=setTimeout(()=>finish({ok:false,code:'timeout'}),20000);
     worker.onmessage=e=>finish(e.data);worker.onerror=()=>finish({ok:false,code:'unavailable'});
-    worker.postMessage({mode,buffers,start,end,angle},buffers);
+    worker.postMessage({mode,buffers,start,end,angle,list},buffers);
   });
   if(!alive())return;
   if(!reply.ok){setResult(pdfError(reply.code),true);return}
   pdfEditorURL=URL.createObjectURL(new Blob([reply.bytes],{type:'application/pdf'}));
-  $('pdfDownload').href=pdfEditorURL;$('pdfDownload').download='janataos-'+({merge:'merged',extract:'extracted',rotate:'rotated'}[mode])+'.pdf';$('pdfDownload').hidden=false;
+  $('pdfDownload').href=pdfEditorURL;$('pdfDownload').download='janataos-'+({merge:'merged',extract:'extracted',rotate:'rotated',reorder:'reordered',remove:'removed'}[mode])+'.pdf';$('pdfDownload').hidden=false;
   setResult(tr('तयार पृष्ठ: ','Output pages: ')+reply.pages+' · '+(reply.bytes.byteLength/1024).toFixed(1)+' KB');
  }catch(err){if(alive())setResult(pdfError(err.message==='unavailable'?'unavailable':'format'),true)}
  finally{if(alive()){$('pdfProcess').disabled=false;$('pdfCancel').disabled=true}}

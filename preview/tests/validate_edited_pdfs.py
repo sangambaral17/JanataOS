@@ -10,6 +10,8 @@ with TemporaryDirectory() as temp:
         ("merged",2,[(255,0,0),(0,255,0)],0),
         ("extracted",1,[(0,255,0)],0),
         ("rotated",2,[(255,0,0),(0,255,0)],90),
+        ("reordered",2,[(0,255,0),(255,0,0)],0),
+        ("removed",1,[(0,255,0)],0),
     ]:
         pdf=root/f"janataos-{mode}.pdf"
         info=subprocess.check_output(["pdfinfo","-f","1","-l",str(count),str(pdf)],text=True)

@@ -30,8 +30,8 @@ function inspect(doc){
 }
 self.onmessage=async event=>{
  try{
-  const {mode,buffers,start,end,angle}=event.data;
-  if(!['merge','extract','rotate'].includes(mode)||!Array.isArray(buffers)||buffers.length<1||buffers.length>8||(mode==='merge'?buffers.length<2:buffers.length!==1))fail('selection');
+  const {mode,buffers,start,end,angle,list}=event.data;
+  if(!['merge','extract','rotate','reorder','remove'].includes(mode)||!Array.isArray(buffers)||buffers.length<1||buffers.length>8||(mode==='merge'?buffers.length<2:buffers.length!==1))fail('selection');
   let total=0;
   for(const buffer of buffers){
     if(!(buffer instanceof ArrayBuffer)||buffer.byteLength<8||(total+=buffer.byteLength)>LIMIT)fail('limit');
@@ -49,6 +49,11 @@ self.onmessage=async event=>{
       if(!Number.isInteger(start)||!Number.isInteger(end)||start<1||end<start||end>pages)fail('range');
       indices=indices.slice(start-1,end);
     }
+    if(['reorder','remove'].includes(mode)){
+      if(!Array.isArray(list)||list.length<1||list.length>MAX_PAGES||new Set(list).size!==list.length||list.some(n=>!Number.isInteger(n)||n<1||n>pages))fail('list');
+      indices=mode==='reorder'?list.map(n=>n-1):indices.filter(i=>!list.includes(i+1));
+      if(!indices.length)fail('list');
+    }
     if(mode==='rotate'&&![90,180,270].includes(angle))fail('angle');
     for(const page of await out.copyPages(doc,indices)){
       if(mode==='rotate')page.setRotation(degrees((page.getRotation().angle+angle+360)%360));
@@ -60,7 +65,7 @@ self.onmessage=async event=>{
   if(bytes.byteLength>24*1024*1024)fail('limit');
   self.postMessage({ok:true,pages:out.getPageCount(),bytes:bytes.buffer},[bytes.buffer]);
  }catch(err){
-  const codes=['selection','limit','format','encrypted','interactive','complex','range','angle'];
+  const codes=['selection','limit','format','encrypted','interactive','complex','range','angle','list'];
   self.postMessage({ok:false,code:codes.includes(err.message)?err.message:'format'});
  }
 };
