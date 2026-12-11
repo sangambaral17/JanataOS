@@ -25,3 +25,7 @@ Official documentation:
 - If failed, do not broaden access: roll back or unpublish the new candidate, not other UrjaOS sites.
 
 External blockers: official source verification, independent security/accessibility, physical-device and hazard/publication reviews remain open. Do not activate real live feeds, collect sensitive files, claim completeness or government endorsement.
+
+
+## Search-discovery launch increment
+Founder requested Kirtipur search visibility. Removed global noindex header for next qualified upload; added canonical root metadata, robots.txt, sitemap.xml, ten static bilingual source-linked directory pages under /kirtipur/, one static CSS file, noindex 404 page. Static directory uses system-font fallback (does not duplicate large embedded fonts), no JS or tracking. It links to interactive app and official sources, and preserves draft/historical limitations; root app still uses local hash routes. Directory pages are online-only and not in offline cache. New upload allowlist and checksum manifest include generated files. Submit sitemap in Google Search Console after actual live verification; no ranking guarantees. Prior noindex instructions and five-file upload list above are superseded by this increment. No deployment or DNS changes made. User-authorized search visibility is distinct from municipal endorsement or source certification.

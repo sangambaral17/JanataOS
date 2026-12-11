@@ -23,7 +23,8 @@ with sync_playwright() as p:
     assert response.headers.get("cache-control")=="no-cache"
     assert response.headers.get("x-content-type-options")=="nosniff"
     assert response.headers.get("referrer-policy")=="no-referrer"
-    assert response.headers.get("x-robots-tag")=="noindex, nofollow"
+    assert "noindex" not in response.headers.get("x-robots-tag","").lower()
+    assert page.locator('link[rel="canonical"]').get_attribute("href")=="https://janata.urjaos.com/"
     assert context.request.get(BASE+"index.html",max_redirects=0).status==308
     page.wait_for_function("!!navigator.serviceWorker.controller", timeout=30000)
     page.wait_for_function("document.querySelector('#pwaStatus').textContent.includes('Offline app shell ready')", timeout=10000)

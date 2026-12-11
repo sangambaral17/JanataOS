@@ -3,6 +3,7 @@
 import hashlib
 import json
 import shutil
+from build_directory import build_directory
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent
@@ -22,15 +23,17 @@ def build():
     DEST.mkdir(parents=True)
     for name in sorted(ASSETS):shutil.copyfile(SRC/name,DEST/name)
     shutil.copyfile(ROOT/"cloudflare"/"_headers",DEST/"_headers")
+    extra=build_directory(DEST)
     # No source, review notes, private snapshots, dependencies or repository metadata.
-    assert set(p.name for p in DEST.iterdir())==ASSETS|{"_headers"}
+    expected=ASSETS|{"_headers"}|extra
+    assert {p.relative_to(DEST).as_posix() for p in DEST.rglob("*") if p.is_file()}==expected
     assert all(digest(DEST/name)==checks[name] for name in ASSETS)
     manifest=json.loads((ROOT/"dist"/"release.json").read_text())
     (ROOT/"dist"/"cloudflare-upload-manifest.json").write_text(json.dumps({
         "schema":"janataos.cloudflare-upload.v1","target":"janata.urjaos.com",
         "scope":"public-testing-preview","commit":manifest.get("commit"),
-        "assets_sha256":{name:digest(DEST/name) for name in sorted(ASSETS|{"_headers"})},
+        "assets_sha256":{name:digest(DEST/name) for name in sorted(expected)},
         "deployment_verified":False
     },indent=2)+"\n")
-    print("PASS: Cloudflare upload contains only five allowlisted files; tested PWA asset bytes unchanged")
+    print("PASS: Cloudflare upload contains only allowlisted app and directory assets; tested PWA asset bytes unchanged")
 if __name__=="__main__":build()

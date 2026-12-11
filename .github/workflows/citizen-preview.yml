@@ -247,6 +247,7 @@ jobs:
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/preview/dist/pwa/ >/dev/null && break; sleep 0.2; done
           /tmp/janata-build-env/bin/python preview/tests/pwa_acceptance.py
           /tmp/janata-build-env/bin/python preview/tests/mobile_acceptance.py
+          /tmp/janata-build-env/bin/python preview/tests/directory_acceptance.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: JanataOS-hosted-PWA-candidate
