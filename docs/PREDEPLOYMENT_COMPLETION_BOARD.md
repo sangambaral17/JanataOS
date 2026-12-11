@@ -257,3 +257,8 @@ Prior finalization run 48744288783 all five jobs passed. New hosted hybrid defau
 
 - Selecting a nearby place by keyboard or pointer now moves focus to the populated destination selector, next to the distance, directions and service actions. A hosted browser case exercises keyboard selection, focus and the continued absence of map tile requests.
 - Qualified candidate `75a6fbe`: [run 48765439138](https://github.com/sangambaral17/JanataOS/actions/runs/48765439138) passed the Chromium, Firefox, WebKit, package and hosted PWA gates. Production was not updated.
+
+## Kirtipur map motion
+
+- Map markers, outlines and raster tiles now track the pointer together during drag. The viewport updates on release and keeps loaded overlapping tiles. New tiles fade in after loading and honor reduced-motion preferences. The pinned map view remains visible without an external request, and street tiles still require the existing opt-in.
+- Hosted regression exercises real pointer movement, tile reuse and the absence of requests during drag. Release qualification remains pending until CI passes.

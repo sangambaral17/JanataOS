@@ -124,6 +124,22 @@ with sync_playwright() as p:
     assert 1<=len(tile_requests)<=12
     assert page.locator("#ktMapTiles img").first.get_attribute("referrerpolicy")=="origin"
     assert all(u.startswith("https://tile.openstreetmap.org/14/") and u.endswith(".png") for u in tile_requests)
+    page.evaluate("""() => {
+        for (const tile of document.querySelectorAll('#ktMapTiles img')) tile.dataset.beforeDrag = '';
+    }""")
+    canvas = page.locator("#ktMapCanvas")
+    canvas.scroll_into_view_if_needed()
+    box = canvas.bounding_box()
+    x, y = box["x"] + 20, box["y"] + 20
+    request_count = len(tile_requests)
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(x + 36, y + 12, steps=4)
+    assert page.locator("#ktMapSurface").evaluate("el => el.style.transform").startswith("translate(")
+    assert len(tile_requests) == request_count
+    page.mouse.up()
+    assert page.locator("#ktMapSurface").evaluate("el => el.style.transform") == ""
+    assert page.locator("#ktMapTiles img[data-before-drag]").count() > 0
     page.locator("#ktMapOnline").click()
     assert page.locator("#ktMapTiles img").count()==0
     page.evaluate("go('home')")
