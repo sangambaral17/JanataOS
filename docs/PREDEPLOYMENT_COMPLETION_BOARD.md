@@ -206,3 +206,7 @@ Prior finalization run 48744288783 all five jobs passed. New hosted hybrid defau
 ## 2026-12-11 — J4 nearby-place candidate discovery
 - Pin/distance checkpoint `738f48f` [48753535352](https://github.com/sangambaral17/JanataOS/actions/runs/48753535352) passed all five jobs, initial shell 499,672/512,000 compressed bytes. Previous runner retry 48753259477 also passed all five.
 - Added offline top-five nearest mapped candidates by approximate straight-line distance, category filtering and direct selection for measurement. Not nearest confirmed operational service; no actual routing, GPS or new external dataset. Regression added; latest CI pending. External qualification gates remain.
+
+## 2026-12-11 — release gate reconciliation
+- Reconciled README and status against the verified Kirtipur candidate (run 48753535352). Replaced stale status pointers with qualified artifact links; retained historic status for provenance.
+- Made 500 KiB unique compressed initial hosted shell budget a blocking CI check rather than merely a diagnostic. No budget relaxation; full optional PDF offline payload excluded as before. No actual CDN/field performance claim. Remaining independent review and nationwide scope listed in STATUS.md. No production release.

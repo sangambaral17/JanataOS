@@ -30,4 +30,7 @@ def main():
     out=ROOT/"dist/performance-audit.json"
     out.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report,indent=2))
+    if not report['hosted_initial_shell_gzip_budget_met']:
+        raise SystemExit(f'FAIL: initial shell {initial} exceeds {budget} compressed bytes; hosted release blocked')
+    print(f'PASS: initial shell {initial}/{budget} compressed bytes')
 if __name__=="__main__":main()
