@@ -202,3 +202,7 @@ Prior finalization run 48744288783 all five jobs passed. New hosted hybrid defau
 
 ## 2026-12-11 — J4 pin-to-place measurement increment
 - Added local approximate straight-line measurement from citizen pin to mapped place candidates, with bilingual selection, recomputation on pin movement and reset/clear behavior. No new external requests or route/ETA claims. Added pointer selection regression. Prior pin run 48753259477 encountered WebKit runner apt installation failure (Microsoft repository HTTP 403 before browser execution); retry request was rejected while other jobs were running. Latest combined qualification pending.
+
+## 2026-12-11 — J4 nearby-place candidate discovery
+- Pin/distance checkpoint `738f48f` [48753535352](https://github.com/sangambaral17/JanataOS/actions/runs/48753535352) passed all five jobs, initial shell 499,672/512,000 compressed bytes. Previous runner retry 48753259477 also passed all five.
+- Added offline top-five nearest mapped candidates by approximate straight-line distance, category filtering and direct selection for measurement. Not nearest confirmed operational service; no actual routing, GPS or new external dataset. Regression added; latest CI pending. External qualification gates remain.
