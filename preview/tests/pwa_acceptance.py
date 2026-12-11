@@ -34,6 +34,26 @@ with sync_playwright() as p:
       return await Promise.all(names.map(async n => (await (await caches.open(n)).keys()).map(r=>r.url)));
     }""")
     assert len(entries) == 1 and set(entries[0]) == {BASE + n for n in ("index.html", "manifest.webmanifest", "icon.svg")}, entries
+    context.set_offline(True)
+    page.reload(wait_until="load")
+    page.locator("#language").click()
+    page.locator('#nav [data-go="tools"]').click()
+    page.locator('#view [data-go="tool:percent"]').click()
+    page.locator("#amount").fill("१०००")
+    page.locator("#rate").fill("१२.५")
+    assert "125.00" in page.locator("#result").inner_text()
+    page.locator('#nav [data-go="home"]').click()
+    page.locator("#q").fill("janma darta")
+    page.locator("#searchForm button").click()
+    assert page.locator('#view [data-go="kirtipur:kt-birth"]').count()
+    assert page.evaluate("localStorage.length===0 && sessionStorage.length===0 && !location.href.includes('janma')")
+    assert page.evaluate("async () => (await Promise.all((await caches.keys()).map(async n => (await (await caches.open(n)).keys()).length))).reduce((a,b)=>a+b,0)") == 3
+    assert all(method == "GET" and url.startswith((BASE, "blob:", "data:")) for method, url in requests), requests
+    context.close()
+    # Separate online-only context: request interception must not affect the offline service-worker test.
+    context=browser.new_context(service_workers="block")
+    page=context.new_page()
+    page.goto(BASE, wait_until="load")
     # Hosted-only opt-in: intercept raster requests with a synthetic transparent PNG.
     import base64
     pixel=base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jH2sAAAAASUVORK5CYII=")
@@ -54,21 +74,7 @@ with sync_playwright() as p:
     page.locator("#ktMapOnline").click()
     assert page.locator("#ktMapTiles img").count()==0
     page.evaluate("go('home')")
-    context.set_offline(True)
-    page.reload(wait_until="load")
-    page.locator("#language").click()
-    page.locator('#nav [data-go="tools"]').click()
-    page.locator('#view [data-go="tool:percent"]').click()
-    page.locator("#amount").fill("१०००")
-    page.locator("#rate").fill("१२.५")
-    assert "125.00" in page.locator("#result").inner_text()
-    page.locator('#nav [data-go="home"]').click()
-    page.locator("#q").fill("janma darta")
-    page.locator("#searchForm button").click()
-    assert page.locator('#view [data-go="kirtipur:kt-birth"]').count()
-    assert page.evaluate("localStorage.length===0 && sessionStorage.length===0 && !location.href.includes('janma')")
-    assert page.evaluate("async () => (await Promise.all((await caches.keys()).map(async n => (await (await caches.open(n)).keys()).length))).reduce((a,b)=>a+b,0)") == 3
-    assert all(method == "GET" and url.startswith((BASE, "blob:", "data:", "https://tile.openstreetmap.org/")) for method, url in requests), requests
+    assert page.evaluate("localStorage.length===0 && sessionStorage.length===0")
     context.close()
     browser.close()
 print("PASS: Hosted PWA manifest, integrity-bound shell, offline reload, calculator, search and storage scope (Chromium)")

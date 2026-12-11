@@ -17,3 +17,5 @@ Founder requested janata.urjaos.com. Separate Pages direct-upload project recomm
 
 
 Hosted-only map opt-in adds https://tile.openstreetmap.org to img-src and rehashes app; no connect-src allowance, no GPS, no external requests without user action; OSM image referrerPolicy origin, public tile usage policy and attribution linked, SW does not handle or retain external URLs. Browser cache follows provider response; no offline tile prefetch. Local standalone has only coordinate point view. Synthetic CI tile responses validate wiring but do not certify live tile availability. External directions open Google Maps with destination only. Pending CI.
+
+Map test correction: actual offline reload runs in a clean un-intercepted service-worker-enabled context. Synthetic raster interception now runs separately online with service workers blocked; no relaxation of production caching rules. New map and directory link regression gates pending.
