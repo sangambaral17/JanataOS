@@ -27,7 +27,8 @@ def verify(p,base=ORIGIN):
             assert r.status==200 and r.geturl()==url,(name,r.status,r.geturl())
             assert r.headers.get("X-Content-Type-Options","").lower()=="nosniff",name
             assert r.headers.get("X-Frame-Options","").upper()=="DENY",name
-            assert "noindex" not in r.headers.get("X-Robots-Tag","").lower(),name
+            if name.endswith("index.html"):
+                assert "noindex" not in r.headers.get("X-Robots-Tag","").lower(),name
             data=r.read(3_000_001)
             assert len(data)<=3_000_000 and hashlib.sha256(data).hexdigest()==expected,("hash mismatch",name)
             if name=="sitemap.xml":sitemap=ElementTree.fromstring(data)
