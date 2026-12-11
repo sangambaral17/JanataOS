@@ -2,10 +2,19 @@
 from pathlib import Path
 import hashlib
 import json
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
+from time import monotonic, sleep
 
 BASE = "http://127.0.0.1:8765/preview/dist/pwa/"
 root = Path("preview/dist/pwa")
+def wait_for(page, expression, timeout=30):
+    # Direct DevTools evaluation, not an in-page eval()-based predicate.
+    deadline = monotonic() + timeout
+    while monotonic() < deadline:
+        if page.evaluate(expression):
+            return
+        sleep(0.1)
+    raise AssertionError("Timed out waiting for: " + expression)
 for line in (root / "SHA256SUMS.txt").read_text().splitlines():
     expected, name = line.split("  ", 1)
     assert hashlib.sha256((root / name).read_bytes()).hexdigest() == expected
@@ -26,8 +35,8 @@ with sync_playwright() as p:
     assert "noindex" not in response.headers.get("x-robots-tag","").lower()
     assert page.locator('link[rel="canonical"]').get_attribute("href")=="https://janata.urjaos.com/"
     assert context.request.get(BASE+"index.html",max_redirects=0).status==308
-    page.wait_for_function("!!navigator.serviceWorker.controller", timeout=30000)
-    page.wait_for_function("document.querySelector('#pwaStatus').textContent.includes('Offline app shell ready')", timeout=10000)
+    wait_for(page, "() => Boolean(navigator.serviceWorker.controller)")
+    expect(page.locator("#pwaStatus")).to_contain_text("Offline app shell ready", timeout=10000)
     assert page.evaluate("document.documentElement.lang") == "ne"
     entries = page.evaluate("""async () => {
       const names = await caches.keys();
@@ -66,8 +75,8 @@ with sync_playwright() as p:
     assert page.locator("#ktMapTiles img").count()==0
     assert not tile_requests
     page.locator("#ktMapOnline").click()
-    page.wait_for_function("document.querySelectorAll('#ktMapTiles img').length > 0")
-    page.wait_for_function("Array.from(document.querySelectorAll('#ktMapTiles img')).every(i=>i.complete)")
+    page.locator("#ktMapTiles img").first.wait_for(state="attached")
+    wait_for(page, "() => Array.from(document.querySelectorAll('#ktMapTiles img')).every(i=>i.complete)")
     assert 1<=len(tile_requests)<=12
     assert page.locator("#ktMapTiles img").first.get_attribute("referrerpolicy")=="origin"
     assert all(u.startswith("https://tile.openstreetmap.org/14/") and u.endswith(".png") for u in tile_requests)
