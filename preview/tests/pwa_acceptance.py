@@ -74,6 +74,32 @@ with sync_playwright() as p:
     page.evaluate("go('kirtipur:map')")
     assert page.locator("#ktMapTiles img").count()==0
     assert not tile_requests
+    # Hosted default is hybrid, but no external requests until explicit opt-in.
+    assert page.locator("#ktMapMode").input_value()=="hybrid"
+    imagery_requests=[]
+    def imagery(route):
+        imagery_requests.append(route.request.url)
+        route.fulfill(status=200,content_type="image/png",body=pixel)
+    context.route("https://tiles.maps.eox.at/**",imagery)
+    page.locator("#ktMapOnline").click()
+    page.locator("#ktMapTiles img").first.wait_for(state="attached")
+    wait_for(page, "() => Array.from(document.querySelectorAll('#ktMapTiles img')).every(i=>i.complete)")
+    assert not tile_requests and 2<=len(imagery_requests)<=24
+    assert page.locator('#ktMapTiles [data-layer="imagery"]').count()>0
+    assert page.locator('#ktMapTiles [data-layer="labels"]').count()>0
+    assert page.locator("#ktMapImageryCredit").is_visible()
+    assert any("s2cloudless-2025_3857" in u for u in imagery_requests)
+    assert any("overlay_bright_3857" in u for u in imagery_requests)
+    page.locator("#ktMapMode").select_option("satellite")
+    assert page.locator('#ktMapTiles [data-layer="labels"]').count()==0
+    page.locator("#ktMapPlus").click()
+    assert "native zoom 14" in page.locator("#ktMapStatus").inner_text() or "१४" in page.locator("#ktMapStatus").inner_text()
+    assert all("/default/g/14/" in u or "/default/g/13/" in u for u in imagery_requests)
+    page.locator("#ktMapOnline").click()
+    assert page.locator("#ktMapTiles img").count()==0
+    page.locator("#ktMapMode").select_option("street")
+    page.locator("#ktMapReset").click()
+    assert not tile_requests
     page.locator("#ktMapOnline").click()
     page.locator("#ktMapTiles img").first.wait_for(state="attached")
     wait_for(page, "() => Array.from(document.querySelectorAll('#ktMapTiles img')).every(i=>i.complete)")
