@@ -187,3 +187,7 @@ Prior finalization run 48744288783 all five jobs passed. New hosted hybrid defau
 ## 2026-12-11 — J5 calendar and performance gate
 - Previous bandwidth checkpoint `8c74b33` [48749876645](https://github.com/sangambaral17/JanataOS/actions/runs/48749876645) passed all five jobs. Hosted initial-shell unique compressed bytes 496,486 / 512,000 (pass); optional complete offline assets 704,127 (not within initial-shell budget; explicitly user-initiated PDF download). Actual CDN transfer and field performance not measured.
 - Added bilingual, offline BS/AD date converter for BS 2081–2083 only using published calendar facts from pinned secondary-source table, clearly labeled and with source link. No extrapolation, independent primary review pending. Exhaustive supported-date roundtrip, invalid dates, digit and language tests added. Latest CI pending. No public deployment.
+
+## 2026-12-11 — J5 image editing extension
+- Previous calendar build `e8442c9` [48750469950](https://github.com/sangambaral17/JanataOS/actions/runs/48750469950) passed all five jobs. Primary calendar source review remains open.
+- Extended local image editor with directional crop alignment, clockwise 90/180/270-degree rotation, horizontal/vertical output mirroring and grayscale. Retains bounded decode, resize, original-format controls and stale output invalidation. Added actual output pixel and dimension assertions and bilingual settings regression. No official photo certification. New CI pending.
