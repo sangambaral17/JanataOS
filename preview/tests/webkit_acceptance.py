@@ -95,6 +95,11 @@ with sync_playwright() as p, TemporaryDirectory() as temp:
         citizen.locator("#ktEvidenceExport").click()
     download.value.save_as(Path(temp) / download.value.suggested_filename)
     subprocess.run([sys.executable, "preview/tests/validate_evidence_export.py", temp], check=True)
+    page.evaluate("window.prepareApplicationWorksheet()")
+    with page.expect_download() as download:
+        citizen.locator("#ktFormDownload").click()
+    download.value.save_as(Path(temp) / download.value.suggested_filename)
+    subprocess.run([sys.executable, "preview/tests/validate_application_worksheet.py", temp], check=True)
     # Tab from a fresh page to the skip link, then activate it.
     page.goto(BASE + "preview/dist/index.html", wait_until="load")
     page.keyboard.press("Tab")
