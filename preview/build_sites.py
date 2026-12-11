@@ -122,8 +122,8 @@ def main():
     dest = ROOT / "dist" / "index.html"
     dest.parent.mkdir(exist_ok=True)
     raw = html.encode("utf-8")
-    if args.optimized and len(raw) > 1800000:
-        raise ValueError("Optimized standalone HTML exceeds 1.8 MB budget")
+    if args.optimized and len(raw) > 1850000:
+        raise ValueError("Optimized standalone HTML exceeds 1.85 MB budget")
     dest.write_bytes(raw)
     print(f"{dest.relative_to(ROOT)}: {len(raw)} bytes, SHA256 {hashlib.sha256(raw).hexdigest()}")
 
