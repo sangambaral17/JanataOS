@@ -29,3 +29,7 @@ Rechecked official USGS GeoJSON summary usage (https://earthquake.usgs.gov/earth
 
 
 Actual response smoke candidate: preview/tests/usgs_live_smoke.py and separate one-request workflow. Trigger limited to changes to smoke test/workflow on preview branch; no cron, no secret, no public event data or raw snapshots, temporary restricted runner directory cleaned after execution. Hard 60-second process cap. Success only establishes provider response compatibility and private handling at test time. Publication remains false pending independent rights and hazard-information review. Actual result pending. Official data usage guidance rechecked 2026-12-11; contributor restrictions remain possible.
+
+
+### Actual one-request smoke result
+Workflow https://github.com/sangambaral17/JanataOS/actions/runs/48711285862 at b9c105bc5b7641505b7ce8944597f67d8dbf4d20 completed successfully. Log: actual provider response validated privately; expiry and non-publication enforced; temporary files removed. This resolves actual connectivity/schema smoke at one test time, not availability SLA, ongoing feed qualification, publisher rights, Nepal coverage or hazard-information approval. No actual event values published, no polling schedule enabled.
