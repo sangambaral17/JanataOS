@@ -43,9 +43,24 @@ def build_directory(dest):
             if not pending:
                 body+='<h3>कहाँ जाने? / Where to start?</h3><p>'+e(r["office"][0])+'</p><p lang="en">'+e(r["office"][1])+'</p>'
             else:body+='<p>'+e(r["descNe"])+'</p><p lang="en">'+e(r["descEn"])+'</p>'
+            if not pending:body+='<p>'+link("/kirtipur/service/"+r["id"][3:]+"/","पूरा मार्गदर्शन / Full guide")+'</p>'
             body+=app(r["dest"],"तयारी र विवरण / Preparation and details")+'<p>'+link(r["url"],"मूल आधिकारिक स्रोत / Original official source")+'</p></article>'
         body+='</div>'
         emit("/kirtipur/"+ident+"/",ne+" | Kirtipur "+en+" — JanataOS","कीर्तिपुर: "+ne+". "+en+" in Kirtipur: draft guides and official source referrals.",body)
+    for r in pack["guides"]:
+        category=next(group for group in groups if group[0]==r["category"])
+        path="/kirtipur/service/"+r["id"][3:]+"/"
+        body='<p>'+link("/kirtipur/"+category[0]+"/","← "+category[1]+" / "+category[2])+'</p><h1>'+bilingual(r["ne"],r["en"])+'</h1><p>कीर्तिपुर सेवा मार्गदर्शन / Kirtipur service guide</p>'+WARN
+        body+='<p class="tag">'+("पुरानो स्रोत / Historical source" if r["evidence"]=="historical_municipal" else "प्रारम्भिक मार्गदर्शन / Draft guide")+'</p>'
+        def pair_block(ne,en,pair):
+            return '<section class="card"><h2>'+bilingual(ne,en)+'</h2><p>'+e(pair[0])+'</p><p lang="en">'+e(pair[1])+'</p></section>'
+        body+=app(r["dest"],"अन्तरक्रियात्मक तयारी सूची / Open interactive checklist")
+        body+='<div class="grid">'+pair_block("कहाँ जाने?","Where to start?",r["office"])+pair_block("को जाने?","Who should go?",r["who"])+'</div>'
+        body+='<section class="card"><h2>तयारीका कागजात / Preparation documents</h2><p>प्रकाशित मार्गदर्शनबाट; हालको सूची पुष्टि गर्नुहोस्। / From published guidance; confirm current requirements.</p><ul>'+''.join('<li>'+bilingual(*item)+'</li>' for item in r["docs"])+'</ul></section>'
+        body+='<div class="grid">'+pair_block("प्रकाशित शुल्क जानकारी","Published fee guidance",r["fee"])+pair_block("प्रकाशित समय जानकारी","Published time guidance",r["time"])+'</div>'
+        body+=pair_block("ध्यान दिनुहोस्","Important note",r["note"])
+        body+='<section class="card"><h2>मूल स्रोत र पुष्टि / Source and confirmation</h2><p>'+link(r["url"],"आधिकारिक मूल स्रोत / Original official source")+'</p><p>'+link("/kirtipur/wards/","वडा सम्पर्क / Ward contacts")+'</p>'+app("kirtipur:fee-help","प्रकाशित दर र शुल्क पुष्टि / Fee confirmation")+app(r["dest"],"तयारी सूची / Checklist")+'</section>'
+        emit(path,r["ne"]+" | "+r["en"]+" in Kirtipur — JanataOS",r["ne"]+" — कीर्तिपुरमा तयारी र मूल स्रोत। "+r["en"]+" in Kirtipur: draft preparation guide; confirm current requirements.",body)
     wards='<h1>कीर्तिपुर वडा कार्यालय सम्पर्क <span lang="en">Kirtipur ward office contacts</span></h1>'+WARN+'<p>प्रकाशित सम्पर्क मात्र। टोलको नाम वडा सीमा प्रमाण होइन। / Published contact details only. Place labels are not ward boundaries.</p><div class="grid">'
     for n,email,source,ne,en in pack["wards"]:
         wards+='<article class="card"><h2>वडा '+str(n)+' / Ward '+str(n)+'</h2><p>'+link("mailto:"+email,email)+'</p><p>'+ (bilingual(ne,en) if ne and en else "ठेगाना पुष्टि बाँकी / Address unconfirmed")+'</p>'+link(source,"आधिकारिक स्रोत / Official source")+'</article>'
@@ -56,6 +71,6 @@ def build_directory(dest):
     put("sitemap.xml",tostring(root,encoding="unicode"))
     put("robots.txt","User-agent: *\nAllow: /\nSitemap: "+ORIGIN+"/sitemap.xml\n")
     put("404.html",page("पृष्ठ भेटिएन | Page not found — JanataOS","Page not found.","/404.html","<h1>पृष्ठ भेटिएन / Page not found</h1><p>"+link("/kirtipur/","कीर्तिपुर सेवा / Kirtipur services")+"</p>",True))
-    assert len(urls)==11 and len(records)==44
-    print("PASS: 11 canonical URLs (app + directory + 8 topics + wards), 44 service entries; no generated current-rule claims")
+    assert len(urls)==52 and len(records)==44
+    print("PASS: 52 canonical URLs, including 41 substantive draft service pages, 44 service references; no generated current-rule claims")
     return files
