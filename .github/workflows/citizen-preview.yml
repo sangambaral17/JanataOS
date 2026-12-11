@@ -295,6 +295,7 @@ jobs:
           python3 preview/tests/validate_review_packet.py
           python3 preview/build_review_packet.py
           python3 preview/tests/validate_usgs_candidate.py
+          python3 preview/tests/validate_weather_candidate.py
           python3 preview/tests/validate_release_manifest.py
           python3 preview/release_manifest.py \
             "${{ needs.chromium.outputs.html_sha256 }}" \
