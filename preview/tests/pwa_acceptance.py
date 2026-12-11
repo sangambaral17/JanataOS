@@ -140,9 +140,13 @@ with sync_playwright() as p:
     assert page.evaluate("ktGpsFollow")
     page.locator("#ktGpsFollow").uncheck()
     assert page.locator("#ktNearestRows [data-nearest-id]").count()==5
+    expect(page.locator("#ktNearestAccuracy")).to_contain_text("Ranges reflect device accuracy only")
+    assert " – " in page.locator("#ktNearestRows [data-nearest-id]").first.inner_text()
     assert page.locator("#ktMapTiles img").count()==0 and before==(len(tile_requests),len(imagery_requests))
     page.locator("#ktManualDestination").select_option("municipality")
     assert "origin=27.6705,85.28" in page.locator('#ktManualRoute a[href*="origin="]').get_attribute("href")
+    expect(page.locator("#ktManualDistance")).to_contain_text(" – ")
+    expect(page.locator("#ktManualRoute")).to_contain_text("Opening this link sends both points to Google Maps.")
     context.set_geolocation({"latitude":27.671,"longitude":85.281,"accuracy":12})
     try:
         expect(page.locator("#ktManualStatus")).to_contain_text("27.671000, 85.281000",timeout=35000)
@@ -153,6 +157,7 @@ with sync_playwright() as p:
     assert page.locator("#ktGpsStop").is_disabled()
     assert page.evaluate("ktGpsWatch===null && ktGpsAccuracy===null && ktManualPin===null && !ktGpsFollow")
     assert page.locator("#ktGpsAccuracyRing").count()==0
+    expect(page.locator("#ktNearestAccuracy")).to_be_hidden()
     assert page.locator("#ktGpsFollow").is_disabled()
     context.set_geolocation({"latitude":0,"longitude":0,"accuracy":10})
     page.locator("#ktGpsStart").click()

@@ -239,3 +239,9 @@ Prior finalization run 48744288783 all five jobs passed. New hosted hybrid defau
 
 ## 2026-12-11 — fail-closed public imagery gate
 - Public hosted candidate defaults to OpenStreetMap street mode, retains GPS, candidate pins and indicative boundary, disables satellite/hybrid modes until use rights qualification, and removes EOX from allowed image origins. Packaging refuses imagery-enabled HTML. Public hosted tests now assert disabled modes and zero EOX requests; prior hybrid layer-plan regression remains. This is intentional feature restriction for launch, not completion of hybrid imagery licensing. No public deployment.
+
+## 2026-12-11 — live baseline and GPS distance ranges
+
+- Production root returned HTTPS 200 with Cloudflare response metadata and matched the rebuilt `0255ea5` hosted HTML SHA-256 `a91c37767f9af6d7d0d232d754fe469dbd91af3970c6f32ce91694f8badc2917`. Web manifest matched. The deployed service worker points to the same HTML hash but differs from the local rebuild in the Inter font digest and cache version. Exact CI artifact and physical-device acceptance remain open.
+- Kirtipur GPS nearby results and selected destinations show a straight-line distance range based on reported device accuracy. Candidate ordering may vary. The directions handoff identifies which points are shared with Google Maps. Manual pins retain a single straight-line estimate.
+- Local distance cases, locality validation, Cloudflare packaging and initial shell budget passed. Hosted browser regression added; CI acceptance required before release promotion. Authorization for hybrid imagery, official ward geometry, qualified road routing and travel estimates, current official records and live feeds remains open.
