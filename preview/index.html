@@ -323,7 +323,7 @@ async function runPdfEditor(){
   const payload=$('pdfWorkerPayload').textContent.trim();
   if(payload.startsWith('JANATAOS_')||typeof Worker!=='function')throw Error('unavailable');
   const buffers=[];for(const file of files){buffers.push(await file.arrayBuffer());if(!alive())return}
-  const workerBytes=Uint8Array.from(atob(payload),x=>x.charCodeAt(0));
+  const workerBytes=payload.startsWith('"')?new TextEncoder().encode(JSON.parse(payload)):Uint8Array.from(atob(payload),x=>x.charCodeAt(0));
   const url=URL.createObjectURL(new Blob([workerBytes],{type:'text/javascript'}));
   pdfEditorScriptURL=url;let worker;try{worker=new Worker(url)}catch(err){URL.revokeObjectURL(url);pdfEditorScriptURL=null;throw err}
   pdfEditorWorker=worker;
@@ -578,7 +578,7 @@ function ktChecklist(g){if(typeof g==='string')g=kirtipurGuides.find(e=>e.id===g
 /* J8 local issue preparation: no submission, no account, no geolocation or persistence. */
 const issueCategories=[['road','सडक र खाल्डाखुल्डी','Roads and potholes'],['waste','फोहोर व्यवस्थापन','Waste management'],['light','सडक बत्ती','Streetlights'],['drain','ढल र निकास','Drainage'],['water','सार्वजनिक खानेपानी','Public drinking water'],['infrastructure','सार्वजनिक पूर्वाधार','Public infrastructure'],['access','पहुँच समस्या','Accessibility'],['information','गलत सार्वजनिक जानकारी','Incorrect public information']];
 let issueDraft={category:'',place:'',description:'',consent:false};
-const issueEntry={id:'kt-issue',dest:'kirtipur:issue',icon:'!',ne:'स्थानीय समस्या विवरण तयार गर्नुहोस्',en:'Prepare a local issue report',descNe:'सडक, फोहोर र अन्य सार्वजनिक समस्या विवरण आफ्नै उपकरणमा तयार गर्नुहोस्।',descEn:'Prepare a local report about roads, waste and other public problems on your device.',keywords:'report complaint problem pothole road waste drainage water streetlight gुनासो gunaso samasya सडक खाल्डो फोहोर समस्या गुनासो ढल बत्ती'};
+const issueEntry={id:'kt-issue',dest:'kirtipur:issue',icon:'!',ne:'स्थानीय समस्या विवरण तयार गर्नुहोस्',en:'Prepare a local issue report',descNe:'सडक, फोहोर र अन्य सार्वजनिक समस्या विवरण आफ्नै उपकरणमा तयार गर्नुहोस्।',descEn:'Prepare a local report about roads, waste and other public problems on your device.',keywords:'report complaint problem pothole road waste drainage water streetlight gunaso samasya सडक खाल्डो फोहोर समस्या गुनासो ढल बत्ती'};
 function issueReport(d){
  const category=issueCategories.find(c=>c[0]===d.category),place=d.place?ktMapPlaces().find(p=>p.id===d.place):null;
  const description=String(d.description||'').trim();
