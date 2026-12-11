@@ -232,3 +232,7 @@ Prior finalization run 48744288783 all five jobs passed. New hosted hybrid defau
 ## 2026-12-11 — release consolidation and local service handoff
 - Indicative municipality checkpoint ab6d001 [48759666668](https://github.com/sangambaral17/JanataOS/actions/runs/48759666668) passed all five jobs, including hosted initial shell 509,249/512,000 compressed bytes. Updated README and STATUS with qualified artifacts and actual GPS/Preeti/geometry scope.
 - Added dashed straight-line pin-to-destination measurement overlay (explicitly not a route), direct destination official-source and service guide links alongside existing external directions. Measurement clears with pin and updates when view changes. No new network source or road ETA claim. New CI pending. Authoritative jurisdiction, transport/road data, live feeds, field QA and municipal review remain open; no release or deployment approval.
+
+## 2026-12-11 — public-pilot stabilization
+- Run 48761031897: three standalone browser gates and package passed; hosted gate failed due to ambiguous locator after adding an official source link. Initial shell 509,531/512,000 bytes passed. Corrected locator to target the origin-bearing directions link.
+- Hardened GPS cleanup on restart/stop/pagehide and cleared selected destination/category with location state; added hosted denied-permission/manual fallback and cleared measurement checks. Latest qualification pending. No public deployment yet; pilot remains independent and unverified data labelled.

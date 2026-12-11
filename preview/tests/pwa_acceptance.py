@@ -169,7 +169,7 @@ with sync_playwright() as p:
     assert page.locator("#ktNearestRows [data-nearest-id]").count()==5
     assert page.locator("#ktMapTiles img").count()==0 and before==(len(tile_requests),len(imagery_requests))
     page.locator("#ktManualDestination").select_option("municipality")
-    assert "origin=27.6705,85.28" in page.locator("#ktManualRoute a").get_attribute("href")
+    assert "origin=27.6705,85.28" in page.locator('#ktManualRoute a[href*="origin="]').get_attribute("href")
     context.set_geolocation({"latitude":27.671,"longitude":85.281,"accuracy":12})
     try:
         expect(page.locator("#ktManualStatus")).to_contain_text("27.671000, 85.281000",timeout=35000)
@@ -185,8 +185,27 @@ with sync_playwright() as p:
     page.locator("#ktGpsStart").click()
     expect(page.locator("#ktGpsStatus")).to_contain_text("outside the supported Kirtipur map extent",timeout=20000)
     assert page.locator("#ktManualMarker").count()==0
+    assert page.locator("#ktMeasureLayer line").count()==0
+    assert page.locator("#ktManualRoute a[href*='origin=']").count()==0
+    assert page.locator("#ktManualDestination").input_value()==""
     page.evaluate("go('home')")
     assert page.evaluate("localStorage.length===0 && sessionStorage.length===0")
+    # Synthetic permission denial: exercise the actual browser permission policy.
+    context.close()
+    context=browser.new_context(service_workers="block")
+    page=context.new_page()
+    page.goto(BASE,wait_until="load")
+    page.locator("#language").click()
+    session=context.new_cdp_session(page)
+    session.send("Browser.setPermission",{"permission":{"name":"geolocation"},"setting":"denied","origin":BASE.split("/preview/")[0]})
+    page.locator('[data-location-start="1"]').click()
+    expect(page.locator("#ktGpsStatus")).to_contain_text("Location permission denied",timeout=15000)
+    assert page.locator("#ktManualMarker").count()==0
+    assert page.locator("#ktGpsStop").is_disabled()
+    page.locator("#ktManualPanel summary").click()
+    page.locator("#ktManualCentre").click()
+    assert page.locator("#ktManualMarker").count()==1
+    assert page.evaluate("ktGpsWatch===null && localStorage.length===0 && sessionStorage.length===0")
     context.close()
     browser.close()
 print("PASS: Hosted PWA manifest, integrity-bound shell, offline reload, calculator, search and storage scope (Chromium)")
