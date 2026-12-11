@@ -71,6 +71,18 @@ window.prepareEditedPdf=async(mode)=>{
  return true;
 };
 await check('Worker PDF merge, extract and rotate preserve expected page counts',async()=>{for(const mode of ['merge','extract','rotate','reorder','remove'])await window.prepareEditedPdf(mode);fit()});
+await check('Structural PDF compression produces a smaller PDF or explicitly refuses no savings',async()=>{
+ const fixture=pdfFixture(Array(30).fill(red));setEdit('compress',[fixture]);let output;const original=w.URL.createObjectURL;
+ w.URL.createObjectURL=function(blob){if(blob.type==='application/pdf')output=blob;return original.call(w.URL,blob)};
+ try{await w.runPdfEditor()}finally{w.URL.createObjectURL=original}
+ assert(output&&output.size<fixture.length&&!$('pdfDownload').hidden,'Expected compressed synthetic PDF: '+result());
+ assert(new TextDecoder('latin1').decode(await output.arrayBuffer()).startsWith('%PDF-'));
+ assert(result().includes('Output pages: 30')&&result().includes('Size reduction:'));
+ setEdit('compress',[pdfFixture([red],true)]);await w.runPdfEditor();assert($('pdfDownload').hidden&&result().includes('annotations'));
+ setEdit('compress',[new Uint8Array(await output.arrayBuffer())]);await w.runPdfEditor();
+ if($('pdfDownload').hidden)assert(result().includes('could not be made smaller'),result());else assert(result().includes('Size reduction:'));
+ fit();
+});
 await check('Worker PDF rejects invalid ranges, malformed and interactive files',async()=>{setEdit('extract',[pdfFixture([red])]);input('pdfEnd','2');await w.runPdfEditor();assert($('pdfDownload').hidden&&result().includes('valid inclusive page range'));setEdit('rotate',['%PDF-invalid sample']);await w.runPdfEditor();assert($('pdfDownload').hidden&&$('result').classList.contains('error'));setEdit('rotate',[pdfFixture([red],true)]);await w.runPdfEditor();assert($('pdfDownload').hidden&&result().includes('annotations'));fit()});
 await check('PDF worker enforces page, file and input limits',async()=>{setEdit('merge',Array.from({length:9},()=>pdfFixture([red])));await w.runPdfEditor();assert($('pdfDownload').hidden&&result().includes('two to eight'));setEdit('rotate',[pdfFixture(Array(101).fill(red))]);await w.runPdfEditor();assert($('pdfDownload').hidden&&result().includes('limit exceeded'));setEdit('rotate',[new Uint8Array(12*1024*1024+1)]);await w.runPdfEditor();assert($('pdfDownload').hidden&&result().includes('limit exceeded'));setEdit('extract',[pdfFixture([red,green])]);input('pdfEnd','1e2');await w.runPdfEditor();assert($('pdfDownload').hidden&&result().includes('valid inclusive page range'));await window.prepareEditedPdf('extract');input('pdfEnd','1');assert($('pdfDownload').hidden);fit()});
 await check('PDF page selection and removal reject duplicates, bounds and empty output',async()=>{for(const [mode,list] of [['reorder','1,1'],['reorder','3'],['reorder','1,'],['remove','1,2'],['remove','0']]){setEdit(mode,[pdfFixture([red,green])]);input('pdfList',list);await w.runPdfEditor();assert($('pdfDownload').hidden&&result().includes('distinct valid page numbers'),mode+' '+list)}await window.prepareEditedPdf('reorder');input('pdfList','1');assert($('pdfDownload').hidden,'Stale output');fit()});

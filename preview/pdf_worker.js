@@ -31,7 +31,7 @@ function inspect(doc){
 self.onmessage=async event=>{
  try{
   const {mode,buffers,start,end,angle,list}=event.data;
-  if(!['merge','extract','rotate','reorder','remove'].includes(mode)||!Array.isArray(buffers)||buffers.length<1||buffers.length>8||(mode==='merge'?buffers.length<2:buffers.length!==1))fail('selection');
+  if(!['merge','extract','rotate','reorder','remove','compress'].includes(mode)||!Array.isArray(buffers)||buffers.length<1||buffers.length>8||(mode==='merge'?buffers.length<2:buffers.length!==1))fail('selection');
   let total=0;
   for(const buffer of buffers){
     if(!(buffer instanceof ArrayBuffer)||buffer.byteLength<8||(total+=buffer.byteLength)>LIMIT)fail('limit');
@@ -44,6 +44,14 @@ self.onmessage=async event=>{
     inspect(doc);
     const pages=doc.getPageCount();sourcePages+=pages;
     if(pages<1||sourcePages>MAX_PAGES)fail('limit');
+    if(mode==='compress'){
+      // Preserve the parsed document rather than rebuilding pages. Only compact PDF object
+      // serialization; no lossy image conversion, no active-content exceptions.
+      const bytes=await doc.save({useObjectStreams:true,addDefaultPage:false,updateFieldAppearances:false});
+      if(bytes.byteLength>=buffer.byteLength)fail('noSavings');
+      self.postMessage({ok:true,pages,bytes:bytes.buffer},[bytes.buffer]);
+      return;
+    }
     let indices=doc.getPageIndices();
     if(mode==='extract'){
       if(!Number.isInteger(start)||!Number.isInteger(end)||start<1||end<start||end>pages)fail('range');
@@ -65,7 +73,7 @@ self.onmessage=async event=>{
   if(bytes.byteLength>24*1024*1024)fail('limit');
   self.postMessage({ok:true,pages:out.getPageCount(),bytes:bytes.buffer},[bytes.buffer]);
  }catch(err){
-  const codes=['selection','limit','format','encrypted','interactive','complex','range','angle','list'];
+  const codes=['selection','limit','format','encrypted','interactive','complex','range','angle','list','noSavings'];
   self.postMessage({ok:false,code:codes.includes(err.message)?err.message:'format'});
  }
 };
