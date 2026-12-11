@@ -262,3 +262,4 @@ Prior finalization run 48744288783 all five jobs passed. New hosted hybrid defau
 
 - Map markers, outlines and raster tiles now track the pointer together during drag. The viewport updates on release and keeps loaded overlapping tiles. New tiles fade in after loading and honor reduced-motion preferences. The pinned map view remains visible without an external request, and street tiles still require the existing opt-in.
 - Hosted regression exercises real pointer movement, tile reuse and the absence of requests during drag. Release qualification remains pending until CI passes.
+- Qualified candidate `4ada45f`: [run 48766544708](https://github.com/sangambaral17/JanataOS/actions/runs/48766544708) passed all five gates, including hosted pointer and tile reuse acceptance. Initial compressed shell was 510,317 of 512,000 bytes locally. Production was not updated.
