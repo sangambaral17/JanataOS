@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 SRC=ROOT/"dist"/"pwa"
 DEST=ROOT/"dist"/"cloudflare-pages"
-ASSETS={"index.html","manifest.webmanifest","icon.svg","sw.js"}
+ASSETS={"index.html","manifest.webmanifest","icon.svg","sw.js","inter.woff2","noto-devanagari.woff2","pdf-engine.js"}
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def build():
     checks={}

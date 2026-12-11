@@ -347,7 +347,20 @@ async function runPdfEditor(){
   const payload=$('pdfWorkerPayload').textContent.trim();
   if(payload.startsWith('JANATAOS_')||typeof Worker!=='function')throw Error('unavailable');
   const buffers=[];for(const file of files){buffers.push(await file.arrayBuffer());if(!alive())return}
-  const workerBytes=payload.startsWith('"')?new TextEncoder().encode(JSON.parse(payload)):Uint8Array.from(atob(payload),x=>x.charCodeAt(0));
+  let workerBytes;
+  if(payload.startsWith('HOSTED_PDF_WORKER:')){
+   // Fixed, version-bound same-origin asset only. Never send document bytes.
+   const integrity=payload.slice('HOSTED_PDF_WORKER:'.length);
+   if(!/^sha256-[A-Za-z0-9+/]{43}=$/.test(integrity))throw Error('unavailable');
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+   try{
+    const response=await fetch('./pdf-engine.js',{integrity,credentials:'same-origin',redirect:'error',signal:controller.signal});
+    if(!response.ok)throw Error('unavailable');
+    workerBytes=new Uint8Array(await response.arrayBuffer());
+    if(!workerBytes.length||workerBytes.length>1024*1024)throw Error('unavailable');
+   }catch(err){throw Error('unavailable')}finally{clearTimeout(timer)}
+   if(!alive())return;
+  }else workerBytes=payload.startsWith('"')?new TextEncoder().encode(JSON.parse(payload)):Uint8Array.from(atob(payload),x=>x.charCodeAt(0));
   const url=URL.createObjectURL(new Blob([workerBytes],{type:'text/javascript'}));
   pdfEditorScriptURL=url;let worker;try{worker=new Worker(url)}catch(err){URL.revokeObjectURL(url);pdfEditorScriptURL=null;throw err}
   pdfEditorWorker=worker;

@@ -20,6 +20,34 @@ def once(text, old, new):
 def main():
     standalone = (ROOT / "dist" / "index.html").read_text(encoding="utf-8")
     html = standalone
+    # Hosted delivery separates heavy static resources; standalone remains self-contained.
+    external = {}
+    font_names = iter(("inter.woff2", "noto-devanagari.woff2"))
+    def split_font(match):
+        try:
+            name = next(font_names)
+        except StopIteration:
+            raise ValueError("Unexpected embedded font")
+        raw = base64.b64decode(match.group(1), validate=True)
+        if not raw.startswith(b"wOF2"):
+            raise ValueError("Expected optimized WOFF2 font")
+        external[name] = raw
+        return 'url("./' + name + '")'
+    html, font_count = re.subn(r'url\("data:font/woff2;base64,([A-Za-z0-9+/=]+)"\)', split_font, html)
+    if font_count != 2 or "data:font/" in html:
+        raise ValueError("Expected exactly two optimized fonts")
+    match = re.search(r'(<script type="text/plain" id="pdfWorkerPayload">)(.*?)(</script>)', html, re.DOTALL)
+    if not match:
+        raise ValueError("Missing PDF worker payload")
+    payload = match.group(2)
+    worker_bytes = json.loads(payload).encode("utf-8") if payload.startswith('"') else base64.b64decode(payload, validate=True)
+    if not 1000 < len(worker_bytes) <= 1024*1024:
+        raise ValueError("Unexpected PDF worker length")
+    external["pdf-engine.js"] = worker_bytes
+    integrity = "sha256-" + base64.b64encode(hashlib.sha256(worker_bytes).digest()).decode("ascii")
+    html = html[:match.start(2)] + "HOSTED_PDF_WORKER:" + integrity + html[match.end(2):]
+    html = once(html, "font-src data:", "font-src 'self'")
+    html = once(html, "connect-src 'none'", "connect-src 'self'")
     # Only the separately hosted variant permits same-origin worker, icon and manifest.
     html = once(html, "worker-src blob:", "worker-src 'self' blob:; manifest-src 'self'")
     html = once(html, "img-src blob: data:", "img-src 'self' blob: data: https://tile.openstreetmap.org https://tiles.maps.eox.at")
@@ -49,7 +77,7 @@ def main():
     icon = (ROOT.parent / "design" / "brand" / "letterform-color.svg").read_bytes()
     assets = {"index.html": html.encode("utf-8"),
               "manifest.webmanifest": (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8"),
-              "icon.svg": icon}
+              "icon.svg": icon, **external}
     hashes = {name: digest(raw) for name, raw in assets.items()}
     template = (ROOT / "pwa_sw.js").read_text(encoding="utf-8")
     version = digest(json.dumps({"assets": hashes, "worker_template": digest(template.encode("utf-8"))}, sort_keys=True).encode("utf-8"))

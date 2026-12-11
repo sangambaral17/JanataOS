@@ -42,7 +42,15 @@ with sync_playwright() as p:
       const names = await caches.keys();
       return await Promise.all(names.map(async n => (await (await caches.open(n)).keys()).map(r=>r.url)));
     }""")
-    assert len(entries) == 1 and set(entries[0]) == {BASE + n for n in ("index.html", "manifest.webmanifest", "icon.svg")}, entries
+    expected_assets=("index.html", "manifest.webmanifest", "icon.svg", "inter.woff2", "noto-devanagari.woff2", "pdf-engine.js")
+    assert len(entries) == 1 and set(entries[0]) == {BASE + n for n in expected_assets}, entries
+    assert page.evaluate("""async () => {
+        await document.fonts.ready;
+        return (await document.fonts.load('400 16px Inter','JanataOS')).length>0 &&
+            (await document.fonts.load('400 16px "Noto Sans Devanagari"','जनता')).length>0;
+    }""")
+    assert page.evaluate("document.querySelector('#pdfWorkerPayload').textContent.startsWith('HOSTED_PDF_WORKER:sha256-')")
+    assert "data:font/" not in (root/"index.html").read_text(encoding="utf-8")
     context.set_offline(True)
     page.reload(wait_until="load")
     page.locator("#language").click()
@@ -56,7 +64,23 @@ with sync_playwright() as p:
     page.locator("#searchForm button").click()
     assert page.locator('#view [data-go="kirtipur:kt-birth"]').count()
     assert page.evaluate("localStorage.length===0 && sessionStorage.length===0 && !location.href.includes('janma')")
-    assert page.evaluate("async () => (await Promise.all((await caches.keys()).map(async n => (await (await caches.open(n)).keys()).length))).reduce((a,b)=>a+b,0)") == 3
+    # The separate, integrity-bound PDF asset must also work after actual offline reload.
+    page.evaluate("""async () => {
+      go('tools');go('tool:pdf');
+      const c=document.createElement('canvas');c.width=32;c.height=16;
+      c.getContext('2d').fillRect(0,0,32,16);
+      const jpeg=await new Promise(r=>c.toBlob(r,'image/jpeg'));
+      const pdf=await jpegToPdf(jpeg,32,16);
+      const dt=new DataTransfer();
+      dt.items.add(new File([pdf],'sample1.pdf',{type:'application/pdf'}));
+      dt.items.add(new File([pdf],'sample2.pdf',{type:'application/pdf'}));
+      document.getElementById('pdfFiles').files=dt.files;
+      document.getElementById('pdfFiles').dispatchEvent(new Event('change'));
+      await runPdfEditor();
+    }""")
+    assert page.locator("#pdfDownload").is_visible()
+    assert "Output pages: 2" in page.locator("#result").inner_text()
+    assert page.evaluate("async () => (await Promise.all((await caches.keys()).map(async n => (await (await caches.open(n)).keys()).length))).reduce((a,b)=>a+b,0)") == len(expected_assets)
     assert all(method == "GET" and url.startswith((BASE, "blob:", "data:")) for method, url in requests), requests
     context.close()
     # Separate online-only context: request interception must not affect the offline service-worker test.

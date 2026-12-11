@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure build payloads, not field Core Web Vitals or actual CDN compression."""
+"""Measure deterministic build payloads, not actual CDN or field Core Web Vitals."""
 import gzip
 import hashlib
 import json
@@ -11,12 +11,21 @@ def measure(path):
             "sha256":hashlib.sha256(raw).hexdigest()}
 def main():
     standalone=measure(ROOT/"dist/index.html")
-    hosted=measure(ROOT/"dist/pwa/index.html")
+    names=("index.html","inter.woff2","noto-devanagari.woff2","manifest.webmanifest","icon.svg","sw.js","pdf-engine.js")
+    assets={name:measure(ROOT/"dist/pwa"/name) for name in names}
+    hosted=assets["index.html"]
     budget=500*1024
-    report={"schema":"janataos.performance_audit.v1","standalone":standalone,"hosted_html":hosted,
+    initial=sum(a["gzip_9_bytes"] for n,a in assets.items() if n!="pdf-engine.js")
+    offline=sum(a["gzip_9_bytes"] for a in assets.values())
+    report={"schema":"janataos.performance_audit.v2","standalone":standalone,"hosted_html":hosted,
+            "hosted_assets":assets,
             "proposed_initial_shell_budget_bytes":budget,
             "hosted_html_gzip_budget_met":hosted["gzip_9_bytes"]<=budget,
-            "qualification":"Build-size diagnostic only. Does not measure actual transfer, PWA precache, latency, LCP, INP or CLS.",
+            "hosted_initial_shell_gzip_bytes":initial,
+            "hosted_initial_shell_gzip_budget_met":initial<=budget,
+            "hosted_offline_install_unique_asset_gzip_bytes":offline,
+            "hosted_offline_install_unique_asset_gzip_budget_met":offline<=budget,
+            "qualification":"Build-size diagnostic. Initial shell includes fonts, manifest, icon and service-worker script; excludes PDF engine, separately counted in offline installation. Automatic precache may transfer resources again; neither sum measures actual CDN transfer, latency, LCP, INP or CLS.",
             "field_performance_verified":False}
     out=ROOT/"dist/performance-audit.json"
     out.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
