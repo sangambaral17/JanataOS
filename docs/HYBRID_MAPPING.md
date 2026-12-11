@@ -26,3 +26,5 @@ Investigate OpenAerialMap (https://openaerialmap.org/) and municipal-authorized 
 
 ## Manual citizen pin — 2026-12-11
 Local transient map pin can be placed at the view centre using accessible controls, or picked on the canvas after explicit activation. Pan and place again to move it. User-selected points are separate from the verified/candidate directory inventory, limited to the pilot view bounds, never represented as ward boundaries or official locations. No GPS access, persistence or automatic external request. Optional local coordinate TXT and explicit external directions use the chosen coordinates. Reset clears the pin. Browser regression covers centre placement, movement, travel mode, bilingual retention and clearing; physical touch testing remains pending.
+
+Manual pin-to-place measurement: the citizen can choose any existing coordinate candidate and see approximate Haversine distance from their local pin. Missing coordinate records are excluded. It is not a routing or travel-time calculation; moving or clearing the pin updates/clears the result. Added synthetic canvas pointer selection and distance regression, not physical touch certification.

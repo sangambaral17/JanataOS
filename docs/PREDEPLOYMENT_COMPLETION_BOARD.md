@@ -199,3 +199,6 @@ Prior finalization run 48744288783 all five jobs passed. New hosted hybrid defau
 ## 2026-12-11 — J4 citizen map pin increment
 - Prior image and compressed-PDF qualification [48751768389](https://github.com/sangambaral17/JanataOS/actions/runs/48751768389) passed all five jobs.
 - Added user-controlled manual map pin, centre placement, explicit canvas picking, movement by pan/replacement, local coordinate download and directions handoff. Kept pin distinct from public-source candidates, no GPS/persistence, no new provider or claimed boundaries. Browser regression added; CI pending. Human review, authoritative GIS and public release remain open.
+
+## 2026-12-11 — J4 pin-to-place measurement increment
+- Added local approximate straight-line measurement from citizen pin to mapped place candidates, with bilingual selection, recomputation on pin movement and reset/clear behavior. No new external requests or route/ETA claims. Added pointer selection regression. Prior pin run 48753259477 encountered WebKit runner apt installation failure (Microsoft repository HTTP 403 before browser execution); retry request was rejected while other jobs were running. Latest combined qualification pending.
