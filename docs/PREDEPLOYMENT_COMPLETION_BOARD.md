@@ -98,3 +98,28 @@ Scope: latest founder charter milestone numbering supersedes earlier bootstrap m
 | J11–J12 | P1 | Externally dependent / planned | Authorized Kirtipur pilot, then validated locality packs; no endorsement or nationwide coverage claim |
 
 Development branch development/j2-citizen-shell; draft PR https://github.com/sangambaral17/JanataOS/pull/4. Revised code/test checkpoint a30107fe2de1d2eece73e3a0ec40d92944c00cd7, Actions https://github.com/sangambaral17/JanataOS/actions/runs/48734407742 queued when inspected. No deployment or merge. JS parsing succeeded, not proof of runtime behavior. Local clone unavailable in this execution environment (DNS); rely on actual Actions evidence for full build and browser tests. No new data claims, network writes, dependencies or paid services introduced.
+
+## 2026-12-11 — J2 qualification and J4/J8 implementation increment
+
+- J2 shell checkpoint `b8abc34e7279930d197eb763c2354ca0b671bcf9`: run [48740865770](https://github.com/sangambaral17/JanataOS/actions/runs/48740865770), all five jobs successful (Chromium, Firefox, Linux WebKit, hosted PWA, packaging). Prior run 48734407742 resolved all in-page failures; WebKit download test had attempted a hidden legacy navigation item. Corrected test uses actual Services → National referrals navigation.
+- J2 individual service guides: paired office/checklist/fee/next-step panels on wide screens; single-column at smaller widths. Existing source and checklist IDs retained.
+- J4 map: filter-aware fit using existing coordinate candidates only; cluster action zooms to a candidate; no new location claims or tiles without explicit opt-in.
+- J8 citizen problem preparation: eight issue categories, optional existing public-place reference, bounded description, privacy acknowledgement, explicit local text export and official municipal contact referral. No transmission, GPS, persistence, complaint registration, tracking or government endorsement. Clear draft on exit; language change retains input but invalidates prior prepared output.
+- QA adds map fit and report validation cases, real report download byte/content checks in all three engines, and report route to mobile test matrix.
+- Expanded build 53b4f97 exceeded existing 1.90 MB raw optimized standalone HTML limit; build gate correctly stopped qualification. Packaging change 083fa8d uses an inert HTML-safe reversible JSON representation of the same checked PDF worker bytes when smaller than base64; validates round-trip byte identity, retains base64 compatibility and the original budget. No dependencies, network requests or vendor changes.
+- Latest code/build checkpoint `083fa8dac27bcbf1f77ad0aaac47fed5a3f80a1f`; [run 48741542304](https://github.com/sangambaral17/JanataOS/actions/runs/48741542304) pending when recorded. Do not infer new features are qualified from the previous J2 run. Live site/sitemap retrieval unavailable; public deployment not authorized. Current official municipal data, coordinates, ward boundaries, monitoring adapters, independent accessibility/physical-device review, authorized municipal administration and nationwide coverage remain open.
+
+| Requirement | Status | Next gate |
+|---|---|---|
+| J2 application shell | Software qualified at b8abc34 | Integration after latest branch acceptance |
+| J2 service detail refinement | Implemented, unqualified | Latest browser and mobile gate |
+| J3 source-backed citizen services | Partial | Verify remaining requirements, fees, times and municipality sources |
+| J4 advanced map | Fit/cluster implemented, unqualified | Browser tests, device usability, coordinate/boundary evidence |
+| J5 utilities | Existing qualified coverage | Additional tools and measured initial transfer budget |
+| J6 opportunities/benefits | Partial referrals | Authorized current listings and applicability verification |
+| J7 monitoring | Referral-only public scope | Qualified providers, freshness and publication review |
+| J8 local issue preparation | Implemented, unqualified | Actual export tests; official submission/admin expressly excluded |
+| J9/J10 | Partial / pending | Independent/manual tests, release and live verification |
+| J11/J12 | External dependency / planned | Municipal review and authorized pilot before expansion |
+
+No deployment, merge, repository visibility change, new external account or paid dependency in this increment.
