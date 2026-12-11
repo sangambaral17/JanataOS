@@ -1,0 +1,25 @@
+# J4 — Hybrid mapping qualification
+
+## Design and sources (11 December 2026)
+
+Hosted preview defaults to Hybrid; the citizen explicitly chooses to load online tiles. Street is still OpenStreetMap standard raster tiles. Satellite and Hybrid use the public EOX tile endpoint for the 2025 Sentinel-2 cloudless mosaic and its separate bright transparent overlay:
+
+- Provider documentation: https://cloudless.eox.at/documentation/usage
+- Terms and attribution: https://cloudless.eox.at/documentation/license and https://cloudless.eox.at/documentation/faq
+- Overlay description and credit: https://maps.eox.at/
+- OSM tile use: https://operations.osmfoundation.org/policies/tiles/
+- Tile templates: `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg` and `https://tiles.maps.eox.at/wmts/1.0.0/overlay_bright_3857/default/g/{z}/{y}/{x}.png`.
+
+Non-commercial pilot/testing only: EOxCloudless 2025 is CC BY-NC-SA 4.0 with visible provider and imagery-vintage attribution; provider documentation expressly excludes internal government use and commercial production on the free newer-vintage endpoint. Do not treat free citizen access as automatic commercial/government usage permission. Obtain written review for actual municipal adoption, or replace with a suitably licensed provider. No purchase or paid API authorized. Public endpoints have no SLA and may throttle. Do not proxy, bulk download or prefetch; only request the selected visible view. No service-worker imagery cache. No GPS, query text or documents sent to tile providers; tile coordinates and normal network/referrer data are sent after opt-in.
+
+## Technical implementation
+
+One Web Mercator view, consistent 768:512 aspect ratio. Separate ordered imagery/transparent overlay tiles and existing candidate pins; native imagery and overlay requests conservatively capped at zoom 14, scaled above native zoom (explicit status). Street tiles support up to existing zoom 18. The 2025 mosaic is approximately 10 m resolution, not roof/doorway detail, current live imagery or cadastral evidence. Existing 41 location records/19 coordinate candidates retained; no invented streets, points or boundaries. Search, fit, clustering, travel handoff, pan, zoom, offline geographic points, bilingual mode labels, scale and north indicator preserved/added. Failed tile loads report unavailable layers and keep directory usable; no false loaded claim. Standalone retains points only. Hosted preview CSP allows only the named tile origins in img-src; existing restrictions retained.
+
+## Qualification
+
+Actual two-request provider smoke: https://github.com/sangambaral17/JanataOS/actions/runs/48745249367 passed; one JPEG and one transparent PNG at Kirtipur z14 validated; no imagery retained or published. This does not establish complete coverage or ongoing availability. Tests exercise synthetic alignment and native zoom, hosted opt-in, layer switching, attribution and failed overlay with intact directory. Final code checkpoint `8868fc99e58c628aaea5c070d24d8589f098a032`; full workflow https://github.com/sangambaral17/JanataOS/actions/runs/48745540315 queued at record time. Prior complete baseline run 48744288783 remains rollback. No merge or production deployment authorized.
+
+## Higher resolution path
+
+Investigate OpenAerialMap (https://openaerialmap.org/) and municipal-authorized orthophotos, verify actual Kirtipur coverage, per-image licence, capture date, ground sampling distance, alignment, and permission before adding. Never reuse Google/Esri tile URLs without authorization, or imply 10 m imagery offers building-level accuracy. Official ward boundaries, coordinates and physical-device visual review remain open.
