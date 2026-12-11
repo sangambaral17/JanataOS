@@ -28,3 +28,13 @@ Track voluntary anonymous feedback only: ability to find the right service, unde
 
 ## Contact
 Founder: Sangam Baral. Proposed pilot conversation only; this document has not been sent or accepted by the municipality.
+
+## Operational pilot handover — 11 December 2026
+
+The generated municipal review packet now includes 104 document-page assignments, 44 service assignments, ten ward verification records, seven dated publication reviews and twelve proposed sign-off gates. All remain unsigned. Reviewers must supply the actual authority, evidence and decision; the software cannot approve its own source data.
+
+The proposed demonstration covers bilingual birth/citizenship search, ward map, fee comparison, target-size photo compression, PDF tools, assistance/opportunity referrals, issue-report export and offline use. Use synthetic documents and consenting volunteers. Do not collect personal identity documents or private GPS. Designate source correction and escalation owners before any approved pilot.
+
+For release, retain the exact qualified Cloudflare upload ZIP and matching integrity manifest, confirm authorized deployment, and verify live bytes with `python3 preview/verify_live.py <manifest>`. The current Kirtipur locality pack is intentionally locality-specific; additional municipalities require authoritative local source allowlists, stable route namespaces, ward coverage, provenance, translation and independent review. No placeholder data or nationwide coverage claim. Submit the sitemap through an authorized search-console owner after verified deployment; no search ranking is guaranteed.
+
+Private USGS and Open-Meteo technical smoke tests passed; no live monitoring values are published. Confirm operating terms, coverage, freshness and independent hazard/model interpretation before public activation.
