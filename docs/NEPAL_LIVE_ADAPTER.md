@@ -48,3 +48,6 @@ python3 preview/monitoring/weather_candidate.py --private-dir "$HOME/janataos-pr
 ```
 
 Synthetic validation (15 invalid fixtures, freshness, no-network status, retention and expiry) is wired into the normal package gate. Actual response smoke and independent provider/coverage review remain pending. Public Nepal Live continues to link the five official Nepal sources; topic routes and limitations are visible without publishing private values. Weather candidate may require schema adjustments after an actual response; no representation of current weather is made.
+
+### Actual weather-model smoke result — 2026-12-11
+One-request run [48743994624](https://github.com/sangambaral17/JanataOS/actions/runs/48743994624) passed at commit `4ed8ae8d1d1299367063c4164d73cd3bb10ac376`. Log confirms actual response normalized, publication disabled and temporary snapshot removed. Non-commercial endpoint terms rechecked at https://open-meteo.com/en/terms and https://open-meteo.com/. Data licence permits reuse with attribution; free API endpoint is non-commercial and no uptime is guaranteed. Actual compatibility at one time is not a production SLA. No public display, polling, or recurring job enabled. Rights/operational review and independent model-use review remain required.
