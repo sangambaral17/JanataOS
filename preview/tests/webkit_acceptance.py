@@ -44,7 +44,9 @@ with sync_playwright() as p, TemporaryDirectory() as temp:
     pdf = Path(temp) / download.value.suggested_filename
     download.value.save_as(pdf)
     subprocess.run([sys.executable, "preview/tests/validate_image_pdf.py", str(pdf)], check=True)
-    citizen.locator('#nav [data-go="sewa"]').click()
+    # National referrals now live under Citizen Services, with contextual navigation.
+    citizen.locator('#nav .shell-primary [data-go="kirtipur"]').click()
+    citizen.locator('#shellTabs [data-go="sewa"]').click()
     citizen.locator('#record-birth').locator('..').locator('summary').click()
     citizen.locator('#prep-birth-0').check()
     with page.expect_download() as download:
