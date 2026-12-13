@@ -22,5 +22,7 @@ class Handler(SimpleHTTPRequestHandler):
                 if line.strip():
                     key,value=line.strip().split(":",1)
                     self.send_header(key,value.strip())
+        if urlsplit(self.path).path.endswith("/icon.svg"):
+            self.send_header("X-Robots-Tag","noindex, nofollow")
         super().end_headers()
 if __name__=="__main__":ThreadingHTTPServer(("127.0.0.1",8765),Handler).serve_forever()

@@ -42,10 +42,54 @@ def build(dest):
         "No citizen identifiers or private cases. Do not upload reviewer notes to the public app. "
         "Completed review is not automatically imported; independent signoff and versioned content changes are required.\n",
         encoding="utf-8")
-    files = ["page-review.csv", "service-review.csv", "README.txt"]
+    wards = [{"ward": n, "published_email": email, "source_url": url,
+              "current_verified": "false", "review_status": "unreviewed",
+              "confirmed_contact": "", "office_address": "", "latitude": "", "longitude": "",
+              "coordinate_source": "", "boundary_source": "", "accessibility": "", "review_notes": ""}
+             for n,email,url,_,_ in pack["wards"]]
+    publications = [{"publication_id": e["id"], "title_ne": e["ne"], "title_en": e["en"],
+                     "posted": e["posted"], "source_url": e["url"], "current_verified": "false",
+                     "review_status": "unreviewed", "current_authority_url": "", "deadline": "",
+                     "applicability": "", "review_notes": ""} for e in pack["resources"]]
+    gates = [
+        ("P01","Founder","Confirm release scope and explicit production authorization"),
+        ("P02","Municipal focal point","Confirm current citizen charter, service inventory and official links"),
+        ("P03","Municipal revenue office","Confirm applicable fee schedules, amendments, exceptions and units"),
+        ("P04","Ward representatives","Confirm all ten ward contacts, entrances and accessibility"),
+        ("P05","GIS reviewer","Verify coordinate provenance, missing points and official ward boundaries"),
+        ("P06","Language reviewer","Review Nepali terminology, English and optional Nepal Bhasa"),
+        ("P07","Accessibility reviewer","Manual keyboard, screen reader, contrast and physical-device tests"),
+        ("P08","Citizen pilot coordinator","Consent-based usability sessions; no private case collection"),
+        ("P09","Monitoring reviewer","Provider rights, model/observation distinction, freshness and failure states"),
+        ("P10","Release operator","Verify exact candidate manifest, rollback package and hosting configuration"),
+        ("P11","Release operator","After authorized upload verify live hashes, headers, routes and sitemap"),
+        ("P12","Municipal focal point","Agree on correction channel, response responsibilities and review cadence"),
+    ]
+    write_csv(dest / "ward-review.csv", list(wards[0]), wards)
+    write_csv(dest / "publication-review.csv", list(publications[0]), publications)
+    write_csv(dest / "pilot-gates.csv", ["gate_id","proposed_role","requirement","status","evidence_reference","review_date","review_notes"],
+              [{"gate_id": id, "proposed_role": role, "requirement": task, "status": "pending",
+                "evidence_reference": "", "review_date": "", "review_notes": ""} for id,role,task in gates])
+    (dest / "PILOT-HANDBOOK.txt").write_text(
+        "JanataOS — जनताको डिजिटल साथी | Kirtipur independent public-interest pilot\n"
+        "Founder: Sangam Baral. Proposed for municipal review; no endorsement or partnership is implied.\n"
+        "Citizens pay NPR 0 to JanataOS. No mandatory accounts, ads or paid APIs. Official fees are separate.\n\n"
+        "Pilot workflow: (1) review source and ward sheets, (2) reconcile corrections against original sources, "
+        "(3) test with consenting citizens on actual phones, (4) approve a specific release manifest, "
+        "(5) publish only after explicit founder authorization, (6) verify live site and retain rollback.\n"
+        "Test birth registration, citizenship search, ward map, fee comparison, image target-size output, PDF editing, "
+        "benefits, opportunity referrals, local issue draft, offline reload and bilingual keyboard navigation.\n"
+        "Record only aggregate outcomes or synthetic examples. Do not collect personal documents, phone numbers, "
+        "private GPS or identifiable complaints. JanataOS does not submit reports or provide emergency alerts.\n"
+        "If information is disputed, keep current_verified=false until reviewed. Never overwrite a source with an "
+        "unverified citizen report. Keep this packet separate from the public deployment ZIP.\n",
+        encoding="utf-8")
+    files = ["page-review.csv", "service-review.csv", "ward-review.csv", "publication-review.csv",
+             "pilot-gates.csv", "PILOT-HANDBOOK.txt", "README.txt"]
     manifest = {"schema": "janataos.review_packet.v1", "locality": pack["locality_id"],
                 "pack_revision": pack["revision"], "page_assignments": len(pages), "service_assignments": len(services),
-                "review_completed": False, "inventory_complete": False,
+                "review_completed": False, "inventory_complete": False, "ward_assignments": len(wards),
+                "publication_assignments": len(publications), "pilot_gates": len(gates), "pilot_approved": False,
                 "files": {name: hashlib.sha256((dest / name).read_bytes()).hexdigest() for name in files}}
     (dest / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return manifest
