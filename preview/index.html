@@ -565,8 +565,59 @@ function ktBoundaryHint(point,accuracy=0){if(!point||!Number.isFinite(point.lat)
 function ktManualPoint(lat,lon){return Number.isFinite(lat)&&Number.isFinite(lon)&&lat>=27.62&&lat<=27.72&&lon>=85.22&&lon<=85.34?{lat:Math.round(lat*1e6)/1e6,lon:Math.round(lon*1e6)/1e6}:null}
 function ktManualControls(){return '<details class="map-privacy" id="ktManualPanel"><summary>'+tr('आफ्नो नक्सा बिन्दु','Your map pin')+'</summary><p class="muted">'+tr('प्यान गरेर केन्द्रमा बिन्दु राख्नुहोस् वा नक्सामा स्थान छान्नुहोस्। यो आधिकारिक ठेगाना वा वडा सीमा होइन। दिशा लिंक खोल्दा छानिएको बिन्दु बाह्य नक्सा सेवामा जान्छ।','Pan and place at the map centre, or pick a point on the map. Not an official address or ward boundary. Opening directions shares this chosen point with an external map service.')+'</p><div class="row"><button type="button" id="ktManualCentre" class="btn secondary">'+tr('केन्द्रमा बिन्दु राख्नुहोस्','Place pin at centre')+'</button><button type="button" id="ktManualPick" class="btn secondary" aria-pressed="false">'+tr('नक्सामा छान्नुहोस्','Pick on map')+'</button><button type="button" id="ktManualClear" class="btn secondary">'+tr('हटाउनुहोस्','Clear pin')+'</button></div><div id="ktManualStatus" role="status"></div><p id="ktBoundaryHint" role="status"></p><div id="ktManualActions"></div><label for="ktManualDestination">'+tr('बिन्दुबाट दूरी नाप्ने स्थान','Measure distance from pin to place')+'</label><select id="ktManualDestination"><option value="">'+tr('स्थान छान्नुहोस्','Choose a place')+'</option>'+ktMapPlaces().filter(ktMapHasPoint).map(p=>'<option value="'+p.id+'">'+esc(tr(p.ne,p.en))+'</option>').join('')+'</select><p id="ktManualDistance" role="status"></p><div id="ktManualRoute"></div><p class="muted">'+tr('बैजनी धर्का सिधा दूरी हो, सडक होइन।','Purple dashed line is a measurement, not a road route.')+'</p><label for="ktNearestCategory">'+tr('नजिकका स्थानको प्रकार','Nearby place category')+'</label><select id="ktNearestCategory"><option value="">'+tr('सबै प्रकार','All types')+'</option>'+ktMapCategories.map(([id,n,e])=>'<option value="'+id+'">'+tr(n,e)+'</option>').join('')+'</select><p class="muted">'+tr('स्रोतमा बिन्दु भएका स्थान मात्र; सिधा दूरीको क्रम, सडक वा सेवा उपलब्धता होइन।','Mapped candidates only, ranked by straight-line distance; not road distance or service availability.')+'</p><p id="ktNearestAccuracy" class="muted" hidden>'+tr('दूरीको दायरामा उपकरणले दिएको स्थान त्रुटि मात्र समेटिएको छ। स्थानहरूको क्रम बदलिन सक्छ।','Ranges reflect device accuracy only. Nearby ordering may change.')+'</p><div id="ktNearestRows"></div></details>'}
 
-function ktDistanceControls(){const opts='<option value="">'+tr('स्थान छान्नुहोस्','Choose a place')+'</option>'+ktMapPlaces().filter(ktMapHasPoint).map(p=>'<option value="'+p.id+'">'+esc(tr(p.ne,p.en))+'</option>').join('');return '<details class="map-privacy" id="ktDistancePanel"><summary>'+tr('दुई स्थानको दूरी','Distance between places')+'</summary><p class="muted">'+tr('सार्वजनिक स्रोतका अनुमानित बिन्दुबीच सिधा दूरी मात्र। सडक दूरी वा यात्रा समय होइन।','Approximate straight-line distance between public-source candidates, not a route distance or travel time.')+'</p><label for="ktDistanceFrom">'+tr('पहिलो स्थान','First place')+'</label><select id="ktDistanceFrom">'+opts+'</select><label for="ktDistanceTo">'+tr('दोस्रो स्थान','Second place')+'</label><select id="ktDistanceTo">'+opts+'</select><p id="ktDistanceResult" role="status"></p></details>'}
-function setupKtDistance(rows){const a=$('ktDistanceFrom'),b=$('ktDistanceTo');a.value=ktDistanceFrom;b.value=ktDistanceTo;const draw=()=>{ktDistanceFrom=a.value;ktDistanceTo=b.value;const first=rows.find(p=>p.id===a.value),second=rows.find(p=>p.id===b.value),distance=first&&second?ktMapDistance(first,second):null;$('ktDistanceResult').textContent=distance===null?tr('दुवै स्थान छान्नुहोस्।','Choose both places.'):tr('अनुमानित सिधा दूरी: ','Approximate straight-line distance: ')+(distance<1000?Math.round(distance)+' m':(distance/1000).toFixed(2)+' km')};for(const el of [a,b])el.addEventListener('change',draw);draw()}
+function ktDistanceControls(){const opts='<option value="">'+tr('स्थान छान्नुहोस्','Choose a place')+'</option>'+ktMapPlaces().filter(ktMapHasPoint).map(p=>'<option value="'+p.id+'">'+esc(tr(p.ne,p.en))+'</option>').join('');return '<details class="map-privacy" id="ktDistancePanel"><summary>'+tr('दुई स्थानको दूरी र बाटो','Distance between places and directions')+'</summary><p class="muted">'+tr('सार्वजनिक स्रोतका अनुमानित बिन्दुबीच सिधा दूरी मात्र। सडक दूरी वा यात्रा समय होइन।','Approximate straight-line distance between public-source candidates, not a route distance or travel time.')+'</p><label for="ktDistanceFrom">'+tr('पहिलो स्थान','First place')+'</label><select id="ktDistanceFrom">'+opts+'</select><label for="ktDistanceTo">'+tr('दोस्रो स्थान','Second place')+'</label><select id="ktDistanceTo">'+opts+'</select><p id="ktDistanceResult" role="status"></p><div id="ktRouteActions"></div></details>'}
+function setupKtDistance(rows){
+  const a=$('ktDistanceFrom'),b=$('ktDistanceTo'),actions=$('ktRouteActions'),panel=$('ktDistancePanel');
+  a.value=ktDistanceFrom;
+  b.value=ktDistanceTo;
+  function draw(){
+    ktDistanceFrom=a.value;
+    ktDistanceTo=b.value;
+    actions.replaceChildren();
+    const first=rows.find(p=>p.id===a.value),second=rows.find(p=>p.id===b.value);
+    const distance=first&&second?ktMapDistance(first,second):null;
+    $('ktDistanceResult').textContent=distance===null?tr('दुवै स्थान छान्नुहोस्।','Choose both places.'):
+      !distance?tr('० मि · फरक स्थान छान्नुहोस्।','0 m · Choose two different places.'):
+      tr('अनुमानित सिधा दूरी: ','Approximate straight-line distance: ')+(distance<1000?Math.round(distance)+' m':(distance/1000).toFixed(2)+' km');
+    if(!distance)return;
+    const origin=first.lat+','+first.lon,destination=second.lat+','+second.lon,mode=$('ktMapTravel').value;
+    const url='https://www.google.com/maps/dir/?'+new URLSearchParams({api:'1',origin,destination,travelmode:mode});
+    actions.innerHTML='<button class="btn secondary" type="button" id="ktSwap">'+tr('स्थान साट्नुहोस्','Swap places')+'</button><p>'+
+      tr('बाटो खोल्दा दुवै सार्वजनिक बिन्दु र यात्राको तरिका Google मा पठाइन्छ। गन्तव्य जाँच्नुहोस्।','Opening directions shares both public points and travel mode with Google. Check the destination.')+'</p>'+
+      link(esc(url),tr('Google Maps मा बाटो हेर्नुहोस्','Directions in Google Maps'));
+    $('ktSwap').onclick=()=>{
+      [a.value,b.value]=[b.value,a.value];
+      draw();
+      $('ktSwap').focus();
+    };
+    if(!ktGoogleEmbedKey)return;
+    const toggle=document.createElement('button');
+    toggle.type='button';
+    toggle.className='btn secondary';
+    actions.append(toggle);
+    function closeRoute(){
+      actions.querySelector('iframe')?.remove();
+      toggle.textContent=tr('यहीँ बाटो हेर्नुहोस्','Show directions here');
+      toggle.setAttribute('aria-expanded','false');
+    }
+    closeRoute();
+    toggle.onclick=()=>{
+      if(actions.querySelector('iframe'))return closeRoute();
+      const frame=document.createElement('iframe');
+      frame.title=tr('Google Maps को बाटो','Google Maps directions');
+      frame.referrerPolicy='strict-origin-when-cross-origin';
+      frame.style.cssText='width:100%;height:420px;border:0';
+      frame.allowFullscreen=true;
+      frame.src='https://www.google.com/maps/embed/v1/directions?'+new URLSearchParams({key:ktGoogleEmbedKey,origin,destination,mode,language:document.documentElement.lang});
+      actions.append(frame);
+      toggle.textContent=tr('बाटो बन्द गर्नुहोस्','Close directions');
+      toggle.setAttribute('aria-expanded','true');
+    };
+  }
+  for(const el of [a,b,$('ktMapTravel')])el.addEventListener('change',draw);
+  panel.addEventListener('toggle',()=>{if(!panel.open&&panel.isConnected)draw()});
+  draw();
+}
 function ktGoogleEmbedControls(){
   if(!ktGoogleEmbedKey)return '';
   const options=ktMapPlaces().map(place=>'<option value="'+esc(place.id)+'">'+esc(tr(place.ne,place.en))+'</option>').join('');

@@ -278,3 +278,8 @@ Prior finalization run 48744288783 all five jobs passed. New hosted hybrid defau
 - In-app Google Maps now offers a bilingual selector of public Kirtipur places. Simulated interaction verified the default locality, encoded place names and frame cleanup. [CI run 48795872382](https://github.com/sangambaral17/JanataOS/actions/runs/48795872382) passed all five gates on rerun. The first attempt failed the Firefox image-mirroring check and skipped hosted acceptance. The restricted key and live deployment are still pending.
 
 - Google Maps selection survives bilingual rerenders in memory; reset clears it and rerenders leave the frame closed. Simulated interaction and [release CI](https://github.com/sangambaral17/JanataOS/actions/runs/48807264990) passed. Live activation remains pending.
+
+## Public place directions
+
+The distance panel now offers reversible routes between public coordinate candidates using the map travel mode. The keyless build links to Google Maps. Configured builds also offer an explicit in-app route button. Changing endpoints or mode, resetting or closing the panel removes the route frame. Straight-line distances remain local.
+Mobile Chromium passed preview/tests/public_routes.py against optimized default and synthetic-key PWA builds with external requests intercepted. Google rendering, route availability and production deployment remain unverified.
