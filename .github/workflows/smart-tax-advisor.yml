@@ -1,0 +1,32 @@
+name: JanataOS salary advisor browser QA
+on:
+  pull_request:
+    paths:
+      - 'releases/smart-tax-advisor/**'
+      - '.github/workflows/smart-tax-advisor.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  calculator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: releases/smart-tax-advisor
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: mkdir -p advisor/tax && cp tax/index.html advisor/tax/index.html
+      - run: node test-advisor.cjs && node test-advisor-ui.cjs
+      - run: npm install --no-save --no-package-lock playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - run: node test-advisor-browser.cjs advisor
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: janataos-tax-browser-evidence
+          path: releases/smart-tax-advisor/browser-evidence
+          retention-days: 7
