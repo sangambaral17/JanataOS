@@ -24,7 +24,7 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict'), fs
   await fill('basePay',130000);assert(await loc('error').isVisible());assert(!(await loc('resultBody').isVisible()));await fill('basePay',72000);
   await loc('taxMode').click();assert(!(await loc('salaryFields').isVisible()));await fill('taxable','५०,००,०००');await expect('annualTax',/9,45,000\.00/);
   await loc('language').click();assert.equal(await page.locator('html').getAttribute('lang'),'ne');await loc('language').click();
-  await loc('advancedMode').click();await fill('donation',100000);await fill('donationBase',1000000);await expect('donationAllowed',/50,000\.00/);await expect('planDonation',/46,500\.00/);
+  await loc('advancedMode').click();await fill('donation',100000);await fill('donationBase',1000000);await page.locator('.deductions summary').click();await expect('donationAllowed',/50,000\.00/);await expect('planDonation',/46,500\.00/);
   await page.emulateMedia({media:'print'});assert(await loc('printSummary').isVisible());assert(!(await page.locator('.input-panel').isVisible()));assert.match(await loc('printInputs').innerText(),/120000/);
   const pdf=await page.pdf({format:'A4',printBackground:true});assert(pdf.length>5000);fs.mkdirSync('browser-evidence',{recursive:true});fs.writeFileSync('browser-evidence/tax-report.pdf',pdf);
   await page.emulateMedia({media:'screen'});await page.screenshot({path:'browser-evidence/tax-desktop.png',fullPage:true});
