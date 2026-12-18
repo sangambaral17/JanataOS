@@ -28,3 +28,18 @@ let seed=12345;const rand=()=>((seed=(seed*1664525+1013904223)>>>0)/2**32);
 function refTax(n,ex){const b1=Math.min(n,100000000),b2=Math.min(Math.max(n-100000000,0),50000000),b3=Math.min(Math.max(n-150000000,0),100000000),b4=Math.min(Math.max(n-250000000,0),150000000),b5=Math.max(n-400000000,0);return [b1*(ex?0:.01),b2*.1,b3*.2,b4*.27,b5*.29].map(v=>Math.floor(v+.50000001)).reduce((a,b)=>a+b,0);}
 for(let i=0;i<1000;i++){const x={...sample,basic:P(Math.floor(rand()*500000)),employee:P(Math.floor(rand()*50000)),employer:P(Math.floor(rand()*50000)),bonus:P(Math.floor(rand()*100000)),budget:P(Math.floor(rand()*40000)),remaining:1+Math.floor(rand()*12),exempt:rand()>.5};const y=engine.calculate(x),ass=x.basic*12+x.bonus+x.employer*12,cap=Math.min(Math.floor(ass/3),50000000),paid=(x.employee+x.employer)*12,base=ass-Math.min(cap,paid);eq(y.tax,refTax(base,x.exempt),'independent tax');eq(y.room,Math.max(cap-paid,0),'independent room');eq(y.maxTax,refTax(Math.max(0,base-y.room),x.exempt),'independent minimum');eq(y.planTax,refTax(Math.max(0,base-y.planned),x.exempt),'independent plan');assert(y.extraUseful===0||refTax(Math.max(0,base-y.extraUseful+1),x.exempt)>y.maxTax);assert(y.planned<=x.budget*x.remaining&&y.planned<=y.extraUseful&&y.planSave>=0);passes+=2;}
 console.log(passes+' total reference and invariant assertions passed');
+const withDonation={...sample,basic:P(200000),employee:P(10000),donation:P(300000),donationBase:P(2280000),remaining:7,budget:P(20000),exempt:true};
+const q=engine.calculate(withDonation);
+eq(q.donation,P(114000),'existing ordinary donation base');
+eq(q.planned,P(140000),'budget contribution exact');
+eq(q.planDonation,P(107000),'donation decreases after extra contribution');
+eq(q.planTaxable,P(2033000),'taxable income accounts for lost donation deduction');
+eq(q.tax-q.planTax,P(26600),'net tax savings after donation interaction');
+for(let rem=1;rem<=12;rem++){
+ for(let b=0;b<100;b++){
+  const a=engine.calculate({...sample,basic:P(120000),remaining:rem,budget:b,exempt:true});
+  eq(a.higherInstallments*a.perMonth+(rem-a.higherInstallments)*a.finalInstallment,a.planned,'installment sum');
+  assert(a.perMonth<=b);passes++;
+ }
+}
+console.log(passes+' total assertions including donation interactions and payment scheduling');
