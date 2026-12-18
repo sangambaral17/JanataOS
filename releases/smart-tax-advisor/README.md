@@ -4,9 +4,9 @@ Release candidate, 18 December 2026. Fully static Cloudflare Pages overlay, no a
 ## Reproduce
 Extract the previous JanataOS-Cloudflare-Salary-Tax-2083-84.zip and the current candidate using the directory names in the tests. From repository overlay folder:
 ```
-python build-advisor.py JanataOS-Cloudflare-Salary-Tax-2083-84.zip tax/index.html JanataOS-Cloudflare-Smart-Tax-Advisor-2083-84.zip
+python build-advisor.py JanataOS-Cloudflare-Salary-Tax-2083-84.zip tax/index.html JanataOS-Cloudflare-Smart-Tax-Advisor-Final-2083-84.zip
 mkdir -p advisor
-unzip -o JanataOS-Cloudflare-Smart-Tax-Advisor-2083-84.zip -d advisor
+unzip -o JanataOS-Cloudflare-Smart-Tax-Advisor-Final-2083-84.zip -d advisor
 node test-advisor.cjs
 node test-advisor-ui.cjs
 python validate-advisor.py
@@ -24,3 +24,11 @@ python validate-advisor.py
 - 21 simulated DOM assertions, not real browser rendering.
 - 73 HTML pages served and compared byte-for-byte; 15 executable inline script syntax/checksum validations; 711 local links/assets; 83 verification hashes and 81 offline hashes.
 - 87 previous files preserved, only 5 modified. No deploy performed. Browser/mobile/print visual, actual Cloudflare service-worker update and independent licensed CA review are release gates. No claim of independently certified legal completeness.
+
+## Release hardening – second pass
+- Donation ceiling recalculated when additional retirement contributions reduce the confirmed adjusted income; the extra-CIT optimizer uses the revised taxable base. Ordinary donation base still requires accountant/payroll confirmation.
+- Current/budget/theoretical lowest-tax comparison displays additional contribution, tax and cash. Exact paisa installments sum to the plan without exceeding the entered monthly budget. TDS catch-up uses the entered remaining months; it is an estimate, not a mandated monthly remittance schedule.
+- Explicit print input summary, deduction ledger, zero allowance compliance warning, more precise validation help. No financial data is stored or transmitted; print output is voluntary.
+- 8,497 engine assertions, 21 simulated DOM checks, 73 pages, 711 static links, 164 offline/verification digests. Full ZIP has 87 files.
+- Official enactment landing https://ird.gov.np/content/13566/economic-bill--2083/ and consolidated rules https://ird.gov.np/content/13662/fskkahfkhsfjhjk/.
+- Browser test: `npm install --no-save playwright@1.62.1 && npx playwright install chromium && node test-advisor-browser.cjs advisor`. This checks real mobile/desktop, both languages, CSS overflow, PDF, privacy, invalid states, and in the full package, navigation. Local runner Chromium binary is missing, so no real browser pass is claimed yet. CI workflow provided for free standard runners on public repository. Independent licensed CA review and live Cloudflare verification still required.
