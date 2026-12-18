@@ -19,7 +19,7 @@ nodes.exempt.checked=true;input();match(nodes.annualTax.textContent,/20,000\.00/
 click('taxMode');eq(nodes.salaryFields.hidden,true);eq(nodes.taxFields.hidden,false);
 nodes.taxable.value='५०,००,०००';input();match(nodes.annualTax.textContent,/9,45,000\.00/);
 nodes.taxable.value='-5';input();eq(nodes.error.hidden,false);eq(nodes.resultBody.hidden,true);
-click('reset');eq(nodes.error.hidden,true);match(nodes.annualTax.textContent,/30,000\.00/);
+click('resetCalc');eq(nodes.error.hidden,true);match(nodes.annualTax.textContent,/30,000\.00/);
 click('language');eq(document.documentElement.lang,'ne');click('language');eq(document.documentElement.lang,'en');
 click('salaryMode');eq(nodes.cashSummary.hidden,false);eq(nodes.taxFields.hidden,true);
 nodes.basic.value='0';input();match(nodes.annualTax.textContent,/0\.00/);
