@@ -34,7 +34,7 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict'), fs
   }
   await page.setViewportSize({width:390,height:844});await page.screenshot({path:'browser-evidence/tax-mobile.png',fullPage:true});
   assert.deepEqual(await page.evaluate(()=>[localStorage.length,sessionStorage.length]),[0,0]);assert.deepEqual(await context.cookies(),[]);
-  await loc('reset').click();await expect('annualTax',/6,000\.00/);assert.deepEqual(errors,[]);assert.deepEqual(csp,[]);assert.deepEqual(offsite,[]);
+  await loc('resetCalc').click();await expect('annualTax',/6,000\.00/);assert.deepEqual(errors,[]);assert.deepEqual(csp,[]);assert.deepEqual(offsite,[]);
   if(full){
    await page.goto(base+'/#tools');const shortcut=page.locator('button[data-go="tool:salary-tax"]').first();await shortcut.click();await page.waitForURL('**/tax/#*');
    assert.match(page.url(),/\/tax\//);
