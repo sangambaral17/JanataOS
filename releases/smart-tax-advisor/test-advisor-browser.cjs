@@ -30,7 +30,7 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict'), fs
   await page.emulateMedia({media:'screen'});await page.screenshot({path:'browser-evidence/tax-desktop.png',fullPage:true});
   for(const width of [320,390,768,1280]){
    await page.setViewportSize({width,height:900});
-   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal page overflow at '+width);
+   const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,10).map(e=>[e.tagName,e.id,e.className,Math.round(e.getBoundingClientRect().right)])}));assert(overflow.scroll<=overflow.width+1,'horizontal page overflow: '+JSON.stringify(overflow));
   }
   await page.setViewportSize({width:390,height:844});await page.screenshot({path:'browser-evidence/tax-mobile.png',fullPage:true});
   assert.deepEqual(await page.evaluate(()=>[localStorage.length,sessionStorage.length]),[0,0]);assert.deepEqual(await context.cookies(),[]);
