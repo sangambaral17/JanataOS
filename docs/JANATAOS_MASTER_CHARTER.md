@@ -15,3 +15,6 @@ Read charter/status; verify account, branch and open issues; implement isolated 
 
 ## Governance and impact
 Public roadmap and correction mechanism; sources and licenses tracked; transparent funding and conflicts; no fabricated partnerships or metrics. Proposed pilot research with consent and data minimization. Measure successful assistance, verified savings, task completion, guide accuracy, accessibility and cost per outcome with explicit methodology. Do not publish targets as achievements. Software license and organizational structure require founder decision.
+
+## Founder design decision BR-001
+Refined Concept C — Letterform approved 2026-12-10. Preserve approved identity, colors and bilingual lockup per design/brand/BR-001.md; final vector QA and product mockup approval remain separate gates.
