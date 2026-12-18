@@ -1,0 +1,80 @@
+"""Hosted app-shell acceptance, using actual Chromium offline reload."""
+from pathlib import Path
+import hashlib
+import json
+from playwright.sync_api import sync_playwright
+
+BASE = "http://127.0.0.1:8765/preview/dist/pwa/"
+root = Path("preview/dist/pwa")
+for line in (root / "SHA256SUMS.txt").read_text().splitlines():
+    expected, name = line.split("  ", 1)
+    assert hashlib.sha256((root / name).read_bytes()).hexdigest() == expected
+manifest = json.loads((root / "manifest.webmanifest").read_text())
+assert manifest["scope"] == "./" and manifest["display"] == "standalone"
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=True)
+    context = browser.new_context(service_workers="allow")
+    page = context.new_page()
+    requests = []
+    context.on("request", lambda request: requests.append((request.method, request.url)))
+    response=page.goto(BASE, wait_until="load")
+    assert response.headers.get("x-frame-options")=="DENY"
+    assert response.headers.get("content-security-policy")=="frame-ancestors 'none'"
+    assert response.headers.get("cache-control")=="no-cache"
+    assert response.headers.get("x-content-type-options")=="nosniff"
+    assert response.headers.get("referrer-policy")=="no-referrer"
+    assert "noindex" not in response.headers.get("x-robots-tag","").lower()
+    assert page.locator('link[rel="canonical"]').get_attribute("href")=="https://janata.urjaos.com/"
+    assert context.request.get(BASE+"index.html",max_redirects=0).status==308
+    page.wait_for_function("!!navigator.serviceWorker.controller", timeout=30000)
+    page.wait_for_function("document.querySelector('#pwaStatus').textContent.includes('Offline app shell ready')", timeout=10000)
+    assert page.evaluate("document.documentElement.lang") == "ne"
+    entries = page.evaluate("""async () => {
+      const names = await caches.keys();
+      return await Promise.all(names.map(async n => (await (await caches.open(n)).keys()).map(r=>r.url)));
+    }""")
+    assert len(entries) == 1 and set(entries[0]) == {BASE + n for n in ("index.html", "manifest.webmanifest", "icon.svg")}, entries
+    context.set_offline(True)
+    page.reload(wait_until="load")
+    page.locator("#language").click()
+    page.locator('#nav [data-go="tools"]').click()
+    page.locator('#view [data-go="tool:percent"]').click()
+    page.locator("#amount").fill("१०००")
+    page.locator("#rate").fill("१२.५")
+    assert "125.00" in page.locator("#result").inner_text()
+    page.locator('#nav [data-go="home"]').click()
+    page.locator("#q").fill("janma darta")
+    page.locator("#searchForm button").click()
+    assert page.locator('#view [data-go="kirtipur:kt-birth"]').count()
+    assert page.evaluate("localStorage.length===0 && sessionStorage.length===0 && !location.href.includes('janma')")
+    assert page.evaluate("async () => (await Promise.all((await caches.keys()).map(async n => (await (await caches.open(n)).keys()).length))).reduce((a,b)=>a+b,0)") == 3
+    assert all(method == "GET" and url.startswith((BASE, "blob:", "data:")) for method, url in requests), requests
+    context.close()
+    # Separate online-only context: request interception must not affect the offline service-worker test.
+    context=browser.new_context(service_workers="block")
+    page=context.new_page()
+    page.goto(BASE, wait_until="load")
+    # Hosted-only opt-in: intercept raster requests with a synthetic transparent PNG.
+    import base64
+    pixel=base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jH2sAAAAASUVORK5CYII=")
+    tile_requests=[]
+    def tile(route):
+        tile_requests.append(route.request.url)
+        route.fulfill(status=200,content_type="image/png",body=pixel)
+    context.route("https://tile.openstreetmap.org/**",tile)
+    page.evaluate("go('kirtipur:map')")
+    assert page.locator("#ktMapTiles img").count()==0
+    assert not tile_requests
+    page.locator("#ktMapOnline").click()
+    page.wait_for_function("document.querySelectorAll('#ktMapTiles img').length > 0")
+    page.wait_for_function("Array.from(document.querySelectorAll('#ktMapTiles img')).every(i=>i.complete)")
+    assert 1<=len(tile_requests)<=12
+    assert page.locator("#ktMapTiles img").first.get_attribute("referrerpolicy")=="origin"
+    assert all(u.startswith("https://tile.openstreetmap.org/14/") and u.endswith(".png") for u in tile_requests)
+    page.locator("#ktMapOnline").click()
+    assert page.locator("#ktMapTiles img").count()==0
+    page.evaluate("go('home')")
+    assert page.evaluate("localStorage.length===0 && sessionStorage.length===0")
+    context.close()
+    browser.close()
+print("PASS: Hosted PWA manifest, integrity-bound shell, offline reload, calculator, search and storage scope (Chromium)")

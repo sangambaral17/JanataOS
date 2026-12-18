@@ -1,0 +1,2457 @@
+{
+  "schema": "janataos.locality.v1",
+  "locality_id": "np-kirtipur",
+  "revision": "2026-12-11.4",
+  "identified": "2026-12-10",
+  "current_verified": false,
+  "guides": [
+    {
+      "id": "kt-birth",
+      "ne": "जन्म दर्ता",
+      "en": "Birth registration",
+      "keywords": "janma darta birth certificate baby जन्म बच्चा दर्ता",
+      "category": "family",
+      "docs": [
+        [
+          "आमा वा बाबु र सूचकको नागरिकता प्रतिलिपि",
+          "Parent and informant ID copies"
+        ],
+        [
+          "अस्पतालको जन्म प्रतिवेदन वा घरमा जन्म भए खोप कार्ड",
+          "Hospital birth report or vaccination card for home birth"
+        ]
+      ],
+      "who": [
+        "आमा वा बाबु; अनुपस्थित भए योग्य पारिवारिक सूचक",
+        "Parent; eligible family informant if absent"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालयको स्थानीय पञ्जिकाधिकारी",
+        "Local registrar at the relevant ward office"
+      ],
+      "fee": [
+        "विभागको प्रश्नोत्तरमा ३५ दिनभित्र निःशुल्क; त्यसपछि विलम्ब शुल्क। हालको नियम पुष्टि गर्नुहोस्।",
+        "Department FAQ states no charge within 35 days; late fee thereafter. Confirm the current rule."
+      ],
+      "time": [
+        "प्रमाणपत्र जारी हुने समय पुष्टि बाँकी",
+        "Issuance time unconfirmed"
+      ],
+      "url": "https://donidcr.gov.np/pages/about-frequently-asked-questions--registration-5/",
+      "evidence": "national_faq",
+      "scope": "national",
+      "note": [
+        "विशेष परिस्थिति भए वडामा सोध्नुहोस्।",
+        "Ask the ward about exceptional circumstances."
+      ],
+      "dest": "kirtipur:kt-birth",
+      "icon": "☷",
+      "descNe": "के लिएर जाने, कहाँ जाने र प्रकाशित शुल्क/समय जानकारी।",
+      "descEn": "Documents, office, published fee and time guidance."
+    },
+    {
+      "id": "kt-marriage",
+      "ne": "विवाह दर्ता",
+      "en": "Marriage registration",
+      "keywords": "bihe bibaha marriage विवाह बिहे दर्ता",
+      "category": "family",
+      "docs": [
+        [
+          "दुवैको नागरिकता वा राष्ट्रियता खुल्ने प्रमाण",
+          "Both parties’ identity/nationality proof"
+        ],
+        [
+          "दुवैका दुई-दुई हालका साना फोटो",
+          "Two recent small photos each"
+        ]
+      ],
+      "who": [
+        "पति र पत्नी; अनुपस्थित पक्षको विशेष प्रक्रिया पुष्टि गर्नुहोस्",
+        "Both spouses; confirm absence procedure"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालयको स्थानीय पञ्जिकाधिकारी",
+        "Local registrar at the relevant ward office"
+      ],
+      "fee": [
+        "विभागको प्रश्नोत्तरमा ३५ दिनभित्र निःशुल्क; त्यसपछि विलम्ब शुल्क। हालको नियम पुष्टि गर्नुहोस्।",
+        "Department FAQ states no charge within 35 days; late fee thereafter. Confirm the current rule."
+      ],
+      "time": [
+        "प्रमाणपत्र जारी हुने समय पुष्टि बाँकी",
+        "Issuance time unconfirmed"
+      ],
+      "url": "https://donidcr.gov.np/pages/about-frequently-asked-questions--registration-5/",
+      "evidence": "national_faq",
+      "scope": "national",
+      "note": [
+        "विशेष परिस्थिति भए वडामा सोध्नुहोस्।",
+        "Ask the ward about exceptional circumstances."
+      ],
+      "dest": "kirtipur:kt-marriage",
+      "icon": "☷",
+      "descNe": "के लिएर जाने, कहाँ जाने र प्रकाशित शुल्क/समय जानकारी।",
+      "descEn": "Documents, office, published fee and time guidance."
+    },
+    {
+      "id": "kt-death",
+      "ne": "मृत्यु दर्ता",
+      "en": "Death registration",
+      "keywords": "mrityu death certificate मृत्यु दर्ता",
+      "category": "family",
+      "docs": [
+        [
+          "मृतकको परिचय र सूचकको नागरिकता",
+          "Deceased’s ID and informant citizenship"
+        ],
+        [
+          "स्वास्थ्य संस्थामा मृत्यु भए मृत्यु प्रतिवेदन",
+          "Facility death report, if applicable"
+        ]
+      ],
+      "who": [
+        "योग्य परिवार सदस्य",
+        "Eligible family member"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालयको स्थानीय पञ्जिकाधिकारी",
+        "Local registrar at the relevant ward office"
+      ],
+      "fee": [
+        "विभागको प्रश्नोत्तरमा ३५ दिनभित्र निःशुल्क; त्यसपछि विलम्ब शुल्क। हालको नियम पुष्टि गर्नुहोस्।",
+        "Department FAQ states no charge within 35 days; late fee thereafter. Confirm the current rule."
+      ],
+      "time": [
+        "प्रमाणपत्र जारी हुने समय पुष्टि बाँकी",
+        "Issuance time unconfirmed"
+      ],
+      "url": "https://donidcr.gov.np/pages/about-frequently-asked-questions--registration-5/",
+      "evidence": "national_faq",
+      "scope": "national",
+      "note": [
+        "विशेष परिस्थिति भए वडामा सोध्नुहोस्।",
+        "Ask the ward about exceptional circumstances."
+      ],
+      "dest": "kirtipur:kt-death",
+      "icon": "☷",
+      "descNe": "के लिएर जाने, कहाँ जाने र प्रकाशित शुल्क/समय जानकारी।",
+      "descEn": "Documents, office, published fee and time guidance."
+    },
+    {
+      "id": "kt-migration",
+      "ne": "बसाइँसराइ दर्ता",
+      "en": "Migration registration",
+      "keywords": "basai sarai migration बसाइँसराइ बसाई सराई",
+      "category": "family",
+      "docs": [
+        [
+          "लगत हस्तान्तरण फाराम",
+          "Transfer record"
+        ],
+        [
+          "सूचक तथा परिवारका परिचय/घटना दर्ता प्रमाण",
+          "Informant and family ID/civil records"
+        ]
+      ],
+      "who": [
+        "वयस्क परिवार सदस्य",
+        "Adult family member"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालयको स्थानीय पञ्जिकाधिकारी",
+        "Local registrar at the relevant ward office"
+      ],
+      "fee": [
+        "विभागको प्रश्नोत्तरमा ३५ दिनभित्र निःशुल्क; त्यसपछि विलम्ब शुल्क। हालको नियम पुष्टि गर्नुहोस्।",
+        "Department FAQ states no charge within 35 days; late fee thereafter. Confirm the current rule."
+      ],
+      "time": [
+        "प्रमाणपत्र जारी हुने समय पुष्टि बाँकी",
+        "Issuance time unconfirmed"
+      ],
+      "url": "https://donidcr.gov.np/pages/about-frequently-asked-questions--registration-5/",
+      "evidence": "national_faq",
+      "scope": "national",
+      "note": [
+        "विशेष परिस्थिति भए वडामा सोध्नुहोस्।",
+        "Ask the ward about exceptional circumstances."
+      ],
+      "dest": "kirtipur:kt-migration",
+      "icon": "☷",
+      "descNe": "के लिएर जाने, कहाँ जाने र प्रकाशित शुल्क/समय जानकारी।",
+      "descEn": "Documents, office, published fee and time guidance."
+    },
+    {
+      "id": "kt-divorce",
+      "ne": "सम्बन्धविच्छेद दर्ता",
+      "en": "Divorce registration",
+      "keywords": "divorce sambandha bichhed सम्बन्ध विच्छेद",
+      "category": "family",
+      "docs": [
+        [
+          "सूचकको नागरिकता",
+          "Informant citizenship"
+        ],
+        [
+          "अदालतको सम्बन्धविच्छेद फैसला",
+          "Court divorce judgment"
+        ]
+      ],
+      "who": [
+        "सम्बन्धविच्छेद भएको पक्षमध्ये एक",
+        "Either divorced party"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालयको स्थानीय पञ्जिकाधिकारी",
+        "Local registrar at the relevant ward office"
+      ],
+      "fee": [
+        "विभागको प्रश्नोत्तरमा ३५ दिनभित्र निःशुल्क; त्यसपछि विलम्ब शुल्क। हालको नियम पुष्टि गर्नुहोस्।",
+        "Department FAQ states no charge within 35 days; late fee thereafter. Confirm the current rule."
+      ],
+      "time": [
+        "प्रमाणपत्र जारी हुने समय पुष्टि बाँकी",
+        "Issuance time unconfirmed"
+      ],
+      "url": "https://donidcr.gov.np/pages/about-frequently-asked-questions--registration-5/",
+      "evidence": "national_faq",
+      "scope": "national",
+      "note": [
+        "विशेष परिस्थिति भए वडामा सोध्नुहोस्।",
+        "Ask the ward about exceptional circumstances."
+      ],
+      "dest": "kirtipur:kt-divorce",
+      "icon": "☷",
+      "descNe": "के लिएर जाने, कहाँ जाने र प्रकाशित शुल्क/समय जानकारी।",
+      "descEn": "Documents, office, published fee and time guidance."
+    },
+    {
+      "id": "kt-recommendation",
+      "ne": "सामान्य सिफारिस",
+      "en": "General recommendation",
+      "keywords": "sifarish recommendation letter सिफारिस",
+      "category": "identity",
+      "docs": [
+        [
+          "कारण सहितको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "नागरिकताको प्रतिलिपि",
+          "Citizenship copy"
+        ],
+        [
+          "आवश्यक भए वडा सिफारिस वा सर्जमिन",
+          "Ward letter or local inquiry if required"
+        ],
+        [
+          "सिफारिसको विषय पुष्टि गर्ने प्रमाण",
+          "Evidence relevant to requested recommendation"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "नगरपालिकाको सेवा सहायता कक्षबाट शाखा पत्ता लगाउनुहोस्",
+        "Ask the municipal help desk for the responsible branch"
+      ],
+      "fee": [
+        "आर्थिक ऐन अनुसार; रकम पुष्टि बाँकी",
+        "Per municipal Economic Act; amount unconfirmed"
+      ],
+      "time": [
+        "कागजात पूरा भएपछि सोही वा अर्को दिन भन्ने स्रोतमा उल्लेख",
+        "Source indicates same or next day after complete papers"
+      ],
+      "url": "https://www.kirtipurmun.gov.np/services/vabhanana-parakaraka-safarasa",
+      "evidence": "municipal_page",
+      "scope": "kirtipur",
+      "note": [
+        "थप कागजात लाग्न सक्छन्।",
+        "Additional documents may be needed."
+      ],
+      "dest": "kirtipur:kt-recommendation",
+      "icon": "☷",
+      "descNe": "के लिएर जाने, कहाँ जाने र प्रकाशित शुल्क/समय जानकारी।",
+      "descEn": "Documents, office, published fee and time guidance."
+    },
+    {
+      "id": "kt-plan-copy",
+      "ne": "घर नक्साको प्रमाणित प्रतिलिपि",
+      "en": "Certified house-plan copy",
+      "keywords": "ghar naksa house map building plan copy घर नक्सा प्रतिलिपि",
+      "category": "property",
+      "docs": [
+        [
+          "कारण सहितको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "नागरिकताको प्रतिलिपि",
+          "Citizenship copy"
+        ],
+        [
+          "जग्गाधनी प्रमाणपुर्जाको प्रतिलिपि",
+          "Land ownership copy"
+        ],
+        [
+          "नक्सापास प्रमाणपत्रको प्रतिलिपि",
+          "Building approval certificate copy"
+        ],
+        [
+          "हालसम्मको सम्पत्ति कर रसिद",
+          "Current property tax receipt"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "नगरपालिकाको सेवा सहायता कक्षबाट शाखा पत्ता लगाउनुहोस्",
+        "Ask the municipal help desk for the responsible branch"
+      ],
+      "fee": [
+        "आर्थिक ऐन अनुसार; रकम पुष्टि बाँकी",
+        "Per municipal Economic Act; amount unconfirmed"
+      ],
+      "time": [
+        "कागजात पूरा भएपछि ३ दिनभित्र भन्ने स्रोतमा उल्लेख",
+        "Source indicates within three days after complete papers"
+      ],
+      "url": "https://www.kirtipurmun.gov.np/services/ghara-nakasa-paratalpa-paramanaeta",
+      "evidence": "municipal_page",
+      "scope": "kirtipur",
+      "note": [
+        "थप कागजात लाग्न सक्छन्।",
+        "Additional documents may be needed."
+      ],
+      "dest": "kirtipur:kt-plan-copy",
+      "icon": "☷",
+      "descNe": "के लिएर जाने, कहाँ जाने र प्रकाशित शुल्क/समय जानकारी।",
+      "descEn": "Documents, office, published fee and time guidance."
+    },
+    {
+      "id": "kt-plan-renewal",
+      "ne": "घर नक्सा नवीकरण",
+      "en": "Building-plan renewal",
+      "keywords": "naksa renewal house map नक्सा नवीकरण",
+      "category": "property",
+      "docs": [
+        [
+          "कारण सहितको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "नागरिकताको प्रतिलिपि",
+          "Citizenship copy"
+        ],
+        [
+          "जग्गाधनी प्रमाणपुर्जाको प्रतिलिपि",
+          "Land ownership copy"
+        ],
+        [
+          "नक्सापास प्रमाणपत्रको सक्कल",
+          "Original building approval certificate"
+        ],
+        [
+          "हालसम्मको सम्पत्ति कर रसिद",
+          "Current property tax receipt"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "नगरपालिकाको सेवा सहायता कक्षबाट शाखा पत्ता लगाउनुहोस्",
+        "Ask the municipal help desk for the responsible branch"
+      ],
+      "fee": [
+        "आर्थिक ऐन अनुसार; रकम पुष्टि बाँकी",
+        "Per municipal Economic Act; amount unconfirmed"
+      ],
+      "time": [
+        "कागजात पूरा भएपछि ३ दिनभित्र भन्ने स्रोतमा उल्लेख",
+        "Source indicates within three days after complete papers"
+      ],
+      "url": "https://www.kirtipurmun.gov.np/services/ghara-nakasa-navakaranae",
+      "evidence": "municipal_page",
+      "scope": "kirtipur",
+      "note": [
+        "थप कागजात लाग्न सक्छन्।",
+        "Additional documents may be needed."
+      ],
+      "dest": "kirtipur:kt-plan-renewal",
+      "icon": "☷",
+      "descNe": "के लिएर जाने, कहाँ जाने र प्रकाशित शुल्क/समय जानकारी।",
+      "descEn": "Documents, office, published fee and time guidance."
+    },
+    {
+      "id": "kt-medical-referral",
+      "ne": "विपन्न नागरिक उपचार सिफारिस",
+      "en": "Medical assistance recommendation",
+      "keywords": "bipanna health treatment medical recommendation विपन्न उपचार स्वास्थ्य",
+      "category": "health",
+      "docs": [
+        [
+          "कारण सहितको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "नागरिकताको प्रतिलिपि",
+          "Citizenship copy"
+        ],
+        [
+          "उपचार गर्ने अस्पतालको सिफारिस",
+          "Recommendation from treating hospital"
+        ],
+        [
+          "सम्बन्धित वडाको सिफारिस",
+          "Relevant ward recommendation"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "नगरपालिकाको सेवा सहायता कक्षबाट शाखा पत्ता लगाउनुहोस्",
+        "Ask the municipal help desk for the responsible branch"
+      ],
+      "fee": [
+        "सेवा पृष्ठमा निःशुल्क उल्लेख; हाल पुष्टि गर्नुहोस्",
+        "Service page lists no charge; confirm current applicability"
+      ],
+      "time": [
+        "कागजात पूरा भएपछि सोही वा अर्को दिन भन्ने स्रोतमा उल्लेख",
+        "Source indicates same or next day after complete papers"
+      ],
+      "url": "https://www.kirtipurmun.gov.np/services/vapanana-nagaraka-savasathaya-upacara-safarasa",
+      "evidence": "municipal_page",
+      "scope": "kirtipur",
+      "note": [
+        "यो उपचार खर्चको ग्यारेन्टी होइन।",
+        "This does not guarantee treatment funding."
+      ],
+      "dest": "kirtipur:kt-medical-referral",
+      "icon": "☷",
+      "descNe": "के लिएर जाने, कहाँ जाने र प्रकाशित शुल्क/समय जानकारी।",
+      "descEn": "Documents, office, published fee and time guidance."
+    },
+    {
+      "id": "kt-organization",
+      "ne": "नयाँ संस्था दर्ता सिफारिस",
+      "en": "New organization recommendation",
+      "keywords": "sanstha ngo registration संस्था दर्ता",
+      "category": "business",
+      "docs": [
+        [
+          "तदर्थ समितिको निर्णयसहित निवेदन",
+          "Application with interim committee decision"
+        ],
+        [
+          "सम्बन्धित वडाको सिफारिस",
+          "Relevant ward recommendation"
+        ],
+        [
+          "प्रस्तावित विधान र पदाधिकारीहरूको परिचय प्रतिलिपि",
+          "Proposed constitution and officers’ ID copies"
+        ],
+        [
+          "भाडामा भए सम्झौता र लागू कर प्रमाण",
+          "Rental agreement and applicable tax evidence"
+        ],
+        [
+          "तोकिएको शुल्कको रसिद",
+          "Prescribed fee receipt"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "नगरपालिकाको सेवा सहायता कक्षबाट शाखा पत्ता लगाउनुहोस्",
+        "Ask the municipal help desk for the responsible branch"
+      ],
+      "fee": [
+        "आर्थिक ऐन अनुसार; रकम पुष्टि बाँकी",
+        "Per municipal Economic Act; amount unconfirmed"
+      ],
+      "time": [
+        "कागजात पुगेमा सोही दिन भन्ने स्रोतमा उल्लेख",
+        "Source indicates same day with complete papers"
+      ],
+      "url": "https://www.kirtipurmun.gov.np/services/naya-sasatha-tharataka-safarasa?lang=en",
+      "evidence": "municipal_page",
+      "scope": "kirtipur",
+      "note": [
+        "थप कागजात लाग्न सक्छन्।",
+        "Additional documents may be needed."
+      ],
+      "dest": "kirtipur:kt-organization",
+      "icon": "☷",
+      "descNe": "के लिएर जाने, कहाँ जाने र प्रकाशित शुल्क/समय जानकारी।",
+      "descEn": "Documents, office, published fee and time guidance."
+    },
+    {
+      "id": "kt-agriculture-grant",
+      "ne": "कृषि ऋण वा अनुदान सिफारिस",
+      "en": "Agricultural loan or grant recommendation",
+      "keywords": "krishi rin anudan farm loan कृषि ऋण अनुदान",
+      "category": "business",
+      "docs": [
+        [
+          "निवेदन र परियोजना/फर्म प्रस्ताव",
+          "Application and project/business proposal"
+        ],
+        [
+          "सम्बन्धित वडाको सिफारिस",
+          "Relevant ward recommendation"
+        ],
+        [
+          "सञ्चालकको परिचय र लागू दर्ता प्रमाण",
+          "Operator IDs and applicable registration evidence"
+        ],
+        [
+          "विक्रेता प्रमाण, व्यवसाय कर र लागू बहाल कागजात",
+          "Vendor certificate, business tax and applicable lease evidence"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "नगरपालिकाको सेवा सहायता कक्षबाट शाखा पत्ता लगाउनुहोस्",
+        "Ask the municipal help desk for the responsible branch"
+      ],
+      "fee": [
+        "आर्थिक ऐन अनुसार; रकम पुष्टि बाँकी",
+        "Per municipal Economic Act; amount unconfirmed"
+      ],
+      "time": [
+        "कागजात पूरा भएपछि सोही वा अर्को दिन भन्ने स्रोतमा उल्लेख",
+        "Source indicates same or next day after complete papers"
+      ],
+      "url": "https://www.kirtipurmun.gov.np/services/kashha-rinae-tatha-anathana-safarasa",
+      "evidence": "municipal_page",
+      "scope": "kirtipur",
+      "note": [
+        "सिफारिसले ऋण वा अनुदान स्वीकृत भएको जनाउँदैन।",
+        "Recommendation does not guarantee a loan or grant."
+      ],
+      "dest": "kirtipur:kt-agriculture-grant",
+      "icon": "☷",
+      "descNe": "के लिएर जाने, कहाँ जाने र प्रकाशित शुल्क/समय जानकारी।",
+      "descEn": "Documents, office, published fee and time guidance."
+    },
+    {
+      "id": "kt-grade-eight",
+      "ne": "कक्षा ८ प्रमाणपत्रको प्रतिलिपि",
+      "en": "Grade 8 certificate copy",
+      "keywords": "class 8 grade sheet marksheet कक्षा आठ ग्रेड सिट प्रमाणपत्र",
+      "category": "education",
+      "docs": [
+        [
+          "कारण सहितको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "पहिलेको प्रमाणपत्रको प्रतिलिपि वा जारी गर्ने संस्थाको सिफारिस",
+          "Previous certificate copy or issuing institution’s letter"
+        ],
+        [
+          "प्रतिलिपि शुल्कको रसिद",
+          "Copy fee receipt"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "नगरपालिकाको सेवा सहायता कक्षबाट शाखा पत्ता लगाउनुहोस्",
+        "Ask the municipal help desk for the responsible branch"
+      ],
+      "fee": [
+        "सेवा पृष्ठमा रु २०० उल्लेख; हालको दर पुष्टि बाँकी",
+        "Service page lists NPR 200; current rate unconfirmed"
+      ],
+      "time": [
+        "कागजात पूरा भएपछि सोही वा अर्को दिन भन्ने स्रोतमा उल्लेख",
+        "Source indicates same or next day after complete papers"
+      ],
+      "url": "https://www.kirtipurmun.gov.np/services/kakashha-aathaka-garada-sata-paramanaepataraka-paratalpa",
+      "evidence": "municipal_page",
+      "scope": "kirtipur",
+      "note": [
+        "थप कागजात लाग्न सक्छन्।",
+        "Additional documents may be needed."
+      ],
+      "dest": "kirtipur:kt-grade-eight",
+      "icon": "☷",
+      "descNe": "के लिएर जाने, कहाँ जाने र प्रकाशित शुल्क/समय जानकारी।",
+      "descEn": "Documents, office, published fee and time guidance."
+    },
+    {
+      "id": "kt-deposit-refund",
+      "ne": "निर्माण धरौटी फिर्ता",
+      "en": "Construction deposit refund",
+      "keywords": "dharauti deposit refund धरौटी फिर्ता",
+      "category": "property",
+      "docs": [
+        [
+          "कारण सहितको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "उपभोक्ता समितिको काम सम्पन्न वडा सिफारिस वा ठेक्काको लागू सम्झौता",
+          "Completion recommendation for user committee or applicable contract"
+        ],
+        [
+          "मर्मत अवधिको प्राविधिक प्रतिवेदन",
+          "Technical maintenance-period report"
+        ],
+        [
+          "लागू कर चुक्ता र VAT समायोजन प्रमाण",
+          "Applicable tax clearance and VAT adjustment evidence"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "नगरपालिकाको सेवा सहायता कक्षबाट शाखा पत्ता लगाउनुहोस्",
+        "Ask the municipal help desk for the responsible branch"
+      ],
+      "fee": [
+        "सेवा पृष्ठमा निःशुल्क उल्लेख; हाल पुष्टि गर्नुहोस्",
+        "Service page lists no charge; confirm current applicability"
+      ],
+      "time": [
+        "कागजात पूरा भएपछि सोही वा अर्को दिन भन्ने स्रोतमा उल्लेख",
+        "Source indicates same or next day after complete papers"
+      ],
+      "url": "https://www.kirtipurmun.gov.np/services/thharatafarata",
+      "evidence": "municipal_page",
+      "scope": "kirtipur",
+      "note": [
+        "सम्झौता र लागू खरिद नियम पुष्टि गर्नुहोस्।",
+        "Confirm the contract and applicable procurement rules."
+      ],
+      "dest": "kirtipur:kt-deposit-refund",
+      "icon": "☷",
+      "descNe": "के लिएर जाने, कहाँ जाने र प्रकाशित शुल्क/समय जानकारी।",
+      "descEn": "Documents, office, published fee and time guidance."
+    },
+    {
+      "id": "kt-completion",
+      "ne": "घर निर्माण सम्पन्न",
+      "en": "Building completion report",
+      "keywords": "ghar sampanna construction completion certificate घर निर्माण सम्पन्न प्रमाणपत्र",
+      "category": "property",
+      "docs": [
+        [
+          "निवेदन, जग्गाधनी प्रमाण र स्थायी निर्माण इजाजतको प्रतिलिपि",
+          "Application, land title and permanent permit copies"
+        ],
+        [
+          "स्वीकृत नक्साको प्रतिलिपि",
+          "Copy of approved plan"
+        ],
+        [
+          "वडाका प्राविधिक र इन्जिनियरको सिफारिस तथा मापदण्ड अनुसारको प्रतिवेदन",
+          "Ward technician and engineer recommendations and compliance report"
+        ],
+        [
+          "घरका चार दिशाबाट रंगीन फोटो र घरधनीका दुई पासपोर्ट फोटो",
+          "Color photos from four sides and two owner passport photos"
+        ],
+        [
+          "चालु वर्षसम्मको सम्पत्ति कर चुक्ता प्रमाण",
+          "Property tax clearance through current fiscal year"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "भवन तथा नक्सा शाखा; कोठा पुष्टि गर्नुहोस्",
+        "Building and map section; confirm room"
+      ],
+      "fee": [
+        "आर्थिक ऐन अनुसार; रकम पुष्टि बाँकी",
+        "Per municipal Economic Act; amount unconfirmed"
+      ],
+      "time": [
+        "सेवा पृष्ठमा १५ दिनभित्र उल्लेख; हाल पुष्टि बाँकी",
+        "Service page states within 15 days; current timing unconfirmed"
+      ],
+      "url": "https://kirtipurmun.gov.np/services/ghara-naramanae-samapanana-paratavathana",
+      "evidence": "municipal_page",
+      "scope": "kirtipur",
+      "note": [
+        "स्वीकृत नक्सासँग निर्माण मिलेको प्राविधिक जाँच आवश्यक हुन्छ।",
+        "Technical compliance with the approved plan must be checked."
+      ],
+      "dest": "kirtipur:kt-completion",
+      "icon": "☷",
+      "descNe": "के लिएर जाने, कहाँ जाने र प्रकाशित शुल्क/समय जानकारी।",
+      "descEn": "Documents, office, published fee and time guidance."
+    },
+    {
+      "id": "kt-organization-renewal",
+      "ne": "संस्था नवीकरण सिफारिस",
+      "en": "Organization renewal recommendation",
+      "keywords": "sanstha renewal ngo संस्था नवीकरण सिफारिस",
+      "category": "business",
+      "docs": [
+        [
+          "संस्थाको निवेदन र वडा सिफारिस",
+          "Organization application and ward recommendation"
+        ],
+        [
+          "विधान र दर्ता प्रमाणपत्रको प्रतिलिपि",
+          "Constitution and registration copy"
+        ],
+        [
+          "भाडामा भए सम्झौता र बहालकर रसिद",
+          "Lease and rental tax receipt if rented"
+        ],
+        [
+          "समाज कल्याण परिषद् आबद्धता प्रमाण",
+          "Social Welfare Council affiliation proof"
+        ],
+        [
+          "PAN प्रतिलिपि, कर चुक्ता र पछिल्लो अन्तिम लेखापरीक्षण",
+          "PAN copy, tax clearance and latest final audit"
+        ],
+        [
+          "तोकिएको नगरपालिका शुल्कको रसिद",
+          "Prescribed municipal fee receipt"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "नगरपालिकाको सहायता कक्षबाट जिम्मेवार शाखा पुष्टि गर्नुहोस्",
+        "Confirm the responsible branch with the municipal help desk"
+      ],
+      "fee": [
+        "आर्थिक ऐन अनुसार; रकम पुष्टि बाँकी",
+        "Per municipal Economic Act; amount unconfirmed"
+      ],
+      "time": [
+        "कागजात पूरा भए सोही दिन वा ३ दिनभित्र भन्ने स्रोतमा उल्लेख",
+        "Source indicates same day or within three days after complete documents"
+      ],
+      "url": "https://www.kirtipurmun.gov.np/services/sasatha-navakaranaeka-lga-safarasa",
+      "evidence": "municipal_page",
+      "scope": "kirtipur",
+      "note": [
+        "थप प्रमाण लागू हुन सक्छन्; नवीकरण निकायबाट पुष्टि गर्नुहोस्।",
+        "Additional evidence may apply; confirm with the renewing authority."
+      ],
+      "dest": "kirtipur:kt-organization-renewal",
+      "icon": "☷",
+      "descNe": "के लिएर जाने, कहाँ जाने र प्रकाशित शुल्क/समय जानकारी।",
+      "descEn": "Documents, office, published fee and time guidance."
+    },
+    {
+      "id": "kt-livestock-firm",
+      "ne": "पशुपन्छी फर्म दर्ता वा नवीकरण",
+      "en": "Livestock farm or vendor registration and renewal",
+      "keywords": "pashu poultry animal farm vendor पशुपन्छी पशु फर्म दर्ता नवीकरण",
+      "category": "business",
+      "docs": [
+        [
+          "निवेदन, फर्म र परियोजना प्रस्ताव",
+          "Application, firm and project proposals"
+        ],
+        [
+          "वडा सिफारिस, सञ्चालकको परिचय र दुई-दुई फोटो",
+          "Ward recommendation, operator identification and two photos each"
+        ],
+        [
+          "विक्रेताको प्रमाणपत्र र नवीकरण भए पुरानो दर्ता प्रमाण",
+          "Vendor certificate and prior registration for renewals"
+        ],
+        [
+          "व्यवसाय दर्ता तथा कर भुक्तानी प्रमाण",
+          "Business registration and tax payment evidence"
+        ],
+        [
+          "भाडामा भए सम्झौता र बहालकर प्रमाण",
+          "Rental agreement and tax proof if rented"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "नगरपालिकाको सहायता कक्षबाट जिम्मेवार शाखा पुष्टि गर्नुहोस्",
+        "Confirm the responsible branch with the municipal help desk"
+      ],
+      "fee": [
+        "आर्थिक ऐन अनुसार; रकम पुष्टि बाँकी",
+        "Per municipal Economic Act; amount unconfirmed"
+      ],
+      "time": [
+        "कागजात पूरा भए सोही वा अर्को दिन भन्ने स्रोतमा उल्लेख",
+        "Source indicates same or next day with complete documents"
+      ],
+      "url": "https://kirtipurmun.gov.np/services/pasha-panachha-palna-farama-tatha-pasha-sava-samagara-bkarata-tharata-tatha-navakaranae",
+      "evidence": "municipal_page",
+      "scope": "kirtipur",
+      "note": [
+        "आफ्नो फर्म वा विक्रेता अवस्थाका लागि लागू प्रमाण पुष्टि गर्नुहोस्।",
+        "Confirm which documents apply to your farm or vendor situation."
+      ],
+      "dest": "kirtipur:kt-livestock-firm",
+      "icon": "☷",
+      "descNe": "के लिएर जाने, कहाँ जाने र प्रकाशित शुल्क/समय जानकारी।",
+      "descEn": "Documents, office, published fee and time guidance."
+    },
+    {
+      "id": "kt-citizenship",
+      "ne": "वंशज नागरिकता — पहिलो आवेदन",
+      "en": "First citizenship by descent",
+      "keywords": "nagarikata citizenship nagarikta नागरिकता वंशज वडा सिफारिस",
+      "category": "identity",
+      "docs": [
+        [
+          "वडाको अनुसूची १ सिफारिस",
+          "Ward recommendation using Schedule 1"
+        ],
+        [
+          "बाबुआमाको सक्कल नागरिकता वा लागू वंश प्रमाण",
+          "Parents' original citizenship or applicable descent evidence"
+        ],
+        [
+          "जन्म दर्ता, बाबुआमाको विवाह दर्ता र शैक्षिक प्रमाण",
+          "Birth record, parents' marriage record and education evidence"
+        ],
+        [
+          "बसाइँ सरेको भए स्थानान्तरण र सम्पत्तिसम्बन्धी प्रमाण",
+          "Migration and property evidence if relocated"
+        ],
+        [
+          "नातेदारको नागरिकताबाट आवेदन भए नाता प्रमाण",
+          "Relationship evidence if relying on a relative's citizenship"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "पहिले सम्बन्धित वडा; नागरिकता जारी गर्ने निकाय जिल्ला प्रशासन कार्यालय, काठमाडौं",
+        "Start with relevant ward; Kathmandu District Administration issues citizenship"
+      ],
+      "fee": [
+        "लागू शुल्क पुष्टि बाँकी",
+        "Applicable charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "url": "https://daokathmandu.moha.gov.np/post/na-pa-l-na-gara-kata-ka-pa-rama-naepata-ra-bna-una-ca-ha-na-ka-gaja-tahara",
+      "evidence": "district_guidance",
+      "scope": "district",
+      "note": [
+        "यो सामान्य वंशज मार्गको तयारी हो। विशेष पारिवारिक अवस्थाका लागि प्रशासनबाट छुट्टै विवरण लिनुहोस्।",
+        "Preparation for an ordinary descent application. Ask the district office about exceptional family circumstances."
+      ],
+      "dest": "kirtipur:kt-citizenship",
+      "icon": "☷",
+      "descNe": "कार्यालय, तयारी र प्रकाशित जानकारी।",
+      "descEn": "Office, preparation and published information."
+    },
+    {
+      "id": "kt-senior-allowance",
+      "ne": "ज्येष्ठ नागरिक भत्ता आवेदन",
+      "en": "Senior citizen allowance application",
+      "keywords": "bridda bhatta senior citizen allowance pension वृद्ध भत्ता ज्येष्ठ नागरिक सामाजिक सुरक्षा",
+      "category": "support",
+      "docs": [
+        [
+          "नेपाली नागरिकता प्रमाणपत्र",
+          "Citizenship certificate"
+        ],
+        [
+          "तोकिएको निवेदन फाराम",
+          "Prescribed application"
+        ]
+      ],
+      "who": [
+        "सम्भावित योग्य लाभग्राही; योग्यता वडाले पुष्टि गर्छ",
+        "Potential beneficiary; ward confirms eligibility"
+      ],
+      "office": [
+        "स्थायी बसोबास भएको वडा कार्यालय",
+        "Ward office of permanent residence"
+      ],
+      "fee": [
+        "लागू शुल्क पुष्टि बाँकी",
+        "Applicable charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "url": "https://donidcr.gov.np/pages/mostly-asked-questions--social-security-4/",
+      "evidence": "national_faq",
+      "scope": "national",
+      "note": [
+        "भत्ता स्वतः स्वीकृत हुँदैन। हालको योग्यता, परिचयपत्र र नवीकरण नियम सोध्नुहोस्।",
+        "No automatic approval. Ask about current eligibility, identity and renewal rules."
+      ],
+      "dest": "kirtipur:kt-senior-allowance",
+      "icon": "☷",
+      "descNe": "कार्यालय, तयारी र प्रकाशित जानकारी।",
+      "descEn": "Office, preparation and published information."
+    },
+    {
+      "id": "kt-widow-allowance",
+      "ne": "विधवा भत्ता आवेदन",
+      "en": "Widow allowance application",
+      "keywords": "bidhawa widow allowance विधवा भत्ता सामाजिक सुरक्षा",
+      "category": "support",
+      "docs": [
+        [
+          "नागरिकता प्रमाणपत्र",
+          "Citizenship certificate"
+        ],
+        [
+          "पतिको मृत्यु दर्ता",
+          "Spouse's death registration"
+        ]
+      ],
+      "who": [
+        "सम्भावित योग्य लाभग्राही; योग्यता वडाले पुष्टि गर्छ",
+        "Potential beneficiary; ward confirms eligibility"
+      ],
+      "office": [
+        "स्थायी बसोबास भएको वडा कार्यालय",
+        "Ward office of permanent residence"
+      ],
+      "fee": [
+        "लागू शुल्क पुष्टि बाँकी",
+        "Applicable charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "url": "https://donidcr.gov.np/pages/mostly-asked-questions--social-security-4/",
+      "evidence": "national_faq",
+      "scope": "national",
+      "note": [
+        "भत्ता स्वतः स्वीकृत हुँदैन। हालको योग्यता, परिचयपत्र र नवीकरण नियम सोध्नुहोस्।",
+        "No automatic approval. Ask about current eligibility, identity and renewal rules."
+      ],
+      "dest": "kirtipur:kt-widow-allowance",
+      "icon": "☷",
+      "descNe": "कार्यालय, तयारी र प्रकाशित जानकारी।",
+      "descEn": "Office, preparation and published information."
+    },
+    {
+      "id": "kt-full-disability-allowance",
+      "ne": "पूर्ण अपाङ्गता भत्ता आवेदन",
+      "en": "Full disability allowance application",
+      "keywords": "apangata disability allowance red card अपाङ्गता रातो कार्ड भत्ता",
+      "category": "support",
+      "docs": [
+        [
+          "स्थानीय तहको क वर्गको अपाङ्गता परिचयपत्र (रातो)",
+          "Local authority Class A (red) disability card"
+        ],
+        [
+          "वडाबाट हालको निवेदन फाराम पुष्टि गर्नुहोस्",
+          "Confirm current application form with ward"
+        ]
+      ],
+      "who": [
+        "सम्भावित योग्य लाभग्राही; योग्यता वडाले पुष्टि गर्छ",
+        "Potential beneficiary; ward confirms eligibility"
+      ],
+      "office": [
+        "स्थायी बसोबास भएको वडा कार्यालय",
+        "Ward office of permanent residence"
+      ],
+      "fee": [
+        "लागू शुल्क पुष्टि बाँकी",
+        "Applicable charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "url": "https://donidcr.gov.np/pages/mostly-asked-questions--social-security-4/",
+      "evidence": "national_faq",
+      "scope": "national",
+      "note": [
+        "रातो कार्ड प्राप्त गर्ने प्रक्रिया र भत्ता आवेदन फरक हुन्। हालको नियम वडाबाट बुझ्नुहोस्।",
+        "Obtaining a red card and applying for allowance are separate. Confirm current rules."
+      ],
+      "dest": "kirtipur:kt-full-disability-allowance",
+      "icon": "☷",
+      "descNe": "कार्यालय, तयारी र प्रकाशित जानकारी।",
+      "descEn": "Office, preparation and published information."
+    },
+    {
+      "id": "kt-new-plan",
+      "ne": "नयाँ घर नक्सा दर्ता",
+      "en": "New building plan / temporary permit",
+      "keywords": "ghar naksa building permit temporary घर नक्सा नयाँ निर्माण",
+      "category": "property",
+      "docs": [
+        [
+          "प्रमाणित जग्गाधनी पुर्जा र चालु मालपोत रसिद",
+          "Certified land title and current land-tax receipt"
+        ],
+        [
+          "कित्ता खुलेको नापी नक्सा",
+          "Certified cadastral map showing plot number"
+        ],
+        [
+          "घरधनी र डिजाइनरले हस्ताक्षर गरेको नक्सा तथा नवीकृत डिजाइनर इजाजतको प्रमाण",
+          "Signed drawings and renewed designer licence evidence"
+        ],
+        [
+          "आवश्यक भए नागरिकता, मञ्जुरी, धितो स्वीकृति वा वारिस प्रमाण",
+          "Conditional identity, consent, mortgage or representative evidence"
+        ]
+      ],
+      "who": [
+        "घरधनी वा अधिकारप्राप्त प्रतिनिधि",
+        "Owner or authorized representative"
+      ],
+      "office": [
+        "भवन तथा नक्सा शाखा",
+        "Building and map section"
+      ],
+      "fee": [
+        "लागू शुल्क पुष्टि बाँकी",
+        "Applicable charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "url": "https://ebps.kirtipurmun.gov.np/Hom/BuildingPermitDocument",
+      "evidence": "municipal_ebps",
+      "scope": "kirtipur",
+      "note": [
+        "दुई चरणको अनुमति प्रक्रिया र हालको निर्माण मापदण्ड प्राविधिकबाट पुष्टि गर्नुहोस्।",
+        "Confirm two-stage permits and current building standards with technical staff."
+      ],
+      "dest": "kirtipur:kt-new-plan",
+      "icon": "☷",
+      "descNe": "कार्यालय, तयारी र प्रकाशित जानकारी।",
+      "descEn": "Office, preparation and published information."
+    },
+    {
+      "id": "kt-floor-add",
+      "ne": "तल्ला थप",
+      "en": "Additional floor approval",
+      "keywords": "talla thap additional floor extension तल्ला थप",
+      "category": "property",
+      "docs": [
+        [
+          "पहिले स्वीकृत नक्सा र प्रमाणपत्र",
+          "Previous approved drawings and certificate"
+        ],
+        [
+          "चालु घरजग्गा कर रसिद",
+          "Current property-tax receipt"
+        ],
+        [
+          "नयाँ नक्सा दर्ताका लागू कागजात",
+          "Applicable new-plan documents"
+        ]
+      ],
+      "who": [
+        "घरधनी वा अधिकारप्राप्त प्रतिनिधि",
+        "Owner or authorized representative"
+      ],
+      "office": [
+        "भवन तथा नक्सा शाखा",
+        "Building and map section"
+      ],
+      "fee": [
+        "लागू शुल्क पुष्टि बाँकी",
+        "Applicable charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "url": "https://ebps.kirtipurmun.gov.np/Hom/BuildingPermitDocument",
+      "evidence": "municipal_ebps",
+      "scope": "kirtipur",
+      "note": [
+        "नयाँ संरचनात्मक क्षमता र अनुमति इन्जिनियरबाट जाँच गराउनुहोस्। स्वीकृतिबिना निर्माण नगर्नुहोस्।",
+        "Have an engineer check structural suitability and approval. Do not build without authorization."
+      ],
+      "dest": "kirtipur:kt-floor-add",
+      "icon": "☷",
+      "descNe": "कार्यालय, तयारी र प्रकाशित जानकारी।",
+      "descEn": "Office, preparation and published information."
+    },
+    {
+      "id": "kt-livestock-insurance",
+      "ne": "पशुपन्छी बीमा सिफारिस",
+      "en": "Livestock insurance recommendation",
+      "keywords": "pashu bima livestock poultry insurance पशु पन्छी बीमा सिफारिस",
+      "category": "business",
+      "docs": [
+        [
+          "निवेदन, फर्म र परियोजना प्रस्ताव",
+          "Application, firm and project proposals"
+        ],
+        [
+          "वडा सिफारिस र सञ्चालक परिचय",
+          "Ward recommendation and operator identification"
+        ],
+        [
+          "विक्रेता तथा लागू दर्ता प्रमाण",
+          "Applicable vendor and registration certificates"
+        ],
+        [
+          "व्यवसाय कर र भाडामा भए बहाल कागजात",
+          "Business tax and rental evidence if applicable"
+        ],
+        [
+          "क्षतिको प्रमाण वा प्राविधिक निरीक्षण प्रतिवेदन",
+          "Loss evidence or technical inspection report"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "नगरपालिकाको सहायता कक्षबाट जिम्मेवार शाखा पुष्टि गर्नुहोस्",
+        "Confirm the responsible branch with the municipal help desk"
+      ],
+      "fee": [
+        "आर्थिक ऐन अनुसार; रकम पुष्टि बाँकी",
+        "Per municipal Economic Act; amount unconfirmed"
+      ],
+      "time": [
+        "प्रकाशित समय सोही वा अर्को दिन; हाल पुष्टि बाँकी",
+        "Published timing same or next day; current timing unconfirmed"
+      ],
+      "url": "https://kirtipurmun.gov.np/services/pasha-panachha-bma-safarasa?lang=en",
+      "evidence": "municipal_page",
+      "scope": "kirtipur",
+      "note": [
+        "सिफारिसले बीमा दाबी स्वीकृति सुनिश्चित गर्दैन।",
+        "Recommendation does not guarantee insurance claim approval."
+      ],
+      "dest": "kirtipur:kt-livestock-insurance",
+      "icon": "☷",
+      "descNe": "कार्यालय, तयारी र प्रकाशित जानकारी।",
+      "descEn": "Office, preparation and published information."
+    },
+    {
+      "id": "kt-national-id",
+      "ne": "राष्ट्रिय परिचयपत्र",
+      "en": "National identity card",
+      "keywords": "nid national id rastriya parichayapatra राष्ट्रिय परिचयपत्र एनआईडी",
+      "category": "identity",
+      "url": "https://donidcr.gov.np/pages/abboyed-asked-questions--rational-identity-10/",
+      "evidence": "national_faq",
+      "scope": "national",
+      "docs": [
+        [
+          "सक्कल नेपाली नागरिकता",
+          "Original Nepali citizenship certificate"
+        ],
+        [
+          "स्थायी ठेगाना बदलेको भए बसाइँसराइको सक्कल प्रमाण",
+          "Original migration record if permanent address changed"
+        ],
+        [
+          "पति वा पत्नीको विवरण नागरिकतामा नभए विवाह वा नाता प्रमाण",
+          "Marriage or relationship evidence if spouse details are missing"
+        ],
+        [
+          "जन्म मिति नखुलेको भए आधिकारिक जन्ममिति प्रमाण",
+          "Official birth-date evidence if absent on citizenship"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "जिल्ला प्रशासन वा अधिकृत विवरण दर्ता केन्द्र; वडा अभियान भए मात्र वडामा",
+        "District administration or authorized enrollment station; ward only during an enrollment campaign"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "आधिकारिक केन्द्रमा विवरण र जैविक दर्ता हुन्छ। JanataOS मा नागरिकता नम्बर, फोटो वा औँठाछाप नदिनुहोस्।",
+        "Enrollment takes place at an authorized station. Do not enter ID numbers, photos or fingerprints into JanataOS."
+      ],
+      "dest": "kirtipur:kt-national-id",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-senior-card",
+      "ne": "ज्येष्ठ नागरिक परिचयपत्र",
+      "en": "Senior citizen identity card",
+      "keywords": "senior card jyestha jeshtha bridda parichayapatra ज्येष्ठ वृद्ध परिचयपत्र",
+      "category": "support",
+      "url": "https://kirtipurmun.gov.np/storage/01K56BJHJPQ3MJ0N896PS7WZKV.pdf?lang=ne",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "व्यहोरा खुलेको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "नागरिकता प्रतिलिपि",
+          "Citizenship copy"
+        ],
+        [
+          "दुई पासपोर्ट आकारका फोटो",
+          "Two passport-size photos"
+        ],
+        [
+          "वडाको सिफारिस",
+          "Ward recommendation"
+        ],
+        [
+          "स्थायी बसोबासको प्रमाण",
+          "Proof of permanent residence"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "महिला तथा बालबालिका शाखा (पुरानो बडापत्रमा उल्लिखित)",
+        "Women and Children section (as listed in older charter)"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "यो पुरानो प्रकाशित विवरण हो। हालको कागजात सूची कार्यालयबाट पुष्टि गर्नुहोस्।",
+        "Historical published guidance. Confirm the current document list with the office."
+      ],
+      "dest": "kirtipur:kt-senior-card",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-disability-card",
+      "ne": "अपाङ्गता परिचयपत्र",
+      "en": "Disability identity card",
+      "keywords": "disability card apangata parichayapatra अपाङ्गता परिचयपत्र रातो नीलो",
+      "category": "support",
+      "url": "https://kirtipurmun.gov.np/storage/01K56BJHJPQ3MJ0N896PS7WZKV.pdf?lang=ne",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "व्यहोरा खुलेको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "नागरिकता वा जन्मदर्ताको प्रमाण",
+          "Citizenship or birth registration evidence"
+        ],
+        [
+          "वडाको सिफारिस",
+          "Ward recommendation"
+        ],
+        [
+          "स्थायी बसोबासको प्रमाण",
+          "Proof of permanent residence"
+        ],
+        [
+          "सम्बन्धित चिकित्सकको सिफारिस",
+          "Relevant clinician recommendation"
+        ],
+        [
+          "बालबालिकाका लागि अभिभावकको परिचय र लागू फोटो",
+          "Guardian identification and applicable photos for children"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "महिला तथा बालबालिका शाखा (पुरानो बडापत्रमा उल्लिखित)",
+        "Women and Children section (as listed in older charter)"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "पुरानो बडापत्रमा स्थानीय समन्वय समितिको निर्णय उल्लेख छ। वर्ग निर्धारण अधिकारप्राप्त निकायले गर्छ।",
+        "Older charter describes a local coordination committee decision. Only the authorized body determines classification."
+      ],
+      "dest": "kirtipur:kt-disability-card",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-relationship-living",
+      "ne": "जीवित व्यक्तिसँग नाता प्रमाणित",
+      "en": "Relationship certification — living relatives",
+      "keywords": "nata pramanit relationship certificate relatives family नाता प्रमाणित",
+      "category": "identity",
+      "url": "https://kirtipurmun.gov.np/storage/01K55VFN41Z669J4NDA70GP2XV.pdf",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "व्यहोरा खुलेको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "नागरिकता प्रतिलिपि",
+          "Citizenship copy"
+        ],
+        [
+          "नाता खुल्ने प्रमाण",
+          "Evidence of relationship"
+        ],
+        [
+          "सम्पत्ति कर रसिद र सम्बन्धित व्यक्तिका फोटो (पुरानो सूची अनुसार)",
+          "Property-tax receipt and photos of relevant people (older list)"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालय; हालको शाखा पुष्टि गर्नुहोस्",
+        "Relevant ward office; confirm current section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "यो पुरानो प्रकाशित विवरण हो। हालको कागजात सूची कार्यालयबाट पुष्टि गर्नुहोस्।",
+        "Historical published guidance. Confirm the current document list with the office."
+      ],
+      "dest": "kirtipur:kt-relationship-living",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-relationship-deceased",
+      "ne": "मृतकसँग नाता प्रमाणित",
+      "en": "Relationship certification — deceased relative",
+      "keywords": "mritak nata deceased relationship heir मृत्यु मृतक नाता प्रमाणित",
+      "category": "identity",
+      "url": "https://kirtipurmun.gov.np/storage/01K55VFN41Z669J4NDA70GP2XV.pdf",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "व्यहोरा खुलेको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "नाता र हकदारको परिचय प्रमाण",
+          "Relationship and claimant identification evidence"
+        ],
+        [
+          "मृत्यु दर्ता तथा मृतकको परिचय",
+          "Death registration and deceased person's identification"
+        ],
+        [
+          "बाल हकदार भए जन्मदर्ता; बसाइँ सरेको भए सो प्रमाण",
+          "Birth registration for minor claimant; migration proof if applicable"
+        ],
+        [
+          "लागू फोटो र आवश्यक स्थानीय जाँचबारे सोध्नुहोस्",
+          "Ask about applicable photographs and local inquiry"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालय; हालको शाखा पुष्टि गर्नुहोस्",
+        "Relevant ward office; confirm current section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "यो नाता प्रमाणितको तयारी हो, सम्पत्तिको हक निर्धारण होइन। पुरानो विवरणलाई हालको नियमसँग मिलाउनुहोस्।",
+        "This prepares for relationship certification, not determination of inheritance. Confirm current rules against the older source."
+      ],
+      "dest": "kirtipur:kt-relationship-deceased",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-property-tax",
+      "ne": "सम्पत्ति कर तिर्ने तयारी",
+      "en": "Property tax payment preparation",
+      "keywords": "sampatti kar property tax land house tax tirne सम्पत्ति कर घर जग्गा कर राजस्व",
+      "category": "property",
+      "url": "https://kirtipurmun.gov.np/storage/01K567ZFCTN7GNXCC2WP1R3S12.pdf?lang=ne",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "पहिलो पटक सम्पत्ति विवरण फाराम र परिचय प्रतिलिपि",
+          "First assessment: property declaration and identification copy"
+        ],
+        [
+          "जग्गाधनी प्रमाण र लागू पुरानो कर चुक्ता प्रमाण",
+          "Land title and applicable prior tax clearance"
+        ],
+        [
+          "पछिल्लो भुक्तानी भए अघिल्लो आर्थिक वर्षसम्मको रसिद",
+          "For repeat payment: prior-year tax receipt"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालय; हालको शाखा पुष्टि गर्नुहोस्",
+        "Relevant ward office; confirm current section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "पुरानो विवरणमा कर निर्धारण र रसिद दिने प्रक्रिया उल्लेख छ। २०८३ को दर, छुट र जरिवाना यहाँ गणना गरिएको छैन।",
+        "Older disclosure describes assessment and receipt issuance. Current 2083 rates, exemptions and penalties are not calculated."
+      ],
+      "dest": "kirtipur:kt-property-tax",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-temporary-residence",
+      "ne": "अस्थायी बसोबास सिफारिस",
+      "en": "Temporary residence recommendation",
+      "keywords": "asthai basobas temporary residence rental tenant अस्थायी बसोबास भाडा",
+      "category": "identity",
+      "url": "https://kirtipurmun.gov.np/storage/01K567ZFCTN7GNXCC2WP1R3S12.pdf?lang=ne",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "व्यहोरा खुलेको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "नागरिकता प्रतिलिपि",
+          "Citizenship copy"
+        ],
+        [
+          "घर नम्बर, टोल र बाटो खुल्ने प्रमाण",
+          "Evidence identifying house number, neighborhood and road"
+        ],
+        [
+          "भाडामा भए घरधनीको सनाखत र परिचय प्रतिलिपि",
+          "Landlord verification and ID copy if renting"
+        ],
+        [
+          "कर्मचारी भए कार्यरत कार्यालयको पत्र",
+          "Employer letter if employed"
+        ],
+        [
+          "भाडामा भए बहाल सम्झौता र लागू कर प्रमाण",
+          "Lease and applicable rental-tax evidence if rented"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालय; हालको शाखा पुष्टि गर्नुहोस्",
+        "Relevant ward office; confirm current section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "पुरानो सूचीका बहाल सर्तहरू हाल पुष्टि गर्नुहोस्।",
+        "Confirm the older list’s conditional lease requirements with the ward."
+      ],
+      "dest": "kirtipur:kt-temporary-residence",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-permanent-residence",
+      "ne": "स्थायी बसोबास सिफारिस",
+      "en": "Permanent residence recommendation",
+      "keywords": "sthai basobas permanent residence residency स्थायी बसोबास",
+      "category": "identity",
+      "url": "https://kirtipurmun.gov.np/storage/01K567ZFCTN7GNXCC2WP1R3S12.pdf?lang=ne",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "व्यहोरा खुलेको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "नागरिकता प्रतिलिपि",
+          "Citizenship copy"
+        ],
+        [
+          "बसाइँ सरेको भए बसाइँसराइ प्रमाण",
+          "Migration record if relocated"
+        ],
+        [
+          "लागू सम्पत्ति कर रसिद",
+          "Applicable property-tax receipt"
+        ],
+        [
+          "जग्गाधनी प्रमाणको प्रतिलिपि",
+          "Land ownership copy"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालय; हालको शाखा पुष्टि गर्नुहोस्",
+        "Relevant ward office; confirm current section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "घरजग्गा आफ्नो नाममा नभए वैकल्पिक प्रमाण सोध्नुहोस्।",
+        "If property is not in your name, ask about acceptable alternative evidence."
+      ],
+      "dest": "kirtipur:kt-permanent-residence",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-business-recommendation",
+      "ne": "व्यवसाय दर्ता सिफारिस",
+      "en": "Business registration recommendation",
+      "keywords": "byabasaya darta business registration recommendation shop पसल व्यवसाय दर्ता",
+      "category": "business",
+      "url": "https://kirtipurmun.gov.np/storage/01K567ZFCTN7GNXCC2WP1R3S12.pdf?lang=ne",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "व्यहोरा खुलेको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "नागरिकता प्रतिलिपि",
+          "Citizenship copy"
+        ],
+        [
+          "आफ्नो घरमा भए सम्पत्ति कर रसिद",
+          "Property-tax receipt if using own premises"
+        ],
+        [
+          "भाडामा भए बहाल सम्झौता",
+          "Lease agreement if renting"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालय; हालको शाखा पुष्टि गर्नुहोस्",
+        "Relevant ward office; confirm current section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "यो वडा सिफारिस हो, व्यवसाय दर्ता प्रमाणपत्र होइन। छुट्टै दर्ता र कर प्रक्रिया पुष्टि गर्नुहोस्।",
+        "This is a ward recommendation, not a business registration certificate. Confirm separate registration and tax procedures."
+      ],
+      "dest": "kirtipur:kt-business-recommendation",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-business-closure",
+      "ne": "व्यवसाय बन्द सिफारिस",
+      "en": "Business closure recommendation",
+      "keywords": "business close closure band banda व्यवसाय बन्द खारेजी",
+      "category": "business",
+      "url": "https://kirtipurmun.gov.np/storage/01K567VBZQ1883DN1ZF2BMFWSC.pdf",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "व्यवसाय विवरणसहित बन्द गर्ने निवेदन",
+          "Application describing business and closure"
+        ],
+        [
+          "नागरिकता प्रतिलिपि",
+          "Citizenship copy"
+        ],
+        [
+          "चालु वर्षसम्म नवीकरण भएको प्रमाणपत्रको सक्कल",
+          "Original registration certificate renewed through applicable year"
+        ],
+        [
+          "भाडामा भए बहाल सम्झौता र लागू कर प्रमाण",
+          "Lease and applicable rental-tax evidence if rented"
+        ],
+        [
+          "विदेशीको हकमा लागू परिचय वा दूतावास प्रमाण",
+          "Applicable identity or embassy evidence for foreign applicants"
+        ],
+        [
+          "लागू सम्पत्ति कर रसिद",
+          "Applicable property-tax receipt"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालय; हालको शाखा पुष्टि गर्नुहोस्",
+        "Relevant ward office; confirm current section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "सिफारिसले दर्ता वा कर दायित्व स्वतः अन्त्य गर्दैन।",
+        "A recommendation does not automatically cancel registration or tax liabilities. Confirm with the relevant authorities."
+      ],
+      "dest": "kirtipur:kt-business-closure",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-business-inactive",
+      "ne": "व्यवसाय सञ्चालन नभएको सिफारिस",
+      "en": "Business inactivity recommendation",
+      "keywords": "business inactive not operating byabasaya sanchalan nabhayeko व्यवसाय सञ्चालन नभएको",
+      "category": "business",
+      "url": "https://kirtipurmun.gov.np/storage/01K567ZFCTN7GNXCC2WP1R3S12.pdf?lang=ne",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "सञ्चालन नभएको कारण खुल्ने निवेदन",
+          "Application explaining non-operation"
+        ],
+        [
+          "नागरिकता प्रतिलिपि",
+          "Citizenship copy"
+        ],
+        [
+          "स्थानीय व्यवसाय दर्ता प्रमाण",
+          "Local business registration evidence"
+        ],
+        [
+          "लागू सम्पत्ति कर रसिद",
+          "Applicable property-tax receipt"
+        ],
+        [
+          "भाडामा भए बहाल सम्झौता र लागू कर प्रमाण",
+          "Lease and applicable rental-tax evidence if rented"
+        ],
+        [
+          "आवश्यक भए स्थलगत प्रतिवेदन वा सर्जमिन",
+          "Site inspection or local inquiry if required"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालय; हालको शाखा पुष्टि गर्नुहोस्",
+        "Relevant ward office; confirm current section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "सञ्चालन नभएको सिफारिस र औपचारिक खारेजी फरक हुन्।",
+        "Inactivity recommendation and formal closure are different procedures."
+      ],
+      "dest": "kirtipur:kt-business-inactive",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-industry-relocation",
+      "ne": "उद्योग ठाउँसारी सिफारिस",
+      "en": "Industry relocation recommendation",
+      "keywords": "udyog industry relocation place transfer उद्योग ठाउँ सारी ठाउँसारी",
+      "category": "business",
+      "url": "https://kirtipurmun.gov.np/storage/01K567ZFCTN7GNXCC2WP1R3S12.pdf?lang=ne",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "व्यहोरा खुलेको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "उद्योग दर्ता प्रमाणको प्रतिलिपि",
+          "Industry registration copy"
+        ],
+        [
+          "नवीकरण भएको स्थानीय व्यवसाय दर्ता",
+          "Renewed local business registration"
+        ],
+        [
+          "लागू सम्पत्ति कर रसिद",
+          "Applicable property-tax receipt"
+        ],
+        [
+          "भाडामा भए बहाल सम्झौता र लागू कर प्रमाण",
+          "Lease and applicable rental-tax evidence if rented"
+        ],
+        [
+          "गन्तव्य कार्यालयको अनुमति वा सिफारिस",
+          "Permission or recommendation from relevant destination office"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालय; हालको शाखा पुष्टि गर्नुहोस्",
+        "Relevant ward office; confirm current section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "नयाँ स्थान र उद्योग प्रकार अनुसार अनुमति फरक हुन सक्छ।",
+        "Approvals may differ by destination and industry type."
+      ],
+      "dest": "kirtipur:kt-industry-relocation",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-house-road",
+      "ne": "घर बाटो प्रमाणित",
+      "en": "House and road certification",
+      "keywords": "ghar bato house road access certification घर बाटो सिफारिस प्रमाणित",
+      "category": "property",
+      "url": "https://kirtipurmun.gov.np/storage/01K55VFN41Z669J4NDA70GP2XV.pdf",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "बाटो र टोल खुलेको निवेदन",
+          "Application identifying road and neighborhood"
+        ],
+        [
+          "नागरिकता प्रतिलिपि",
+          "Citizenship copy"
+        ],
+        [
+          "जग्गाधनी प्रमाणको प्रतिलिपि",
+          "Land ownership copy"
+        ],
+        [
+          "प्रमाणित नापी नक्सा",
+          "Certified cadastral map"
+        ],
+        [
+          "लागू सम्पत्ति कर रसिद",
+          "Applicable property-tax receipt"
+        ],
+        [
+          "लेनदेन भए दुवै पक्षको परिचय वा अधिकृत वारिस प्रमाण",
+          "For a transaction, both parties’ ID or authorized representative evidence"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालय; हालको शाखा पुष्टि गर्नुहोस्",
+        "Relevant ward office; confirm current section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "पुरानो विवरणमा निरीक्षण र प्रयोजन अनुसार शुल्क उल्लेख छ। हालको दर पुष्टि गर्नुहोस्।",
+        "The older record describes inspection and purpose-specific fees. Confirm current rates and process."
+      ],
+      "dest": "kirtipur:kt-house-road",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-boundary",
+      "ne": "चार किल्ला प्रमाणित",
+      "en": "Land boundary certification",
+      "keywords": "char killa charkilla boundary land parcel चार किल्ला चारकिल्ला",
+      "category": "property",
+      "url": "https://kirtipurmun.gov.np/storage/01K55VFN41Z669J4NDA70GP2XV.pdf",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "व्यहोरा खुलेको निवेदन",
+          "Application explaining the request"
+        ],
+        [
+          "नागरिकता प्रतिलिपि",
+          "Citizenship copy"
+        ],
+        [
+          "जग्गाधनी प्रमाणको प्रतिलिपि",
+          "Land ownership copy"
+        ],
+        [
+          "प्रमाणित नापी नक्साको प्रतिलिपि",
+          "Certified cadastral map copy"
+        ],
+        [
+          "लागू सम्पत्ति कर रसिद",
+          "Applicable property-tax receipt"
+        ]
+      ],
+      "who": [
+        "सम्बन्धित निवेदक",
+        "Relevant applicant"
+      ],
+      "office": [
+        "सम्बन्धित वडा कार्यालय; हालको शाखा पुष्टि गर्नुहोस्",
+        "Relevant ward office; confirm current section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "यो तयारी हो, जग्गाको हक वा सीमा विवादको फैसला होइन।",
+        "This prepares for certification; it does not decide ownership or boundary disputes."
+      ],
+      "dest": "kirtipur:kt-boundary",
+      "icon": "☷",
+      "descNe": "कार्यालय र कागजात तयारी।",
+      "descEn": "Office and document preparation."
+    },
+    {
+      "id": "kt-permanent-permit",
+      "ne": "स्थायी निर्माण इजाजत",
+      "en": "Permanent building permit above plinth",
+      "keywords": "plinth permanent building permit plinth inspection dpc डीपीसी प्लिन्थ निरीक्षण स्थायी अनुमति",
+      "category": "property",
+      "url": "https://ebps.kirtipurmun.gov.np/Hom/BuildingPermit",
+      "evidence": "municipal_ebps",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "प्लिन्थ तह पुगेपछि स्थायी इजाजतका लागि अनुरोध",
+          "Request permanent permission at plinth stage"
+        ],
+        [
+          "स्वीकृत नक्सा अनुसार स्थलगत निरीक्षणको व्यवस्था",
+          "Arrange site inspection against approved drawings"
+        ],
+        [
+          "निरीक्षणमा डिजाइनर वा इन्जिनियरको उपस्थिति",
+          "Arrange engineer or architect attendance for inspection"
+        ]
+      ],
+      "who": [
+        "घरधनी वा अधिकारप्राप्त प्रतिनिधि",
+        "Owner or authorized representative"
+      ],
+      "office": [
+        "भवन तथा नक्सा शाखा",
+        "Building and map section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "यो प्रकाशित प्रक्रिया हो, पूर्ण कागजात सूची होइन। लिखित स्थायी अनुमति प्राप्त नभएसम्म माथिल्लो निर्माण नगर्नुहोस्।",
+        "Published process, not a complete document list. Do not proceed above plinth before permanent permission is issued."
+      ],
+      "dest": "kirtipur:kt-permanent-permit",
+      "icon": "☷",
+      "descNe": "कार्यालय र तयारी मार्गदर्शन।",
+      "descEn": "Office and preparation guidance."
+    },
+    {
+      "id": "kt-plan-amend",
+      "ne": "नक्सा संशोधन",
+      "en": "Building plan amendment",
+      "keywords": "naksa plan revision amendment naksa sansodhan revised drawing नक्सा संशोधन",
+      "category": "property",
+      "url": "https://kirtipurmun.gov.np/storage/01K56BJHJPQ3MJ0N896PS7WZKV.pdf?lang=ne",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "संशोधन निवेदन र संशोधित नक्सा",
+          "Application and revised drawings"
+        ],
+        [
+          "पुरानो स्वीकृत नक्सा र निर्माण इजाजत",
+          "Previously approved drawings and permit"
+        ],
+        [
+          "परिचय, जग्गाधनी प्रमाण र कर रसिद",
+          "Identity, title and tax receipt"
+        ],
+        [
+          "सूचीकृत डिजाइनरबाट ईबीपीएस प्रविष्टि",
+          "e-BPS submission by listed designer"
+        ]
+      ],
+      "who": [
+        "घरधनी वा अधिकारप्राप्त प्रतिनिधि",
+        "Owner or authorized representative"
+      ],
+      "office": [
+        "भवन तथा नक्सा शाखा",
+        "Building and map section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "पुरानो बडापत्रको सूची हो; प्रतिको संख्या र हालको मापदण्ड पुष्टि गर्नुहोस्।",
+        "Older charter checklist; confirm copy count and current standards."
+      ],
+      "dest": "kirtipur:kt-plan-amend",
+      "icon": "☷",
+      "descNe": "कार्यालय र तयारी मार्गदर्शन।",
+      "descEn": "Office and preparation guidance."
+    },
+    {
+      "id": "kt-animal-disposal",
+      "ne": "मृत बेवारिसे पशु व्यवस्थापन",
+      "en": "Unclaimed dead animal management",
+      "keywords": "dead animal waste disposal पशु फोहोर dead stray animal carcass पशु मृत फोहोर",
+      "category": "environment",
+      "url": "https://kirtipurmun.gov.np/storage/01K56BJHJPQ3MJ0N896PS7WZKV.pdf?lang=ne",
+      "evidence": "historical_municipal",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "मृत बेवारिसे पशु भेटिएको जानकारी",
+          "Report an unclaimed dead animal"
+        ],
+        [
+          "नगरपालिकाले सोधेको स्थान र आवश्यक विवरण",
+          "Location and other details requested by the municipality"
+        ]
+      ],
+      "who": [
+        "जानकारी दिने नागरिक",
+        "Resident reporting the incident"
+      ],
+      "office": [
+        "फोहोरमैला व्यवस्थापन वा पशु सेवा शाखा (पुरानो बडापत्र)",
+        "Waste management or animal services section (older charter)"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "पशु आफैँ नछुनुहोस्; नगरपालिकालाई जानकारी दिनुहोस्। JanataOS मा स्थान पठाउने सुविधा छैन।",
+        "Avoid handling the animal; notify the municipality. JanataOS does not submit location reports."
+      ],
+      "dest": "kirtipur:kt-animal-disposal",
+      "icon": "☷",
+      "descNe": "कार्यालय र तयारी मार्गदर्शन।",
+      "descEn": "Office and preparation guidance."
+    },
+    {
+      "id": "kt-reconstruction",
+      "ne": "घर पुनर्निर्माण नक्सा",
+      "en": "Building reconstruction plan",
+      "keywords": " rebuild reconstruction punarnirman ghar naksa पुनर्निर्माण पुनः निर्माण नक्सा",
+      "category": "property",
+      "url": "https://ebps.kirtipurmun.gov.np/Hom/BuildingPermitDocument",
+      "evidence": "municipal_ebps",
+      "scope": "kirtipur",
+      "docs": [
+        [
+          "नक्सा स्वीकृत नभएको पुरानो भवनको भुइँतला र चारैतिरको एलिभेसन",
+          "Existing unapproved building ground-floor plan and four elevations"
+        ],
+        [
+          "साइट नक्सा र नयाँ नक्सापासका लागू कागजात",
+          "Site plan and applicable new-building documents"
+        ]
+      ],
+      "who": [
+        "घरधनी वा अधिकारप्राप्त प्रतिनिधि",
+        "Owner or authorized representative"
+      ],
+      "office": [
+        "भवन तथा नक्सा शाखा",
+        "Building and map section"
+      ],
+      "fee": [
+        "हालको शुल्क पुष्टि बाँकी",
+        "Current charge unconfirmed"
+      ],
+      "time": [
+        "हालको सेवा समय पुष्टि बाँकी",
+        "Current processing time unconfirmed"
+      ],
+      "note": [
+        "हालको पुनर्निर्माण अनुमति र संरचनात्मक आवश्यकता इन्जिनियरबाट पुष्टि गर्नुहोस्।",
+        "Confirm current reconstruction approval and structural requirements with an engineer."
+      ],
+      "dest": "kirtipur:kt-reconstruction",
+      "icon": "☷",
+      "descNe": "कार्यालय र तयारी मार्गदर्शन।",
+      "descEn": "Office and preparation guidance."
+    }
+  ],
+  "pending": [
+    {
+      "id": "kt-property-transfer",
+      "ne": "घर जग्गा नामसारी सिफारिस",
+      "en": "Property transfer recommendation",
+      "category": "property",
+      "keywords": "property transfer inheritance namasari घर जग्गा नामसारी",
+      "url": "https://kirtipurmun.gov.np/storage/01K56BJS3419K92GDGB7J5G23G.pdf",
+      "evidence": "historical_listing",
+      "scope": "kirtipur",
+      "dest": "kirtipur:kt-property-transfer",
+      "icon": "☷",
+      "descNe": "२०७६ को वडा बडापत्र, पृष्ठ 1, क्रम 1। हालको प्रक्रिया पुष्टि बाँकी।",
+      "descEn": "Ward charter 2076, page 1, item 1. Current procedure unconfirmed."
+    },
+    {
+      "id": "kt-tenancy-termination",
+      "ne": "मोही लगत कट्टा सिफारिस",
+      "en": "Tenancy record removal recommendation",
+      "category": "property",
+      "keywords": "tenant tenancy record removal mohi lagat katta मोही लगत कट्टा",
+      "url": "https://kirtipurmun.gov.np/storage/01K56BJS3419K92GDGB7J5G23G.pdf",
+      "evidence": "historical_listing",
+      "scope": "kirtipur",
+      "dest": "kirtipur:kt-tenancy-termination",
+      "icon": "☷",
+      "descNe": "२०७६ को वडा बडापत्र, पृष्ठ 1, क्रम 2। हालको प्रक्रिया पुष्टि बाँकी।",
+      "descEn": "Ward charter 2076, page 1, item 2. Current procedure unconfirmed."
+    },
+    {
+      "id": "kt-disability-recommendation",
+      "ne": "अपाङ्गता सिफारिस",
+      "en": "Disability recommendation",
+      "category": "support",
+      "keywords": "disability recommendation apangata sifaris अपाङ्गता सिफारिस",
+      "url": "https://kirtipurmun.gov.np/storage/01K56BJS3419K92GDGB7J5G23G.pdf",
+      "evidence": "historical_listing",
+      "scope": "kirtipur",
+      "dest": "kirtipur:kt-disability-recommendation",
+      "icon": "☷",
+      "descNe": "२०७६ को वडा बडापत्र, पृष्ठ 3, क्रम 6। हालको प्रक्रिया पुष्टि बाँकी।",
+      "descEn": "Ward charter 2076, page 3, item 6. Current procedure unconfirmed."
+    }
+  ],
+  "groups": [
+    [
+      "family",
+      "परिवार र घटना दर्ता",
+      "Family and registration"
+    ],
+    [
+      "identity",
+      "सिफारिस र परिचय",
+      "Recommendations and identity"
+    ],
+    [
+      "property",
+      "घर, जग्गा र निर्माण",
+      "Home, land and construction"
+    ],
+    [
+      "health",
+      "स्वास्थ्य सहयोग",
+      "Health assistance"
+    ],
+    [
+      "business",
+      "व्यवसाय, संस्था र कृषि",
+      "Business, organizations and farming"
+    ],
+    [
+      "education",
+      "शिक्षा",
+      "Education"
+    ],
+    [
+      "environment",
+      "फोहोर र वातावरण",
+      "Waste and environment"
+    ],
+    [
+      "support",
+      "सामाजिक सुरक्षा",
+      "Social security"
+    ]
+  ],
+  "wards": [
+    [
+      1,
+      "ward1.kirtipur@gmail.com",
+      "https://www.kirtipurmun.gov.np/about/officials?lang=ne&type=ward&ward_no=11",
+      null,
+      null
+    ],
+    [
+      2,
+      "ward2.kirtipur@gmail.com",
+      "https://kirtipurmun.gov.np/wards/24",
+      "देवढोका",
+      "Devdhoka"
+    ],
+    [
+      3,
+      "ward3.kirtipur@gmail.com",
+      "https://kirtipurmun.gov.np/about/officials?lang=ne&type=ward&ward_no=25",
+      null,
+      null
+    ],
+    [
+      4,
+      "ward4.kirtipur@gmail.com",
+      "https://www.kirtipurmun.gov.np/wards/15",
+      "गोदाम चौर",
+      "Godam Chaur"
+    ],
+    [
+      5,
+      "ward5.kirtipur@gmail.com",
+      "https://kirtipurmun.gov.np/wards/16",
+      "कन्याचौर, जाँखा",
+      "Kanyachaur, Jankha"
+    ],
+    [
+      6,
+      "ward6.kirtipur@gmail.com",
+      "https://kirtipurmun.gov.np/about/officials?lang=ne&type=ward&ward_no=17",
+      null,
+      null
+    ],
+    [
+      7,
+      "ward7.kirtipur@gmail.com",
+      "https://kirtipurmun.gov.np/wards/18",
+      "भाजंगल",
+      "Bhajangal"
+    ],
+    [
+      8,
+      "ward8.kirtipur@gmail.com",
+      "https://www.kirtipurmun.gov.np/wards/20?lang=ne",
+      "पाँगा, ढोकासी",
+      "Panga, Dhokasi"
+    ],
+    [
+      9,
+      "ward9.kirtipur@gmail.com",
+      "https://www.kirtipurmun.gov.np/wards/21",
+      "तगःवपी",
+      "Tagahwapi"
+    ],
+    [
+      10,
+      "ward10.kirtipur@gmail.com",
+      "https://kirtipurmun.gov.np/about/officials?lang=ne&type=ward&ward_no=22",
+      null,
+      null
+    ]
+  ],
+  "resources": [
+    {
+      "id": "economic-2083",
+      "kind": "law",
+      "ne": "आर्थिक ऐन २०८३",
+      "en": "Economic Act 2083",
+      "posted": "2026-08-24",
+      "url": "https://www.kirtipurmun.gov.np/information-center?lang=en&type=17",
+      "evidence": "search_listing",
+      "current_verified": false
+    },
+    {
+      "id": "appropriation-2083",
+      "kind": "law",
+      "ne": "विनियोजन ऐन २०८३",
+      "en": "Appropriation Act 2083",
+      "posted": "2026-08-24",
+      "url": "https://www.kirtipurmun.gov.np/information-center?lang=en&type=17",
+      "evidence": "search_listing",
+      "current_verified": false
+    },
+    {
+      "id": "consumer-committee-2083",
+      "kind": "law",
+      "ne": "उपभोक्ता समिति व्यवस्थापन कार्यविधि २०८३",
+      "en": "Consumer committee management procedure 2083",
+      "posted": "2026-11-24",
+      "url": "https://www.kirtipurmun.gov.np/information-center?lang=en&type=17",
+      "evidence": "search_listing",
+      "current_verified": false
+    },
+    {
+      "id": "sarangi-training",
+      "kind": "notice",
+      "ne": "सारङ्गी निर्माण तालिम सूचना",
+      "en": "Sarangi-making training notice",
+      "posted": "2026-08-06",
+      "url": "https://kirtipurmun.gov.np/announcements/saraga-naramanae-talma-samabnathha-sacana?lang=en",
+      "evidence": "cached_listing",
+      "current_verified": false
+    },
+    {
+      "id": "mediators",
+      "kind": "notice",
+      "ne": "मेलमिलापकर्ता सूची अद्यावधिक",
+      "en": "Mediator list update notice",
+      "posted": "2026-08-04",
+      "url": "https://kirtipurmun.gov.np/announcements/malmalpakarataharaka-namaval-athayavathhaka-eva-sacakata-garaeka-bra-sacanaaaaa?lang=en",
+      "evidence": "cached_listing",
+      "current_verified": false
+    },
+    {
+      "id": "teacher-transfer",
+      "kind": "notice",
+      "ne": "शिक्षक सरुवा आवेदन सूचना",
+      "en": "Teacher transfer application notice",
+      "posted": "2026-07-28",
+      "url": "https://kirtipurmun.gov.np/announcements/shakashhaka-sarava-samabnathha-tharakhasata-aahavana-samabnathhama?lang=en",
+      "evidence": "cached_listing",
+      "current_verified": false
+    },
+    {
+      "id": "judicial-files",
+      "kind": "notice",
+      "ne": "न्यायिक समितिका नष्ट भएका मिसिल सम्बन्धी सूचना",
+      "en": "Notice concerning destroyed judicial committee files",
+      "posted": "2026-07-27",
+      "url": "https://kirtipurmun.gov.np/announcements/nayayaka-samataka-matahata-rahaka-nashhata-bhaeka-masal-samabnathha-sacana?lang=en",
+      "evidence": "cached_listing",
+      "current_verified": false
+    }
+  ],
+  "journeys": [
+    {
+      "id": "family",
+      "ne": "परिवारमा नयाँ घटना",
+      "en": "Family life events",
+      "services": [
+        "kt-birth",
+        "kt-marriage",
+        "kt-death",
+        "kt-divorce",
+        "kt-migration"
+      ]
+    },
+    {
+      "id": "identity",
+      "ne": "परिचय र बसोबास",
+      "en": "Identity and residence",
+      "services": [
+        "kt-citizenship",
+        "kt-national-id",
+        "kt-permanent-residence",
+        "kt-temporary-residence",
+        "kt-relationship-living",
+        "kt-relationship-deceased"
+      ]
+    },
+    {
+      "id": "building",
+      "ne": "घर बनाउन वा सुधार गर्न",
+      "en": "Build or improve a home",
+      "services": [
+        "kt-new-plan",
+        "kt-permanent-permit",
+        "kt-completion",
+        "kt-floor-add",
+        "kt-plan-amend",
+        "kt-reconstruction",
+        "kt-plan-renewal",
+        "kt-plan-copy"
+      ]
+    },
+    {
+      "id": "property",
+      "ne": "घरजग्गा र कर",
+      "en": "Property and tax",
+      "services": [
+        "kt-property-tax",
+        "kt-house-road",
+        "kt-boundary",
+        "kt-deposit-refund"
+      ]
+    },
+    {
+      "id": "business",
+      "ne": "व्यवसाय र कृषि",
+      "en": "Business and farming",
+      "services": [
+        "kt-business-recommendation",
+        "kt-business-inactive",
+        "kt-business-closure",
+        "kt-industry-relocation",
+        "kt-agriculture-grant",
+        "kt-livestock-firm",
+        "kt-livestock-insurance",
+        "kt-organization",
+        "kt-organization-renewal"
+      ]
+    },
+    {
+      "id": "support",
+      "ne": "सामाजिक सहयोग",
+      "en": "Social support",
+      "services": [
+        "kt-senior-card",
+        "kt-senior-allowance",
+        "kt-disability-card",
+        "kt-full-disability-allowance",
+        "kt-widow-allowance",
+        "kt-medical-referral"
+      ]
+    }
+  ]
+}
